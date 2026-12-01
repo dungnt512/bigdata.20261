@@ -1,0 +1,226 @@
+[
+  {
+    "label": "smj",
+    "attempt": 0,
+    "job_group": "smj_0",
+    "application_id": "local-1796025392902",
+    "variant": "smj",
+    "percent": 100,
+    "input_rows": 2,
+    "layout": null,
+    "year": null,
+    "seconds": 0.12762144510634243,
+    "output_rows": 2,
+    "digest": "e4f7b2df68ede9436764e89eb13c5e0c4f9f8231bcf3ecc14195eb4228928d14",
+    "top_keys": [
+      {
+        "institution_id": "I1",
+        "count": 1
+      },
+      {
+        "institution_id": "I2",
+        "count": 1
+      }
+    ],
+    "executor_instances": "local-or-unspecified",
+    "executor_cores": "unspecified",
+    "executor_memory": "unspecified",
+    "cache": "Spark cache cleared; OS/object-store cache uncontrolled"
+  },
+  {
+    "label": "bhj",
+    "attempt": 0,
+    "job_group": "bhj_0",
+    "application_id": "local-1796025392902",
+    "variant": "bhj",
+    "percent": 100,
+    "input_rows": 2,
+    "layout": null,
+    "year": null,
+    "seconds": 0.07678393390960991,
+    "output_rows": 2,
+    "digest": "e4f7b2df68ede9436764e89eb13c5e0c4f9f8231bcf3ecc14195eb4228928d14",
+    "top_keys": [
+      {
+        "institution_id": "I1",
+        "count": 1
+      },
+      {
+        "institution_id": "I2",
+        "count": 1
+      }
+    ],
+    "executor_instances": "local-or-unspecified",
+    "executor_cores": "unspecified",
+    "executor_memory": "unspecified",
+    "cache": "Spark cache cleared; OS/object-store cache uncontrolled"
+  },
+  {
+    "label": "shj",
+    "attempt": 0,
+    "job_group": "shj_0",
+    "application_id": "local-1796025392902",
+    "variant": "shj",
+    "percent": 100,
+    "input_rows": 2,
+    "layout": null,
+    "year": null,
+    "seconds": 0.10045984201133251,
+    "output_rows": 2,
+    "digest": "e4f7b2df68ede9436764e89eb13c5e0c4f9f8231bcf3ecc14195eb4228928d14",
+    "top_keys": [
+      {
+        "institution_id": "I1",
+        "count": 1
+      },
+      {
+        "institution_id": "I2",
+        "count": 1
+      }
+    ],
+    "executor_instances": "local-or-unspecified",
+    "executor_cores": "unspecified",
+    "executor_memory": "unspecified",
+    "cache": "Spark cache cleared; OS/object-store cache uncontrolled"
+  },
+  {
+    "label": "aqe",
+    "attempt": 0,
+    "job_group": "aqe_0",
+    "application_id": "local-1796025392902",
+    "variant": "aqe",
+    "percent": 100,
+    "input_rows": 2,
+    "layout": null,
+    "year": null,
+    "seconds": 0.12667703907936811,
+    "output_rows": 2,
+    "digest": "e4f7b2df68ede9436764e89eb13c5e0c4f9f8231bcf3ecc14195eb4228928d14",
+    "top_keys": [
+      {
+        "institution_id": "I1",
+        "count": 1
+      },
+      {
+        "institution_id": "I2",
+        "count": 1
+      }
+    ],
+    "executor_instances": "local-or-unspecified",
+    "executor_cores": "unspecified",
+    "executor_memory": "unspecified",
+    "cache": "Spark cache cleared; OS/object-store cache uncontrolled"
+  },
+  {
+    "label": "salt",
+    "attempt": 0,
+    "job_group": "salt_0",
+    "application_id": "local-1796025392902",
+    "variant": "salt",
+    "percent": 100,
+    "input_rows": 2,
+    "layout": null,
+    "year": null,
+    "seconds": 0.10473778401501477,
+    "output_rows": 2,
+    "digest": "e4f7b2df68ede9436764e89eb13c5e0c4f9f8231bcf3ecc14195eb4228928d14",
+    "top_keys": [
+      {
+        "institution_id": "I1",
+        "count": 1
+      },
+      {
+        "institution_id": "I2",
+        "count": 1
+      }
+    ],
+    "executor_instances": "local-or-unspecified",
+    "executor_cores": "unspecified",
+    "executor_memory": "unspecified",
+    "cache": "Spark cache cleared; OS/object-store cache uncontrolled"
+  },
+  {
+    "label": "layout_none",
+    "attempt": 0,
+    "job_group": "layout_none_0",
+    "application_id": "local-1796025392902",
+    "variant": "smj",
+    "percent": 100,
+    "input_rows": 2,
+    "layout": "none",
+    "year": null,
+    "seconds": 0.07810619799420238,
+    "output_rows": 2,
+    "digest": "e4f7b2df68ede9436764e89eb13c5e0c4f9f8231bcf3ecc14195eb4228928d14",
+    "top_keys": [
+      {
+        "institution_id": "I1",
+        "count": 1
+      },
+      {
+        "institution_id": "I2",
+        "count": 1
+      }
+    ],
+    "executor_instances": "local-or-unspecified",
+    "executor_cores": "unspecified",
+    "executor_memory": "unspecified",
+    "cache": "Spark cache cleared; OS/object-store cache uncontrolled"
+  },
+  {
+    "label": "layout_year",
+    "attempt": 0,
+    "job_group": "layout_year_0",
+    "application_id": "local-1796025392902",
+    "variant": "smj",
+    "percent": 100,
+    "input_rows": 2,
+    "layout": "year",
+    "year": null,
+    "seconds": 0.036117629846557975,
+    "output_rows": 2,
+    "digest": "e4f7b2df68ede9436764e89eb13c5e0c4f9f8231bcf3ecc14195eb4228928d14",
+    "top_keys": [
+      {
+        "institution_id": "I1",
+        "count": 1
+      },
+      {
+        "institution_id": "I2",
+        "count": 1
+      }
+    ],
+    "executor_instances": "local-or-unspecified",
+    "executor_cores": "unspecified",
+    "executor_memory": "unspecified",
+    "cache": "Spark cache cleared; OS/object-store cache uncontrolled"
+  },
+  {
+    "label": "layout_bucket",
+    "attempt": 0,
+    "job_group": "layout_bucket_0",
+    "application_id": "local-1796025392902",
+    "variant": "smj",
+    "percent": 100,
+    "input_rows": 2,
+    "layout": "bucket",
+    "year": null,
+    "seconds": 0.03775635804049671,
+    "output_rows": 2,
+    "digest": "e4f7b2df68ede9436764e89eb13c5e0c4f9f8231bcf3ecc14195eb4228928d14",
+    "top_keys": [
+      {
+        "institution_id": "I1",
+        "count": 1
+      },
+      {
+        "institution_id": "I2",
+        "count": 1
+      }
+    ],
+    "executor_instances": "local-or-unspecified",
+    "executor_cores": "unspecified",
+    "executor_memory": "unspecified",
+    "cache": "Spark cache cleared; OS/object-store cache uncontrolled"
+  }
+]

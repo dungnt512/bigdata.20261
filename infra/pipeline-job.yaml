@@ -1,0 +1,49 @@
+# Replace image registry and run-id before applying. No arbitrary image is pulled.
+apiVersion: batch/v1
+kind: Job
+metadata: {name: lake-pipeline-demo, namespace: lake}
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels: {spark-role: driver}
+    spec:
+      serviceAccountName: spark
+      restartPolicy: Never
+      containers:
+        - name: driver
+          image: REPLACE_REGISTRY/scientific-lake:2026-11-30
+          command: [/bin/bash, -ec]
+          args:
+            - |
+              python /app/infra/spark_config.py
+              exec /opt/spark/bin/spark-submit \
+                --properties-file /tmp/spark-defaults.conf \
+                --master k8s://https://kubernetes.default.svc \
+                --deploy-mode client \
+                --conf spark.kubernetes.namespace=lake \
+                --conf spark.kubernetes.container.image=REPLACE_REGISTRY/scientific-lake:2026-11-30 \
+                --conf spark.driver.host=$POD_IP \
+                --conf spark.driver.bindAddress=0.0.0.0 \
+                --conf spark.kubernetes.driver.pod.name=$POD_NAME \
+                --conf spark.executor.instances=2 \
+                --conf spark.executor.cores=1 \
+                --conf spark.executor.memory=2g \
+                --conf spark.kubernetes.executor.secretKeyRef.AWS_ACCESS_KEY_ID=lake-credentials:AWS_ACCESS_KEY_ID \
+                --conf spark.kubernetes.executor.secretKeyRef.AWS_SECRET_ACCESS_KEY=lake-credentials:AWS_SECRET_ACCESS_KEY \
+                --conf spark.executorEnv.AWS_REGION=us-east-1 \
+                --conf spark.executorEnv.PYTHONPATH=/app \
+                /app/pipeline.py --manifest /input/manifest.json \
+                --run-id demo_001 --code-version REPLACE_COMMIT
+          envFrom: [{secretRef: {name: lake-credentials}}]
+          env:
+            - {name: AWS_REGION, value: us-east-1}
+            - name: POD_IP
+              valueFrom: {fieldRef: {fieldPath: status.podIP}}
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+          resources:
+            requests: {cpu: '1', memory: 2Gi}
+            limits: {cpu: '2', memory: 3Gi}
+          volumeMounts: [{name: manifest, mountPath: /input, readOnly: true}]
+      volumes: [{name: manifest, configMap: {name: lake-input}}]

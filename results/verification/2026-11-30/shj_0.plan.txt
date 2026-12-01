@@ -1,0 +1,53 @@
+BEFORE
+*(9) HashAggregate(keys=[country_code#8056, publication_year#8024], functions=[count(1)], output=[country_code#8056, publication_year#8024, count#8116L])
++- Exchange hashpartitioning(country_code#8056, publication_year#8024, 2), ENSURE_REQUIREMENTS, [plan_id=21391]
+   +- *(8) HashAggregate(keys=[country_code#8056, publication_year#8024], functions=[partial_count(1)], output=[country_code#8056, publication_year#8024, count#8127L])
+      +- *(8) Project [publication_year#8024, country_code#8056]
+         +- *(8) ShuffledHashJoin [institution_id#8043], [institution_id#8054], Inner, BuildRight
+            :- Exchange hashpartitioning(institution_id#8043, 2), ENSURE_REQUIREMENTS, [plan_id=21379]
+            :  +- *(6) Project [institution_id#8043, publication_year#8024]
+            :     +- *(6) SortMergeJoin [work_id#8041], [work_id#8022], Inner
+            :        :- *(3) Sort [work_id#8041 ASC NULLS FIRST], false, 0
+            :        :  +- Exchange hashpartitioning(work_id#8041, 2), ENSURE_REQUIREMENTS, [plan_id=21362]
+            :        :     +- *(2) HashAggregate(keys=[work_id#8041, institution_id#8043], functions=[], output=[work_id#8041, institution_id#8043])
+            :        :        +- Exchange hashpartitioning(work_id#8041, institution_id#8043, 2), ENSURE_REQUIREMENTS, [plan_id=21358]
+            :        :           +- *(1) HashAggregate(keys=[work_id#8041, institution_id#8043], functions=[], output=[work_id#8041, institution_id#8043])
+            :        :              +- *(1) Filter ((isnotnull(work_id#8041) AND isnotnull(institution_id#8043)) AND (pmod(xxhash64(work_id#8041, 42, 42), 10000) < 10000))
+            :        :                 +- *(1) ColumnarToRow
+            :        :                    +- BatchScan lake.run_fixture_a.work_author_institutions[work_id#8041, institution_id#8043] lake.run_fixture_a.work_author_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            :        +- *(5) Sort [work_id#8022 ASC NULLS FIRST], false, 0
+            :           +- Exchange hashpartitioning(work_id#8022, 2), ENSURE_REQUIREMENTS, [plan_id=21371]
+            :              +- *(4) Filter (isnotnull(work_id#8022) AND (pmod(xxhash64(work_id#8022, 42, 42), 10000) < 10000))
+            :                 +- *(4) ColumnarToRow
+            :                    +- BatchScan lake.run_fixture_a.works[work_id#8022, publication_year#8024] lake.run_fixture_a.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            +- Exchange hashpartitioning(institution_id#8054, 2), ENSURE_REQUIREMENTS, [plan_id=21385]
+               +- *(7) Filter isnotnull(institution_id#8054)
+                  +- *(7) ColumnarToRow
+                     +- BatchScan lake.run_fixture_a.institutions[institution_id#8054, country_code#8056] lake.run_fixture_a.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+
+AFTER ACTION
+*(9) HashAggregate(keys=[country_code#8056, publication_year#8024], functions=[count(1)], output=[country_code#8056, publication_year#8024, count#8116L])
++- Exchange hashpartitioning(country_code#8056, publication_year#8024, 2), ENSURE_REQUIREMENTS, [plan_id=21391]
+   +- *(8) HashAggregate(keys=[country_code#8056, publication_year#8024], functions=[partial_count(1)], output=[country_code#8056, publication_year#8024, count#8127L])
+      +- *(8) Project [publication_year#8024, country_code#8056]
+         +- *(8) ShuffledHashJoin [institution_id#8043], [institution_id#8054], Inner, BuildRight
+            :- Exchange hashpartitioning(institution_id#8043, 2), ENSURE_REQUIREMENTS, [plan_id=21379]
+            :  +- *(6) Project [institution_id#8043, publication_year#8024]
+            :     +- *(6) SortMergeJoin [work_id#8041], [work_id#8022], Inner
+            :        :- *(3) Sort [work_id#8041 ASC NULLS FIRST], false, 0
+            :        :  +- Exchange hashpartitioning(work_id#8041, 2), ENSURE_REQUIREMENTS, [plan_id=21362]
+            :        :     +- *(2) HashAggregate(keys=[work_id#8041, institution_id#8043], functions=[], output=[work_id#8041, institution_id#8043])
+            :        :        +- Exchange hashpartitioning(work_id#8041, institution_id#8043, 2), ENSURE_REQUIREMENTS, [plan_id=21358]
+            :        :           +- *(1) HashAggregate(keys=[work_id#8041, institution_id#8043], functions=[], output=[work_id#8041, institution_id#8043])
+            :        :              +- *(1) Filter ((isnotnull(work_id#8041) AND isnotnull(institution_id#8043)) AND (pmod(xxhash64(work_id#8041, 42, 42), 10000) < 10000))
+            :        :                 +- *(1) ColumnarToRow
+            :        :                    +- BatchScan lake.run_fixture_a.work_author_institutions[work_id#8041, institution_id#8043] lake.run_fixture_a.work_author_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            :        +- *(5) Sort [work_id#8022 ASC NULLS FIRST], false, 0
+            :           +- Exchange hashpartitioning(work_id#8022, 2), ENSURE_REQUIREMENTS, [plan_id=21371]
+            :              +- *(4) Filter (isnotnull(work_id#8022) AND (pmod(xxhash64(work_id#8022, 42, 42), 10000) < 10000))
+            :                 +- *(4) ColumnarToRow
+            :                    +- BatchScan lake.run_fixture_a.works[work_id#8022, publication_year#8024] lake.run_fixture_a.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            +- Exchange hashpartitioning(institution_id#8054, 2), ENSURE_REQUIREMENTS, [plan_id=21385]
+               +- *(7) Filter isnotnull(institution_id#8054)
+                  +- *(7) ColumnarToRow
+                     +- BatchScan lake.run_fixture_a.institutions[institution_id#8054, country_code#8056] lake.run_fixture_a.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []

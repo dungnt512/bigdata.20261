@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-01",
+  "docker_tests": 20,
+  "skipped": 0,
+  "real_source_probe_compressed_bytes": 2363,
+  "full_openalex_ingest": "not_run",
+  "kubernetes_fault": "not_run",
+  "three_entity_pipeline": "passed",
+  "large_large_collaboration_fixture": "passed",
+  "gold_corruption_rejected": "passed",
+  "minio_restart_without_source": "passed"
+}

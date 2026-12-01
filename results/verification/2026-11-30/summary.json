@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "unit_and_spark_integration_tests": 15,
+  "test_status": "passed",
+  "join_and_layout_configurations": 8,
+  "same_output_digest": true,
+  "storage_pipeline_trino_smoke": "passed",
+  "superset_chart_api_queries": 7,
+  "superset_export": "passed",
+  "kubernetes_deployment": "not_run",
+  "real_openalex_20_60gb": "not_run",
+  "distributed_fault_injection": "not_run",
+  "browser_visual_review": "pending",
+  "data": "synthetic fixtures only"
+}

@@ -1,0 +1,14 @@
+# TEMPLATE: validate exact jars/images before deploying. No credentials in Git.
+# Supply PostgreSQL/S3 credentials using mounted Secrets and restricted config files.
+spark.sql.extensions org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions
+spark.sql.catalog.lake org.apache.iceberg.spark.SparkCatalog
+spark.sql.catalog.lake.catalog-impl org.apache.iceberg.jdbc.JdbcCatalog
+spark.sql.catalog.lake.uri jdbc:postgresql://postgres.lake.svc:5432/iceberg_catalog
+spark.sql.catalog.lake.warehouse s3://lake/warehouse
+spark.sql.catalog.lake.io-impl org.apache.iceberg.aws.s3.S3FileIO
+spark.sql.catalog.lake.s3.endpoint http://minio.lake.svc:9000
+spark.sql.catalog.lake.s3.path-style-access true
+spark.sql.catalog.lake.jdbc.schema-version V1
+spark.sql.defaultCatalog lake
+# Use Iceberg AWS bundle + matching Spark runtime and PostgreSQL driver.
+# Do not mix an arbitrary Hadoop AWS SDK with a different bundled Hadoop version.

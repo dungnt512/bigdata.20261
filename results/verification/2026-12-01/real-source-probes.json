@@ -1,0 +1,26 @@
+[
+  {
+    "entity": "works",
+    "source_url": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2025-10-30/part_0000.gz",
+    "compressed_bytes": 1078,
+    "status": "downloaded",
+    "sha256": "b18263b68171c23654d099e7aacb315d061e654aaebf82f15f428838006f5d4a",
+    "record_count": 1
+  },
+  {
+    "entity": "institutions",
+    "source_url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-03-18/part_0000.gz",
+    "compressed_bytes": 583,
+    "status": "downloaded",
+    "sha256": "925720abc192e7876e7dd852231946f4dca048796a0598f86c9905c25a148237",
+    "record_count": 1
+  },
+  {
+    "entity": "topics",
+    "source_url": "https://openalex.s3.amazonaws.com/data/jsonl/topics/updated_date=2026-10-10/part_0000.gz",
+    "compressed_bytes": 702,
+    "status": "downloaded",
+    "sha256": "3cc69f880150e96696c06dad448ffe7aa9ba73fe4d027f77332f72e6f1d829b7",
+    "record_count": 1
+  }
+]

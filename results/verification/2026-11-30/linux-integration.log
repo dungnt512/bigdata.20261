@@ -1,0 +1,56 @@
+++ id -u
++ myuid=0
+++ id -g
++ mygid=0
++ set +e
+++ getent passwd 0
++ uidentry=root:x:0:0:root:/root:/bin/bash
++ set -e
++ '[' -z root:x:0:0:root:/root:/bin/bash ']'
++ '[' -z /usr/lib/jvm/java-17-openjdk-amd64 ']'
++ SPARK_CLASSPATH=':/opt/spark/jars/*'
++ env
++ grep SPARK_JAVA_OPT_
++ sort -t_ -k4 -n
++ sed 's/[^=]*=\(.*\)/\1/g'
+++ command -v readarray
++ '[' readarray ']'
++ readarray -t SPARK_EXECUTOR_JAVA_OPTS
++ '[' -n '' ']'
++ '[' -z x ']'
++ export PYSPARK_PYTHON
++ '[' -z ']'
++ '[' -n '' ']'
++ '[' -z ']'
++ '[' -z ']'
++ '[' -z x ']'
++ SPARK_CLASSPATH='/opt/spark/conf::/opt/spark/jars/*'
++ SPARK_CLASSPATH='/opt/spark/conf::/opt/spark/jars/*:/app'
++ case "$1" in
++ echo 'Non-spark-on-k8s command provided, proceeding in pass-through mode...'
++ CMD=("$@")
++ exec /usr/bin/tini -s -- python -m unittest discover -s tests -v
+Non-spark-on-k8s command provided, proceeding in pass-through mode...
+test_kubernetes_documents_and_rbac_scope (test_config.ConfigTests.test_kubernetes_documents_and_rbac_scope) ... ok
+test_vietnamese_docs_are_utf8 (test_config.ConfigTests.test_vietnamese_docs_are_utf8) ... ok
+test_download_integrity_skip_and_failure_cleanup (test_core.CoreTests.test_download_integrity_skip_and_failure_cleanup) ... ok
+test_nested_samples (test_core.CoreTests.test_nested_samples) ... ok
+test_rebuild_dedup_closure_and_collaboration_grain (test_core.CoreTests.test_rebuild_dedup_closure_and_collaboration_grain) ... ok
+test_selection_independent_of_listing_order_and_budget (test_core.CoreTests.test_selection_independent_of_listing_order_and_budget) ... ok
+test_strict_typed_ids_and_missing_affiliation (test_core.CoreTests.test_strict_typed_ids_and_missing_affiliation) ... ok
+test_compare_refuses_wrong_result (test_experiments.ExperimentTests.test_compare_refuses_wrong_result) ... ok
+test_fault_selects_only_correct_executors (test_experiments.ExperimentTests.test_fault_selects_only_correct_executors) ... ok
+test_metrics_retry_and_peak_memory (test_experiments.ExperimentTests.test_metrics_retry_and_peak_memory) ... ok
+test_manifest_rejects_traversal_and_duplicate (test_ingestion.IngestionTests.test_manifest_rejects_traversal_and_duplicate) ... ok
+test_retry_transient_only (test_ingestion.IngestionTests.test_retry_transient_only) ... ok
+test_upload_conditional_and_immutable_collision (test_ingestion.IngestionTests.test_upload_conditional_and_immutable_collision) ... ok
+26/11/30 07:56:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+test_publish_replay_quarantine_gold_and_failed_gate (test_pipeline.PipelineTests.test_publish_replay_quarantine_gold_and_failed_gate) ... ok
+test_gate_boundaries_and_failures (test_quality.QualityTests.test_gate_boundaries_and_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 32.684s
+
+OK

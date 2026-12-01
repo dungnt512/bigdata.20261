@@ -1,0 +1,4 @@
+{"id": "https://openalex.org/W1", "publication_year": 2023, "updated_date": "2026-01-01", "cited_by_count": 12, "open_access": {"is_oa": true}, "primary_topic": {"id": "https://openalex.org/T1"}, "primary_location": null, "authorships": [{"author": {"id": "https://openalex.org/A1"}, "institutions": [{"id": "https://openalex.org/I1"}, {"id": "https://openalex.org/I2"}]}, {"author": {"id": "https://openalex.org/A2"}, "institutions": [{"id": "https://openalex.org/I1"}]}, {"author": {"id": "https://openalex.org/A3"}, "institutions": []}], "topics": [{"id": "https://openalex.org/T1"}, {"id": "https://openalex.org/T2"}], "referenced_works": ["https://openalex.org/W2", "https://openalex.org/W99"]}
+{"id": "https://openalex.org/W2", "publication_year": 2024, "updated_date": "2026-01-01", "cited_by_count": 0, "authorships": null, "referenced_works": null}
+{"id": null}
+{"id": "https://openalex.org/W1", "updated_date": "2025-01-01", "cited_by_count": 999}

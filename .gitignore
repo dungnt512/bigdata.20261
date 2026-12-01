@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.env
+*.pyc
+data/
+results/local/
+results/slide-audit/
+.tools/
+.cache/
+artifacts/
+spark-warehouse/
+derby.log
+metastore_db/
+*.secret
+java_opts.txt

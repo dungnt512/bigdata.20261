@@ -1,0 +1,56 @@
+# DEVELOPMENT SMOKE ONLY. Does not replace required Kubernetes/cloud deployment.
+services:
+  postgres:
+    image: postgres:16.6
+    environment:
+      POSTGRES_DB: iceberg_catalog
+      POSTGRES_USER: lake
+      POSTGRES_PASSWORD: ${LAKE_TEST_PASSWORD:?generate data/smoke.env first}
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U lake -d iceberg_catalog']
+      interval: 3s
+      retries: 30
+  minio:
+    image: scientific-lake-minio:2025-10-15
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.minio
+    command: [server, /data]
+    environment:
+      MINIO_ROOT_USER: lake_test
+      MINIO_ROOT_PASSWORD: ${LAKE_TEST_PASSWORD}
+  trino:
+    image: trinodb/trino:476
+    environment:
+      PGUSER: lake
+      PGPASSWORD: ${LAKE_TEST_PASSWORD}
+      AWS_ACCESS_KEY_ID: lake_test
+      AWS_SECRET_ACCESS_KEY: ${LAKE_TEST_PASSWORD}
+    volumes:
+      - ../results/local/trino:/etc/trino:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+      minio: {condition: service_started}
+  smoke:
+    image: scientific-lake:test
+    environment:
+      PGUSER: lake
+      PGPASSWORD: ${LAKE_TEST_PASSWORD}
+      AWS_ACCESS_KEY_ID: lake_test
+      AWS_SECRET_ACCESS_KEY: ${LAKE_TEST_PASSWORD}
+      AWS_REGION: us-east-1
+      AWS_DEFAULT_REGION: us-east-1
+      SPARK_LOCAL_IP: 127.0.0.1
+    volumes:
+      - ..:/app
+    depends_on:
+      postgres: {condition: service_healthy}
+      minio: {condition: service_started}
+      trino: {condition: service_started}
+    command:
+      - /bin/bash
+      - -ec
+      - |
+        python /app/infra/bootstrap.py
+        python /app/infra/spark_config.py
+        exec /opt/spark/bin/spark-submit --master 'local[2]' --properties-file /tmp/spark-defaults.conf /app/infra/smoke.py

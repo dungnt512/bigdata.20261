@@ -1,0 +1,61 @@
+BEFORE
+*(11) HashAggregate(keys=[country_code#8326, publication_year#8294], functions=[count(1)], output=[country_code#8326, publication_year#8294, count#8413L])
++- Exchange hashpartitioning(country_code#8326, publication_year#8294, 2), ENSURE_REQUIREMENTS, [plan_id=23596]
+   +- *(10) HashAggregate(keys=[country_code#8326, publication_year#8294], functions=[partial_count(1)], output=[country_code#8326, publication_year#8294, count#8424L])
+      +- *(10) Project [publication_year#8294, country_code#8326]
+         +- *(10) SortMergeJoin [institution_id#8313, _salt#8370L], [institution_id#8324, cast(_salt#8386 as bigint)], Inner
+            :- *(7) Sort [institution_id#8313 ASC NULLS FIRST, _salt#8370L ASC NULLS FIRST], false, 0
+            :  +- Exchange hashpartitioning(institution_id#8313, _salt#8370L, 2), ENSURE_REQUIREMENTS, [plan_id=23576]
+            :     +- *(6) Project [institution_id#8313, publication_year#8294, CASE WHEN institution_id#8313 IN (I1,I2) THEN pmod(xxhash64(work_id#8311, 42), 16) ELSE 0 END AS _salt#8370L]
+            :        +- *(6) SortMergeJoin [work_id#8311], [work_id#8292], Inner
+            :           :- *(3) Sort [work_id#8311 ASC NULLS FIRST], false, 0
+            :           :  +- Exchange hashpartitioning(work_id#8311, 2), ENSURE_REQUIREMENTS, [plan_id=23559]
+            :           :     +- *(2) HashAggregate(keys=[work_id#8311, institution_id#8313], functions=[], output=[work_id#8311, institution_id#8313])
+            :           :        +- Exchange hashpartitioning(work_id#8311, institution_id#8313, 2), ENSURE_REQUIREMENTS, [plan_id=23555]
+            :           :           +- *(1) HashAggregate(keys=[work_id#8311, institution_id#8313], functions=[], output=[work_id#8311, institution_id#8313])
+            :           :              +- *(1) Filter (((isnotnull(work_id#8311) AND isnotnull(institution_id#8313)) AND (pmod(xxhash64(work_id#8311, 42, 42), 10000) < 10000)) AND CASE WHEN institution_id#8313 IN (I1,I2) THEN isnotnull(pmod(xxhash64(work_id#8311, 42), 16)) ELSE true END)
+            :           :                 +- *(1) ColumnarToRow
+            :           :                    +- BatchScan lake.run_fixture_a.work_author_institutions[work_id#8311, institution_id#8313] lake.run_fixture_a.work_author_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            :           +- *(5) Sort [work_id#8292 ASC NULLS FIRST], false, 0
+            :              +- Exchange hashpartitioning(work_id#8292, 2), ENSURE_REQUIREMENTS, [plan_id=23568]
+            :                 +- *(4) Filter (isnotnull(work_id#8292) AND (pmod(xxhash64(work_id#8292, 42, 42), 10000) < 10000))
+            :                    +- *(4) ColumnarToRow
+            :                       +- BatchScan lake.run_fixture_a.works[work_id#8292, publication_year#8294] lake.run_fixture_a.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            +- *(9) Sort [institution_id#8324 ASC NULLS FIRST, cast(_salt#8386 as bigint) ASC NULLS FIRST], false, 0
+               +- Exchange hashpartitioning(institution_id#8324, cast(_salt#8386 as bigint), 2), ENSURE_REQUIREMENTS, [plan_id=23587]
+                  +- *(8) Generate explode(_salts#8375), [institution_id#8324, country_code#8326], false, [_salt#8386]
+                     +- *(8) Project [institution_id#8324, country_code#8326, CASE WHEN institution_id#8324 IN (I1,I2) THEN org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b ELSE [0] END AS _salts#8375]
+                        +- *(8) Filter (isnotnull(institution_id#8324) AND (size(CASE WHEN institution_id#8324 IN (I1,I2) THEN org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b ELSE [0] END, true) > 0))
+                           +- *(8) ColumnarToRow
+                              +- BatchScan lake.run_fixture_a.institutions[institution_id#8324, country_code#8326] lake.run_fixture_a.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+
+AFTER ACTION
+*(11) HashAggregate(keys=[country_code#8326, publication_year#8294], functions=[count(1)], output=[country_code#8326, publication_year#8294, count#8413L])
++- Exchange hashpartitioning(country_code#8326, publication_year#8294, 2), ENSURE_REQUIREMENTS, [plan_id=23596]
+   +- *(10) HashAggregate(keys=[country_code#8326, publication_year#8294], functions=[partial_count(1)], output=[country_code#8326, publication_year#8294, count#8424L])
+      +- *(10) Project [publication_year#8294, country_code#8326]
+         +- *(10) SortMergeJoin [institution_id#8313, _salt#8370L], [institution_id#8324, cast(_salt#8386 as bigint)], Inner
+            :- *(7) Sort [institution_id#8313 ASC NULLS FIRST, _salt#8370L ASC NULLS FIRST], false, 0
+            :  +- Exchange hashpartitioning(institution_id#8313, _salt#8370L, 2), ENSURE_REQUIREMENTS, [plan_id=23576]
+            :     +- *(6) Project [institution_id#8313, publication_year#8294, CASE WHEN institution_id#8313 IN (I1,I2) THEN pmod(xxhash64(work_id#8311, 42), 16) ELSE 0 END AS _salt#8370L]
+            :        +- *(6) SortMergeJoin [work_id#8311], [work_id#8292], Inner
+            :           :- *(3) Sort [work_id#8311 ASC NULLS FIRST], false, 0
+            :           :  +- Exchange hashpartitioning(work_id#8311, 2), ENSURE_REQUIREMENTS, [plan_id=23559]
+            :           :     +- *(2) HashAggregate(keys=[work_id#8311, institution_id#8313], functions=[], output=[work_id#8311, institution_id#8313])
+            :           :        +- Exchange hashpartitioning(work_id#8311, institution_id#8313, 2), ENSURE_REQUIREMENTS, [plan_id=23555]
+            :           :           +- *(1) HashAggregate(keys=[work_id#8311, institution_id#8313], functions=[], output=[work_id#8311, institution_id#8313])
+            :           :              +- *(1) Filter (((isnotnull(work_id#8311) AND isnotnull(institution_id#8313)) AND (pmod(xxhash64(work_id#8311, 42, 42), 10000) < 10000)) AND CASE WHEN institution_id#8313 IN (I1,I2) THEN isnotnull(pmod(xxhash64(work_id#8311, 42), 16)) ELSE true END)
+            :           :                 +- *(1) ColumnarToRow
+            :           :                    +- BatchScan lake.run_fixture_a.work_author_institutions[work_id#8311, institution_id#8313] lake.run_fixture_a.work_author_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            :           +- *(5) Sort [work_id#8292 ASC NULLS FIRST], false, 0
+            :              +- Exchange hashpartitioning(work_id#8292, 2), ENSURE_REQUIREMENTS, [plan_id=23568]
+            :                 +- *(4) Filter (isnotnull(work_id#8292) AND (pmod(xxhash64(work_id#8292, 42, 42), 10000) < 10000))
+            :                    +- *(4) ColumnarToRow
+            :                       +- BatchScan lake.run_fixture_a.works[work_id#8292, publication_year#8294] lake.run_fixture_a.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            +- *(9) Sort [institution_id#8324 ASC NULLS FIRST, cast(_salt#8386 as bigint) ASC NULLS FIRST], false, 0
+               +- Exchange hashpartitioning(institution_id#8324, cast(_salt#8386 as bigint), 2), ENSURE_REQUIREMENTS, [plan_id=23587]
+                  +- *(8) Generate explode(_salts#8375), [institution_id#8324, country_code#8326], false, [_salt#8386]
+                     +- *(8) Project [institution_id#8324, country_code#8326, CASE WHEN institution_id#8324 IN (I1,I2) THEN org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b ELSE [0] END AS _salts#8375]
+                        +- *(8) Filter (isnotnull(institution_id#8324) AND (size(CASE WHEN institution_id#8324 IN (I1,I2) THEN org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b ELSE [0] END, true) > 0))
+                           +- *(8) ColumnarToRow
+                              +- BatchScan lake.run_fixture_a.institutions[institution_id#8324, country_code#8326] lake.run_fixture_a.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []

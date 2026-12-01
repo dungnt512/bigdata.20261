@@ -1,0 +1,9 @@
+[project]
+name = "scientific-knowledge-lake"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+cluster = ["pyspark==3.5.7", "boto3==1.35.99"]
+dev = ["pyspark==3.5.7", "boto3==1.35.99", "pyyaml==6.0.2"]

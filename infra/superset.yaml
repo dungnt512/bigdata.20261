@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: superset-init, namespace: lake}
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: init
+          image: REPLACE_REGISTRY/scientific-lake-superset:4.1.2
+          envFrom: [{secretRef: {name: lake-credentials}}]
+          command: [/bin/sh, -ec]
+          args:
+            - |
+              superset db upgrade
+              superset fab create-admin --username student --firstname Student --lastname Team --email student@example.invalid --password "$SUPERSET_ADMIN_PASSWORD"
+              superset init
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {cpu: '2', memory: 2Gi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: superset, namespace: lake}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: superset}
+  template:
+    metadata:
+      labels: {app: superset}
+    spec:
+      containers:
+        - name: superset
+          image: REPLACE_REGISTRY/scientific-lake-superset:4.1.2
+          envFrom: [{secretRef: {name: lake-credentials}}]
+          ports: [{containerPort: 8088}]
+          readinessProbe:
+            httpGet: {path: /health, port: 8088}
+            initialDelaySeconds: 30
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {cpu: '2', memory: 2Gi}

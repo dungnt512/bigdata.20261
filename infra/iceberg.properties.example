@@ -1,0 +1,13 @@
+# Trino catalog named iceberg; shared JDBC catalog name MUST be lake.
+connector.name=iceberg
+iceberg.catalog.type=jdbc
+iceberg.jdbc-catalog.driver-class=org.postgresql.Driver
+iceberg.jdbc-catalog.connection-url=jdbc:postgresql://postgres.lake.svc:5432/iceberg_catalog
+iceberg.jdbc-catalog.catalog-name=lake
+iceberg.jdbc-catalog.default-warehouse-dir=s3://lake/warehouse
+iceberg.jdbc-catalog.schema-version=V1
+fs.native-s3.enabled=true
+s3.endpoint=http://minio.lake.svc:9000
+s3.region=us-east-1
+s3.path-style-access=true
+# Credentials must come from mounted secrets/env supported by the pinned Trino image.

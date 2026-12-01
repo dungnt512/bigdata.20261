@@ -1,0 +1,12 @@
+{
+  "title": "Scientific Knowledge Lake",
+  "datasets": [
+    {"table": "gold_01_publications", "title": "Công bố theo năm và chủ đề", "suggested_viz": "Bar: năm, SUM(publications), nhóm primary_topic_id"},
+    {"table": "gold_02_citations", "title": "Phân bố trích dẫn theo năm", "suggested_viz": "Bar: citation_band, SUM(works), lọc publication_year"},
+    {"table": "gold_06_topic_growth", "title": "Tăng trưởng chủ đề", "suggested_viz": "Table: n, previous_n, growth; sắp xếp growth giảm dần"},
+    {"table": "gold_07_country_field", "title": "Sản lượng quốc gia và lĩnh vực", "suggested_viz": "Bar: country_code, SUM(publications), lọc field_name và năm"},
+    {"table": "gold_04_collaboration", "title": "Mạng hợp tác tổ chức", "suggested_viz": "Table hoặc heatmap: institution_a, institution_b, shared_works"},
+    {"table": "gold_05_oa", "title": "Xu hướng Open Access", "suggested_viz": "Line: publication_year, oa_share_known; không cộng các tỷ lệ"},
+    {"table": "gold_08_international", "title": "Hợp tác quốc tế", "suggested_viz": "Bar: publication_year, internationally_collaborative_works"}
+  ]
+}

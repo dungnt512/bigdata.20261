@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: lake-benchmark-smj, namespace: lake}
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels: {spark-role: driver}
+    spec:
+      serviceAccountName: spark
+      restartPolicy: Never
+      containers:
+        - name: driver
+          image: REPLACE_REGISTRY/scientific-lake:2026-11-30
+          command: [python, -m, infra.launch]
+          args: [benchmark, --schema, run_demo_001, --variant, smj, --label, smj_w2, --output, /evidence, --repeats, '3']
+          envFrom: [{secretRef: {name: lake-credentials}}]
+          env:
+            - {name: LAKE_IMAGE, value: 'REPLACE_REGISTRY/scientific-lake:2026-11-30'}
+            - {name: AWS_REGION, value: us-east-1}
+            - {name: SPARK_WORKERS, value: '2'}
+            - name: POD_IP
+              valueFrom: {fieldRef: {fieldPath: status.podIP}}
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+          resources:
+            requests: {cpu: '1', memory: 2Gi}
+            limits: {cpu: '2', memory: 3Gi}
+          volumeMounts: [{name: evidence, mountPath: /evidence}]
+      volumes: [{name: evidence, persistentVolumeClaim: {claimName: lake-evidence}}]

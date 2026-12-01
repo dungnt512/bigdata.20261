@@ -1,0 +1,15 @@
+# Optional GKE profile: exactly one Spark executor per worker VM.
+apiVersion: v1
+kind: Pod
+metadata:
+  labels: {spark-role: executor}
+spec:
+  nodeSelector: {lake-role: worker}
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels: {spark-role: executor}
+          topologyKey: kubernetes.io/hostname
+  containers:
+    - name: spark-kubernetes-executor

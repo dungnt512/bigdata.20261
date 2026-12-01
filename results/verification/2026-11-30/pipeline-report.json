@@ -1,0 +1,55 @@
+{
+  "run_id": "fixture_a",
+  "schema": "lake.run_fixture_a",
+  "snapshot": "synthetic-test-only",
+  "manifest_sha256": "76c4f4870b5f66afce4d41264a996445fec44b6e11bd4fe0447bf53961fa8f4c",
+  "code_version": "test",
+  "entities": {
+    "works": {
+      "input": 206,
+      "rejected": 3,
+      "output": 202,
+      "deduplicated": 1
+    },
+    "authors": {
+      "input": 3,
+      "rejected": 0,
+      "output": 3,
+      "deduplicated": 0,
+      "selected_output": 3
+    },
+    "institutions": {
+      "input": 2,
+      "rejected": 0,
+      "output": 2,
+      "deduplicated": 0,
+      "selected_output": 2
+    },
+    "topics": {
+      "input": 2,
+      "rejected": 0,
+      "output": 2,
+      "deduplicated": 0,
+      "selected_output": 2
+    }
+  },
+  "coverage": {
+    "authors": {
+      "total": 3,
+      "matched": 3
+    },
+    "institutions": {
+      "total": 2,
+      "matched": 2
+    },
+    "topics": {
+      "total": 2,
+      "matched": 2
+    }
+  },
+  "duplicate_keys": 0,
+  "gold_mismatches": 0,
+  "citation_closure": 0.5,
+  "failures": [],
+  "status": "published"
+}

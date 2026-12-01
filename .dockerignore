@@ -1,0 +1,12 @@
+.git
+.venv
+.tools
+.cache
+__pycache__
+**/__pycache__
+data
+results
+artifacts
+.env
+*.secret
+*.pdf

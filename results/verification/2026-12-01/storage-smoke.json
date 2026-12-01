@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "stack": "S3A raw -> Spark 3.5.7 -> Iceberg 1.8.1 JDBC/Postgres -> Trino 476",
+  "rows": [
+    [
+      3,
+      6
+    ]
+  ],
+  "table": "iceberg.smoke.sdfa9b6defad0",
+  "published_schema": "run_smoke_sdfa9b6defad0",
+  "limitation": "Synthetic single-machine smoke, not distributed scalability/fault evidence"
+}

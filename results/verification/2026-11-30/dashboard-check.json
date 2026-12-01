@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "schema": "run_smoke_sbc8c6ebb471c",
+  "dashboard_http": 200,
+  "chart_data_queries": [
+    "gold_01_publications",
+    "gold_02_citations",
+    "gold_06_topic_growth",
+    "gold_07_country_field",
+    "gold_04_collaboration",
+    "gold_05_oa",
+    "gold_08_international"
+  ],
+  "browser_visual_review": "pending",
+  "export_zip": "dashboard-export.zip"
+}

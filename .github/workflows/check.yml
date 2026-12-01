@@ -1,0 +1,21 @@
+name: checks
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  spark-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p results/local/integration
+      - run: docker build -t scientific-lake:test .
+      - run: >-
+          docker run --rm -v "$PWD:/app"
+          -e RUN_SPARK_TESTS=1 -e SPARK_LOCAL_IP=127.0.0.1
+          -e EVIDENCE_DIR=/app/results/local/integration
+          -e PYTHONWARNINGS=ignore::ResourceWarning
+          scientific-lake:test python -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-integration-evidence
+          path: results/local/integration
