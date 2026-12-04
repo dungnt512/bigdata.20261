@@ -4,5 +4,5 @@ WITH countries AS (
  GROUP BY a.work_id
 )
 SELECT w.publication_year, COUNT(*) AS internationally_collaborative_works
-FROM works w JOIN countries c ON w.work_id=c.work_id WHERE c.n>=2
+FROM works w JOIN countries c ON w.work_id=c.work_id WHERE c.n>=2 AND w.publication_year IS NOT NULL
 GROUP BY w.publication_year;

@@ -6,7 +6,11 @@ Project 4 — OpenAlex, nhóm 3 người.
 
 Đã bổ sung pipeline Spark/Iceberg có quarantine, DQ gate, 8 bảng Gold và registry công bố theo phiên bản; ingestion MinIO; bộ thí nghiệm join/skew/layout/scale/fault; cấu hình Kubernetes và dashboard Superset.
 
-Đã kiểm thử Spark/Iceberg thật trong Linux container, luồng MinIO → Spark → Iceberg/JDBC/Postgres → Trino, và 7 chart qua API Superset cùng export ZIP. Chưa triển khai lên Kubernetes, chưa có dữ liệu OpenAlex 20–60 GB, benchmark đa máy hoặc fault injection thật. Xem báo cáo kiểm chứng cập nhật trước khi sử dụng kết quả.
+Pilot `run_pilot_003` đã chạy trên Google Kubernetes Engine (GKE) với snapshot OpenAlex ngày 2026-10-14. Pilot dùng khoảng 1,21 GB đầu vào nén gồm Works, Institutions và Topics. Spark đã công bố 1.392.409 Works và 8 bảng Gold trong Iceberg. Trino đọc được kết quả và cả 7 biểu đồ Superset truy vấn thành công.
+
+Minh chứng pilot gồm [báo cáo chất lượng](results/verification/2026-12-03-gke-pilot-003/pipeline-report.json), [dung lượng file Iceberg](results/verification/2026-12-03-gke-pilot-003/iceberg-files.csv) và [bản export dashboard](results/verification/2026-12-03-gke-pilot-003/dashboard-export.zip).
+
+Phần Advanced+ còn cần chạy benchmark trên GKE, thực hiện thử nghiệm mất executor và chốt tập dữ liệu cho lượt đo chính thức. Số liệu benchmark từ fixture chỉ dùng để kiểm thử công cụ.
 
 ```powershell
 docker build -t scientific-lake:test .
@@ -24,5 +28,3 @@ docker run --rm -e RUN_SPARK_TESTS=1 -e SPARK_LOCAL_IP=127.0.0.1 scientific-lake
 - [Google Cloud: dự toán và hướng dẫn từng bước](docs/google-cloud.md)
 - [Xử lý review: ingestion OpenAlex thật và join lớn × lớn](docs/review-resolution.md)
 - [Kế hoạch gốc](docs/superpowers/plans/2026-11-24-scientific-knowledge-lake.md)
-
-Chưa có số liệu benchmark thực tế; không dùng số liệu fixture làm kết quả dự án.

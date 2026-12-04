@@ -262,14 +262,18 @@ kubectl apply -f data/gcp/trino.yaml
 kubectl -n lake rollout status deployment/trino --timeout=600s
 kubectl -n lake rollout status deployment/trino-worker --timeout=600s
 kubectl -n lake exec deployment/postgres -- sh -c 'createdb -U "$POSTGRES_USER" superset'
-kubectl apply -f data/gcp/superset.yaml
+$superset = (Get-Content -Raw -Encoding utf8 data/gcp/superset.yaml) -split '(?m)^---\s*$', 2
+$superset[0] | kubectl apply -f -
 kubectl -n lake wait --for=condition=complete job/superset-init --timeout=600s
+$superset[1] | kubectl apply -f -
 kubectl -n lake rollout status deployment/superset --timeout=600s
 kubectl -n lake exec deployment/superset -- python /app/infra/dashboard.py --schema "run_$RunId"
 kubectl -n lake port-forward deployment/superset 8088:8088
 ```
 
-createdb và superset-init chỉ chạy lần đầu. Trình duyệt mở http://127.0.0.1:8088; username `student`, mật khẩu trong secret local. Không mở LoadBalancer chỉ để nhóm xem dashboard; dùng port-forward của thành viên có quyền truy cập. Nhóm tự kiểm tra biểu đồ/filter và diễn giải trước khi export trên dữ liệu thật.
+`createdb` và `superset-init` chỉ chạy lần đầu. Chạy từng lệnh và chỉ tạo Deployment sau khi Job báo `condition met`. Nếu Job lỗi hoặc hết thời gian chờ, xem `kubectl -n lake logs job/superset-init` trước khi tiếp tục. Job và Pod web cùng khởi động có thể tranh nhau tạo bảng quyền trong database metadata.
+
+Mở http://127.0.0.1:8088 trong trình duyệt, đăng nhập bằng `student` và mật khẩu Superset trong secret local. Nhóm có thể dùng port-forward để xem dashboard. Kiểm tra biểu đồ và thử các bộ lọc đã cấu hình trước khi export.
 
 Nếu pod Pending do tài nguyên, xem describe/events trước. Chạy theo giai đoạn; không thêm nhiều node một cách mù quáng. Cấu hình pilot không bảo đảm đạt SLA cho mọi query 60 GB.
 

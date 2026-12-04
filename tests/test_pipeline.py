@@ -34,6 +34,7 @@ class PipelineTests(unittest.TestCase):
                 works.append({"id": f"W{year}{i+100}", "publication_year": year,
                               "primary_topic": {"id": "T1"}, "cited_by_count": 0})
         works.append("{broken")
+        works.extend([{"id": "W9998"}, {"id": "W9999", "publication_year": 2200}])
         works.append({"id": "W2", "publication_year": 2024, "updated_date": "2025-01-01", "cited_by_count": 999})
         entities = {
             "works": works,
@@ -71,7 +72,10 @@ class PipelineTests(unittest.TestCase):
         report = pipeline(self.spark, self.manifest, "fixture_a", "test", max_reject=0.02)
         self.assertEqual(report["status"], "published")
         self.assertEqual(report["entities"]["works"]["rejected"], 3)
-        self.assertEqual(report["entities"]["works"]["deduplicated"], 1)
+        self.assertEqual(report["entities"]["works"]["deduplicated"], 2)
+        self.assertEqual(report["entities"]["works"]["missing_publication_year"], 1)
+        self.assertIsNone(self.spark.table("lake.run_fixture_a.works").where("work_id='W9998'").first().publication_year)
+        self.assertEqual(self.spark.table("lake.run_fixture_a.gold_01_publications").where("publication_year IS NULL").count(), 0)
         self.assertEqual(self.spark.table("lake.run_fixture_a.works").where("work_id='W2'").first().cited_by_count, 0)
         self.assertEqual(report["citation_closure"], 0.5)
         self.assertEqual(self.spark.table("lake.run_fixture_a.quarantine_works").count(), 3)

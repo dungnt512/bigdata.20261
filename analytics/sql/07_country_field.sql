@@ -7,4 +7,4 @@ WITH wc AS (
 SELECT w.publication_year, wc.country_code, t.field_name, COUNT(*) AS publications
 FROM works w JOIN wc ON w.work_id=wc.work_id
 JOIN topics t ON w.primary_topic_id=t.topic_id
-GROUP BY w.publication_year, wc.country_code, t.field_name;
+WHERE w.publication_year IS NOT NULL GROUP BY w.publication_year, wc.country_code, t.field_name;

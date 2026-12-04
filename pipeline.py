@@ -50,8 +50,7 @@ def prepare(spark, paths, entity, ns):
     reason = (F.when(F.col("r").isNull() | F.col("r._corrupt_record").isNotNull(), "invalid_json_or_schema")
               .when(F.col(key).isNull(), "invalid_entity_id"))
     if entity == "works":
-        reason = (reason.when(F.col("r.publication_year").isNull() |
-                              ~F.col("r.publication_year").between(1000, 2100), "invalid_publication_year")
+        reason = (reason.when(~F.col("r.publication_year").between(1000, 2100), "invalid_publication_year")
                   .when(F.col("r.cited_by_count") < 0, "negative_citations"))
     parsed = parsed.withColumn("reason", reason).cache()
     total = parsed.count()
@@ -65,10 +64,16 @@ def prepare(spark, paths, entity, ns):
                    F.sha2(F.to_json(F.struct(*[F.col(c) for c in valid.columns if c != "source_file"])), 256).desc())
     rows = valid.withColumn("_row", F.row_number().over(window)).where("_row=1").drop("_row", "_corrupt_record")
     rows = rows.persist(StorageLevel.DISK_ONLY)  # Keep lineage to frozen raw for executor-loss recomputation.
-    output = rows.count()
+    counts = {}
+    if entity == "works":
+        stats = rows.agg(F.count("*").alias("output"), F.count("publication_year").alias("dated")).first()
+        output = stats.output
+        counts["missing_publication_year"] = output - stats.dated
+    else:
+        output = rows.count()
     parsed.unpersist()
     return rows, {"input": total, "rejected": rejected, "output": output,
-                  "deduplicated": total-rejected-output}
+                  "deduplicated": total-rejected-output, **counts}
 
 
 def work_tables(frame):
@@ -166,14 +171,15 @@ def pipeline(spark, manifest, run_id, code_version, max_reject=0.01, min_coverag
             expected = spark.sql(path.read_text(encoding="utf-8"))
             save(expected, ns + "." + name)
         # Independent, cheaper invariants; do not rerun every expensive Gold query.
-        silver_count = spark.table(ns+".works").count()
+        works_counts = report["entities"]["works"]
+        dated_count = works_counts["output"] - works_counts["missing_publication_year"]
         pub_count = spark.table(ns+".gold_01_publications").agg(F.sum("publications")).first()[0] or 0
         oa_count = spark.table(ns+".gold_05_oa").agg(F.sum("total_works")).first()[0] or 0
         wi = spark.table(ns+".work_author_institutions").select("work_id", "institution_id").distinct()
         sizes = wi.groupBy("work_id").count()
         expected_pairs = sizes.agg(F.sum(F.expr("count * (count - 1) DIV 2"))).first()[0] or 0
         actual_pairs = spark.table(ns+".gold_04_collaboration").agg(F.sum("shared_works")).first()[0] or 0
-        report["gold_validation"] = {"publications": [silver_count, pub_count], "oa_total": [silver_count, oa_count],
+        report["gold_validation"] = {"publications": [dated_count, pub_count], "oa_total": [dated_count, oa_count],
                                      "collaboration_pairs": [expected_pairs, actual_pairs]}
         report["gold_mismatches"] = sum(a != b for a, b in report["gold_validation"].values())
     failures = gate(report, max_reject, min_coverage)

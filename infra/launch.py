@@ -22,12 +22,14 @@ def main():
         "spark.kubernetes.driver.pod.name": os.environ["POD_NAME"],
         "spark.executor.instances": str(workers),
         "spark.executor.cores": "1",
-        "spark.executor.memory": "2g",
+        "spark.executor.memory": os.environ.get("SPARK_EXECUTOR_MEMORY", "2g"),
         "spark.kubernetes.executor.secretKeyRef.AWS_ACCESS_KEY_ID": "lake-credentials:AWS_ACCESS_KEY_ID",
         "spark.kubernetes.executor.secretKeyRef.AWS_SECRET_ACCESS_KEY": "lake-credentials:AWS_SECRET_ACCESS_KEY",
         "spark.executorEnv.AWS_REGION": "us-east-1",
         "spark.executorEnv.PYTHONPATH": "/app",
     }
+    if os.environ.get("SPARK_EXECUTOR_MEMORY_OVERHEAD"):
+        props["spark.executor.memoryOverhead"] = os.environ["SPARK_EXECUTOR_MEMORY_OVERHEAD"]
     if os.environ.get("SPARK_EXECUTOR_NODE_ROLE"):
         props["spark.kubernetes.executor.node.selector.lake-role"] = os.environ["SPARK_EXECUTOR_NODE_ROLE"]
     if os.environ.get("SPARK_EXECUTOR_POD_TEMPLATE"):
