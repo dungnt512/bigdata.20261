@@ -1,0 +1,101 @@
+[
+  {
+    "job_group": "collab_layout_year_2023_0",
+    "task_attempts": 402,
+    "task_max_median": 12.7,
+    "task_duration_median_ms": 20.0,
+    "task_duration_max_ms": 254,
+    "shuffle_remote_read_bytes": 0,
+    "shuffle_local_read_bytes": 109007,
+    "shuffle_write_bytes": 109007,
+    "input_bytes": 20714,
+    "disk_spill": 0,
+    "memory_spill": 0,
+    "shuffle_read_bytes": 109007,
+    "peak_task_execution_memory": 134610912,
+    "stages": {
+      "16": {
+        "task_attempts": 200,
+        "max_median": 10.16
+      },
+      "17": {
+        "task_attempts": 200,
+        "max_median": 7.083333333333333
+      },
+      "14": {
+        "task_attempts": 1,
+        "max_median": 1.0
+      },
+      "15": {
+        "task_attempts": 1,
+        "max_median": 1.0
+      }
+    }
+  },
+  {
+    "job_group": "collab_layout_year_2023_1",
+    "task_attempts": 402,
+    "task_max_median": 10.176470588235293,
+    "task_duration_median_ms": 17.0,
+    "task_duration_max_ms": 173,
+    "shuffle_remote_read_bytes": 0,
+    "shuffle_local_read_bytes": 109007,
+    "shuffle_write_bytes": 109007,
+    "input_bytes": 20714,
+    "disk_spill": 0,
+    "memory_spill": 0,
+    "shuffle_read_bytes": 109007,
+    "peak_task_execution_memory": 134610912,
+    "stages": {
+      "18": {
+        "task_attempts": 1,
+        "max_median": 1.0
+      },
+      "19": {
+        "task_attempts": 1,
+        "max_median": 1.0
+      },
+      "20": {
+        "task_attempts": 200,
+        "max_median": 3.6
+      },
+      "21": {
+        "task_attempts": 200,
+        "max_median": 4.0
+      }
+    }
+  },
+  {
+    "job_group": "collab_layout_year_2023_2",
+    "task_attempts": 402,
+    "task_max_median": 8.6875,
+    "task_duration_median_ms": 16.0,
+    "task_duration_max_ms": 139,
+    "shuffle_remote_read_bytes": 0,
+    "shuffle_local_read_bytes": 109007,
+    "shuffle_write_bytes": 109007,
+    "input_bytes": 20714,
+    "disk_spill": 0,
+    "memory_spill": 0,
+    "shuffle_read_bytes": 109007,
+    "peak_task_execution_memory": 134610912,
+    "stages": {
+      "24": {
+        "task_attempts": 200,
+        "max_median": 2.4285714285714284
+      },
+      "25": {
+        "task_attempts": 200,
+        "max_median": 4.4
+      },
+      "22": {
+        "task_attempts": 1,
+        "max_median": 1.0
+      },
+      "23": {
+        "task_attempts": 1,
+        "max_median": 1.0
+      }
+    }
+  }
+]

@@ -10,7 +10,7 @@ Pilot `run_pilot_003` đã chạy trên Google Kubernetes Engine (GKE) với sna
 
 Minh chứng pilot gồm [báo cáo chất lượng](results/verification/2026-12-03-gke-pilot-003/pipeline-report.json), [dung lượng file Iceberg](results/verification/2026-12-03-gke-pilot-003/iceberg-files.csv) và [bản export dashboard](results/verification/2026-12-03-gke-pilot-003/dashboard-export.zip).
 
-Phần Advanced+ còn cần chạy benchmark trên GKE, thực hiện thử nghiệm mất executor và chốt tập dữ liệu cho lượt đo chính thức. Số liệu benchmark từ fixture chỉ dùng để kiểm thử công cụ.
+Đã hoàn thành 17 Job và 51 lượt đo trên GKE cho pilot, gồm join, skew, partition, tăng dữ liệu, tăng số worker và phục hồi khi mất executor. [Báo cáo benchmark](results/verification/2026-12-10-gke-benchmarks/benchmark-report.md) kèm số đo từng lượt, execution plan, metric và ảnh Spark UI. Các mức 25%, 50% và 100% đều lấy từ pilot 1,21 GB đầu vào nén. Quy mô 20–60 GB chưa được kiểm chứng.
 
 ```powershell
 docker build -t scientific-lake:test .

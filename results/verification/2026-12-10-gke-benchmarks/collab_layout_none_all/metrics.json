@@ -1,0 +1,101 @@
+[
+  {
+    "job_group": "collab_layout_none_all_0",
+    "task_attempts": 500,
+    "task_max_median": 8.615384615384615,
+    "task_duration_median_ms": 26.0,
+    "task_duration_max_ms": 224,
+    "shuffle_remote_read_bytes": 0,
+    "shuffle_local_read_bytes": 3064710,
+    "shuffle_write_bytes": 3064710,
+    "input_bytes": 1669138,
+    "disk_spill": 0,
+    "memory_spill": 0,
+    "shuffle_read_bytes": 3064710,
+    "peak_task_execution_memory": 134610912,
+    "stages": {
+      "16": {
+        "task_attempts": 200,
+        "max_median": 3.7333333333333334
+      },
+      "13": {
+        "task_attempts": 50,
+        "max_median": 2.658536585365854
+      },
+      "14": {
+        "task_attempts": 50,
+        "max_median": 1.9452054794520548
+      },
+      "15": {
+        "task_attempts": 200,
+        "max_median": 7.466666666666667
+      }
+    }
+  },
+  {
+    "job_group": "collab_layout_none_all_1",
+    "task_attempts": 500,
+    "task_max_median": 7.782608695652174,
+    "task_duration_median_ms": 23.0,
+    "task_duration_max_ms": 179,
+    "shuffle_remote_read_bytes": 0,
+    "shuffle_local_read_bytes": 3064710,
+    "shuffle_write_bytes": 3064710,
+    "input_bytes": 1669138,
+    "disk_spill": 0,
+    "memory_spill": 0,
+    "shuffle_read_bytes": 3064710,
+    "peak_task_execution_memory": 134610912,
+    "stages": {
+      "17": {
+        "task_attempts": 50,
+        "max_median": 2.5390070921985815
+      },
+      "18": {
+        "task_attempts": 50,
+        "max_median": 1.5714285714285714
+      },
+      "19": {
+        "task_attempts": 200,
+        "max_median": 2.1923076923076925
+      },
+      "20": {
+        "task_attempts": 200,
+        "max_median": 3.230769230769231
+      }
+    }
+  },
+  {
+    "job_group": "collab_layout_none_all_2",
+    "task_attempts": 500,
+    "task_max_median": 6.421052631578948,
+    "task_duration_median_ms": 19.0,
+    "task_duration_max_ms": 122,
+    "shuffle_remote_read_bytes": 0,
+    "shuffle_local_read_bytes": 3064710,
+    "shuffle_write_bytes": 3064710,
+    "input_bytes": 1669138,
+    "disk_spill": 0,
+    "memory_spill": 0,
+    "shuffle_read_bytes": 3064710,
+    "peak_task_execution_memory": 134610912,
+    "stages": {
+      "24": {
+        "task_attempts": 200,
+        "max_median": 3.1818181818181817
+      },
+      "21": {
+        "task_attempts": 50,
+        "max_median": 1.7183098591549295
+      },
+      "22": {
+        "task_attempts": 50,
+        "max_median": 1.635036496350365
+      },
+      "23": {
+        "task_attempts": 200,
+        "max_median": 3.5238095238095237
+      }
+    }
+  }
+]

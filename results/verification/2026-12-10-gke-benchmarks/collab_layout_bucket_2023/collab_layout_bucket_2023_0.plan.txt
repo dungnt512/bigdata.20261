@@ -1,0 +1,35 @@
+BEFORE
+*(6) HashAggregate(keys=[publication_year#85], functions=[count(1)], output=[publication_year#85, count#151L])
++- Exchange hashpartitioning(publication_year#85, 200), ENSURE_REQUIREMENTS, [plan_id=400]
+   +- *(5) HashAggregate(keys=[publication_year#85], functions=[partial_count(1)], output=[publication_year#85, count#161L])
+      +- *(5) Project [publication_year#85]
+         +- *(5) SortMergeJoin [work_id#83], [work_id#127], Inner, (institution_id#84 < institution_id#128)
+            :- *(2) Sort [work_id#83 ASC NULLS FIRST], false, 0
+            :  +- Exchange hashpartitioning(work_id#83, 200), ENSURE_REQUIREMENTS, [plan_id=381]
+            :     +- *(1) Filter isnotnull(institution_id#84)
+            :        +- *(1) ColumnarToRow
+            :           +- BatchScan lake.run_pilot_003.bench_collab_layout_bucket_2023[work_id#83, institution_id#84, publication_year#85] lake.run_pilot_003.bench_collab_layout_bucket_2023 (branch=null) [filters=publication_year IS NOT NULL, publication_year = 2023, work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            +- *(4) Sort [work_id#127 ASC NULLS FIRST], false, 0
+               +- Exchange hashpartitioning(work_id#127, 200), ENSURE_REQUIREMENTS, [plan_id=391]
+                  +- *(3) Project [work_id#127, institution_id#128]
+                     +- *(3) Filter isnotnull(institution_id#128)
+                        +- *(3) ColumnarToRow
+                           +- BatchScan lake.run_pilot_003.bench_collab_layout_bucket_2023[work_id#127, institution_id#128, publication_year#129] lake.run_pilot_003.bench_collab_layout_bucket_2023 (branch=null) [filters=publication_year IS NOT NULL, publication_year = 2023, work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+
+AFTER ACTION
+*(6) HashAggregate(keys=[publication_year#85], functions=[count(1)], output=[publication_year#85, count#151L])
++- Exchange hashpartitioning(publication_year#85, 200), ENSURE_REQUIREMENTS, [plan_id=400]
+   +- *(5) HashAggregate(keys=[publication_year#85], functions=[partial_count(1)], output=[publication_year#85, count#161L])
+      +- *(5) Project [publication_year#85]
+         +- *(5) SortMergeJoin [work_id#83], [work_id#127], Inner, (institution_id#84 < institution_id#128)
+            :- *(2) Sort [work_id#83 ASC NULLS FIRST], false, 0
+            :  +- Exchange hashpartitioning(work_id#83, 200), ENSURE_REQUIREMENTS, [plan_id=381]
+            :     +- *(1) Filter isnotnull(institution_id#84)
+            :        +- *(1) ColumnarToRow
+            :           +- BatchScan lake.run_pilot_003.bench_collab_layout_bucket_2023[work_id#83, institution_id#84, publication_year#85] lake.run_pilot_003.bench_collab_layout_bucket_2023 (branch=null) [filters=publication_year IS NOT NULL, publication_year = 2023, work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            +- *(4) Sort [work_id#127 ASC NULLS FIRST], false, 0
+               +- Exchange hashpartitioning(work_id#127, 200), ENSURE_REQUIREMENTS, [plan_id=391]
+                  +- *(3) Project [work_id#127, institution_id#128]
+                     +- *(3) Filter isnotnull(institution_id#128)
+                        +- *(3) ColumnarToRow
+                           +- BatchScan lake.run_pilot_003.bench_collab_layout_bucket_2023[work_id#127, institution_id#128, publication_year#129] lake.run_pilot_003.bench_collab_layout_bucket_2023 (branch=null) [filters=publication_year IS NOT NULL, publication_year = 2023, work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []

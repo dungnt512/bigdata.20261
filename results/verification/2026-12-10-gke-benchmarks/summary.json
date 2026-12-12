@@ -1,0 +1,155 @@
+{
+  "collab_smj_w1": {
+    "job": "lake-benchmark-collab-w1",
+    "application": "spark-8a55f7feb4d6464dbe355e0528574048",
+    "median_seconds": 42.5492806310001,
+    "input_rows": 62501,
+    "digest": "7107178c971ef6d8c35f1d588fd54d16230c4298164f47c8694fa2da95247145",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "country_smj_w1": {
+    "job": "lake-benchmark-country-smj-w1",
+    "application": "spark-2fa864b945f84b5d9228681b391e7e18",
+    "median_seconds": 46.17324677400006,
+    "input_rows": 62501,
+    "digest": "2c345f65092a0fe80635b6b35c783f35d7d035082d584c7754a303d554bedf07",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "country_bhj_w1": {
+    "job": "lake-benchmark-country-bhj-w1",
+    "application": "spark-c00fa6194c0e41caaf28f400bffa68c8",
+    "median_seconds": 36.054931201000045,
+    "input_rows": 62501,
+    "digest": "2c345f65092a0fe80635b6b35c783f35d7d035082d584c7754a303d554bedf07",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "country_shj_w1": {
+    "job": "lake-benchmark-country-shj-w1",
+    "application": "spark-018c3711a9c541db9331ae1e55cefa06",
+    "median_seconds": 45.70559340799991,
+    "input_rows": 62501,
+    "digest": "2c345f65092a0fe80635b6b35c783f35d7d035082d584c7754a303d554bedf07",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "country_aqe_w1": {
+    "job": "lake-benchmark-country-aqe-w1",
+    "application": "spark-b3a2940d20184019b91f7180717b8110",
+    "median_seconds": 19.01885730899994,
+    "input_rows": 62501,
+    "digest": "2c345f65092a0fe80635b6b35c783f35d7d035082d584c7754a303d554bedf07",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "country_salt_w1": {
+    "job": "lake-benchmark-country-salt-w1",
+    "application": "spark-3868707684734584b319cc01b8a488a2",
+    "median_seconds": 49.14496440000039,
+    "input_rows": 62501,
+    "digest": "2c345f65092a0fe80635b6b35c783f35d7d035082d584c7754a303d554bedf07",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "collab_p25_w1": {
+    "job": "lake-benchmark-collab-p25-w1",
+    "application": "spark-079479f22a1d4ea1b7cad4d3e3444305",
+    "median_seconds": 34.55928063500005,
+    "input_rows": 15836,
+    "digest": "dd0c5ef59cbb2909e31e3e1da022ed6b5ef729c04427358f83b7ecc40f559acc",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "collab_p50_w1": {
+    "job": "lake-benchmark-collab-p50-w1",
+    "application": "spark-e96066a6823b4f08b4f8f0fee655ce23",
+    "median_seconds": 37.97197426699995,
+    "input_rows": 31157,
+    "digest": "ce84896dc771096e24313dccd25bfdbc995aed0268af33bfa44e5a1f82e3b132",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "collab_layout_none_all": {
+    "job": "lake-benchmark-collab-layout-none-all",
+    "application": "spark-42feee90add94b8ba8dfee80ce852072",
+    "median_seconds": 15.073759723999956,
+    "input_rows": 62501,
+    "digest": "7107178c971ef6d8c35f1d588fd54d16230c4298164f47c8694fa2da95247145",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "collab_layout_none_2023": {
+    "job": "lake-benchmark-collab-layout-none-2023",
+    "application": "spark-c2966c1fa6ba488fb8b0ff2ce41f35de",
+    "median_seconds": 16.238578901999972,
+    "input_rows": 1786,
+    "digest": "1270eab55b2aaed66870718c9579da4c744cb42c469bab2904c907a25f0ad4fa",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "collab_layout_year_all": {
+    "job": "lake-benchmark-collab-layout-year-all",
+    "application": "spark-5e2b50c56f8b4af6a48824e1007f0d27",
+    "median_seconds": 17.642587058000117,
+    "input_rows": 62501,
+    "digest": "7107178c971ef6d8c35f1d588fd54d16230c4298164f47c8694fa2da95247145",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "collab_layout_year_2023": {
+    "job": "lake-benchmark-collab-layout-year-2023",
+    "application": "spark-96301f87d2c84be3a78c465ec30695e3",
+    "median_seconds": 7.140898836999895,
+    "input_rows": 1786,
+    "digest": "1270eab55b2aaed66870718c9579da4c744cb42c469bab2904c907a25f0ad4fa",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "collab_layout_bucket_all": {
+    "job": "lake-benchmark-collab-layout-bucket-all",
+    "application": "spark-cf438b475e40430bb5cece7b53d7596b",
+    "median_seconds": 74.88977867600079,
+    "input_rows": 62501,
+    "digest": "7107178c971ef6d8c35f1d588fd54d16230c4298164f47c8694fa2da95247145",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "collab_layout_bucket_2023": {
+    "job": "lake-benchmark-collab-layout-bucket-2023",
+    "application": "spark-facee7ab012c41ed9b78805260a97c6b",
+    "median_seconds": 8.077817164999942,
+    "input_rows": 1786,
+    "digest": "1270eab55b2aaed66870718c9579da4c744cb42c469bab2904c907a25f0ad4fa",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "collab_smj_w2": {
+    "job": "lake-benchmark-collab-smj-w2",
+    "application": "spark-d4f5c900823d426b9b4cbf1ec73fe88d",
+    "median_seconds": 26.711861758999476,
+    "input_rows": 62501,
+    "digest": "7107178c971ef6d8c35f1d588fd54d16230c4298164f47c8694fa2da95247145",
+    "metrics_groups": 3,
+    "fault_executed": false
+  },
+  "collab_fault_w2": {
+    "job": "lake-benchmark-collab-fault-w2",
+    "application": "spark-028612760f374faf891afefa09b97959",
+    "median_seconds": 51.6131335809996,
+    "input_rows": 62501,
+    "digest": "7107178c971ef6d8c35f1d588fd54d16230c4298164f47c8694fa2da95247145",
+    "metrics_groups": 3,
+    "fault_executed": true
+  },
+  "collab_smj_w4": {
+    "job": "lake-benchmark-collab-smj-w4",
+    "application": "spark-c71ba2ae4a7f4afca45f0e85ebf579cf",
+    "median_seconds": 17.382819993999874,
+    "input_rows": 62501,
+    "digest": "7107178c971ef6d8c35f1d588fd54d16230c4298164f47c8694fa2da95247145",
+    "metrics_groups": 3,
+    "fault_executed": false
+  }
+}

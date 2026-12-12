@@ -1,0 +1,11 @@
+{
+  "stage_id": 21,
+  "job_groups": [
+    "collab_fault_w2_0"
+  ],
+  "completed_tasks_at_injection": 82,
+  "total_tasks": 200,
+  "executor_removed_events": 1,
+  "retried_task_attempts": 2,
+  "digest_matches_baseline_w2": true
+}

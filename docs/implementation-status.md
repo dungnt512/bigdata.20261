@@ -1,6 +1,8 @@
 # Trạng thái triển khai và kiểm chứng
 
-> **Cập nhật 2026-12-04:** Pilot `run_pilot_003` đã chạy trên GKE với Works, Institutions và Topics. Trino đọc được bảng Iceberg và 7 biểu đồ Superset đã qua kiểm tra API. Xem [minh chứng trên GKE](../results/verification/2026-12-03-gke-pilot-003). Phần bên dưới ghi lại quá trình kiểm thử cục bộ trước khi triển khai pilot. Benchmark và thử mất executor trên GKE vẫn cần thực hiện.
+> **Cập nhật 2026-12-11:** Đã hoàn thành 17 Job và 51 lượt đo trên GKE, gồm thử mất executor trong lúc join. Spark hoàn tất với digest khớp lượt đối chứng. Xem [báo cáo và minh chứng benchmark](../results/verification/2026-12-10-gke-benchmarks/benchmark-report.md). Phạm vi đo là pilot 1,21 GB đầu vào nén.
+
+> **Cập nhật 2026-12-04:** Pilot `run_pilot_003` đã chạy trên GKE với Works, Institutions và Topics. Trino đọc được bảng Iceberg và 7 biểu đồ Superset đã qua kiểm tra API. Xem [minh chứng trên GKE](../results/verification/2026-12-03-gke-pilot-003). Các mục có ngày cũ bên dưới ghi lại quá trình kiểm thử cục bộ trước khi triển khai pilot.
 
 > **Cập nhật 2026-12-01:** Xem [kết quả xử lý review](review-resolution.md). Bộ bắt buộc đổi thành Works/Institutions/Topics, SHA-256 được tự tính khi ingest, có CLI khóa manifest, skip trước download, fault lookup theo driver UID và benchmark self-join lớn × lớn. Gold hiện kiểm invariant độc lập, không tính lại toàn bộ SQL để exceptAll.
 
