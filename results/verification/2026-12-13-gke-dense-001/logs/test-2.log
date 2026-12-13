@@ -1,0 +1,134 @@
+﻿test_kubernetes_documents_and_rbac_scope (test_config.ConfigTests.test_kubernetes_documents_and_rbac_scope) ... ok
+test_vietnamese_docs_are_utf8 (test_config.ConfigTests.test_vietnamese_docs_are_utf8) ... ok
+test_download_integrity_skip_and_failure_cleanup (test_core.CoreTests.test_download_integrity_skip_and_failure_cleanup) ... ok
+test_rebuild_dedup_closure_and_collaboration_grain (test_core.CoreTests.test_rebuild_dedup_closure_and_collaboration_grain) ... ok
+test_selection_independent_of_listing_order_and_budget (test_core.CoreTests.test_selection_independent_of_listing_order_and_budget) ... ok
+test_strict_typed_ids_and_missing_affiliation (test_core.CoreTests.test_strict_typed_ids_and_missing_affiliation) ... ok
+test_chart_params_build_adhoc_metrics_and_filters (test_dashboard_spec.DashboardSpecTests.test_chart_params_build_adhoc_metrics_and_filters) ... ok
+test_plan_skips_graph_charts_until_graph_tables_exist (test_dashboard_spec.DashboardSpecTests.test_plan_skips_graph_charts_until_graph_tables_exist) ... ok
+test_spec_is_consistent (test_dashboard_spec.DashboardSpecTests.test_spec_is_consistent) ... ok
+test_compare_refuses_wrong_result (test_experiments.ExperimentTests.test_compare_refuses_wrong_result) ... ok
+test_fault_client_driver_needs_no_application_label (test_experiments.ExperimentTests.test_fault_client_driver_needs_no_application_label) ... ok
+test_fault_selects_only_correct_executors (test_experiments.ExperimentTests.test_fault_selects_only_correct_executors) ... ok
+test_metrics_retry_and_peak_memory (test_experiments.ExperimentTests.test_metrics_retry_and_peak_memory) ... ok
+test_low_cost_placement_and_actual_worker_isolation (test_gcp_profile.GcpProfileTests.test_low_cost_placement_and_actual_worker_isolation) ... ok
+test_code_configmap_is_mounted_at_app_and_must_be_current (test_gke_jobs.CodeOverlayTests.test_code_configmap_is_mounted_at_app_and_must_be_current) ... ok
+test_benchmark_graph_ingest_and_evidence (test_gke_jobs.GkeJobTests.test_benchmark_graph_ingest_and_evidence) ... ok
+test_pipeline_job_reads_manifest_from_minio_and_sizes_executors (test_gke_jobs.GkeJobTests.test_pipeline_job_reads_manifest_from_minio_and_sizes_executors) ... ok
+test_digest_follows_dockerignore_and_line_endings (test_gke_jobs.SourceVersionTests.test_digest_follows_dockerignore_and_line_endings) ... ok
+test_mass_conserved_with_dangling_node (test_graph.ReferencePageRankTests.test_mass_conserved_with_dangling_node) ... ok
+test_uniform_on_cycle_and_without_edges (test_graph.ReferencePageRankTests.test_uniform_on_cycle_and_without_edges) ... ok
+26/12/13 05:09:33 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+{"label": "t_none", "iteration": 1, "seconds": 2.318702728999938, "delta": 0.4760000000000001, "rank_total": 1.0, "plan_leaves": 6, "checkpointed": false, "checkpoint_mode": "none", "job_group": "t_none_iter1"}
+{"label": "t_none", "iteration": 2, "seconds": 2.1753123089999917, "delta": 0.30056000000000005, "rank_total": 1.0, "plan_leaves": 14, "checkpointed": false, "checkpoint_mode": "none", "job_group": "t_none_iter2"}
+{"label": "t_none", "iteration": 3, "seconds": 2.586213832999988, "delta": 0.23975440000000003, "rank_total": 1.0000000000000002, "plan_leaves": 30, "checkpointed": false, "checkpoint_mode": "none", "job_group": "t_none_iter3"}
+{"label": "t_none", "iteration": 4, "seconds": 4.996899825000014, "delta": 0.20245490399999996, "rank_total": 1.0000000000000002, "plan_leaves": 62, "checkpointed": false, "checkpoint_mode": "none", "job_group": "t_none_iter4"}
+{"label": "t_none", "iteration": 5, "seconds": 7.303015336000044, "delta": 0.17185949128, "rank_total": 1.0000000000000002, "plan_leaves": 126, "checkpointed": false, "checkpoint_mode": "none", "job_group": "t_none_iter5"}
+{"label": "t_local", "iteration": 1, "seconds": 1.0775791109999773, "delta": 0.4760000000000001, "rank_total": 1.0, "plan_leaves": 6, "checkpointed": false, "checkpoint_mode": "local", "job_group": "t_local_iter1"}
+{"label": "t_local", "iteration": 2, "seconds": 1.2506560650000438, "delta": 0.30056000000000005, "rank_total": 1.0, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "local", "job_group": "t_local_iter2"}
+{"label": "t_local", "iteration": 3, "seconds": 0.8822293499999887, "delta": 0.23975440000000003, "rank_total": 1.0000000000000002, "plan_leaves": 4, "checkpointed": false, "checkpoint_mode": "local", "job_group": "t_local_iter3"}
+{"label": "t_local", "iteration": 4, "seconds": 1.0175743180000154, "delta": 0.20245490399999996, "rank_total": 1.0000000000000002, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "local", "job_group": "t_local_iter4"}
+{"label": "t_local", "iteration": 5, "seconds": 0.6934679790000473, "delta": 0.17185949128, "rank_total": 1.0000000000000002, "plan_leaves": 4, "checkpointed": false, "checkpoint_mode": "local", "job_group": "t_local_iter5"}
+{"label": "t_reliable", "iteration": 1, "seconds": 0.6842138439999417, "delta": 0.4760000000000001, "rank_total": 1.0, "plan_leaves": 6, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "t_reliable_iter1"}
+{"label": "t_reliable", "iteration": 2, "seconds": 1.1212157659999775, "delta": 0.30056000000000005, "rank_total": 1.0, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "t_reliable_iter2"}
+{"label": "t_reliable", "iteration": 3, "seconds": 0.6655361039998979, "delta": 0.23975440000000003, "rank_total": 1.0000000000000002, "plan_leaves": 4, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "t_reliable_iter3"}
+{"label": "t_reliable", "iteration": 4, "seconds": 0.9220335880000903, "delta": 0.20245490399999996, "rank_total": 1.0000000000000002, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "t_reliable_iter4"}
+{"label": "t_reliable", "iteration": 5, "seconds": 0.703368505999947, "delta": 0.17185949128, "rank_total": 1.0000000000000002, "plan_leaves": 4, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "t_reliable_iter5"}
+
+[Stage 0:>                                                          (0 + 2) / 2]
+
+[Stage 0:=============================>                             (1 + 1) / 2]
+
+                                                                                
+
+[Stage 1:>                                                          (0 + 2) / 2]
+
+                                                                                
+
+[Stage 5:>                                                          (0 + 2) / 2]
+
+                                                                                
+test_matches_oracle_in_every_checkpoint_mode (test_graph.SparkGraphTests.test_matches_oracle_in_every_checkpoint_mode) ... 
+[Stage 23:>                                                         (0 + 2) / 2]
+
+                                                                                
+
+[Stage 124:============================>                            (1 + 1) / 2]
+
+                                                                                
+ok
+test_numeric_ids (test_graph.SparkGraphTests.test_numeric_ids) ... ok
+{"label": "gt_collab", "iteration": 1, "seconds": 0.8392865049999045, "delta": 0.306, "rank_total": 1.0000000000000002, "plan_leaves": 10, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter1"}
+{"label": "gt_collab", "iteration": 2, "seconds": 1.211061883999946, "delta": 0.10596666666666668, "rank_total": 1.0000000000000002, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter2"}
+{"label": "gt_collab", "iteration": 3, "seconds": 0.6050971409999875, "delta": 0.036847500000000005, "rank_total": 1.0000000000000002, "plan_leaves": 6, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter3"}
+{"label": "gt_collab", "iteration": 4, "seconds": 0.9968057439999711, "delta": 0.016472197222222262, "rank_total": 1.0000000000000002, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter4"}
+{"label": "gt_collab", "iteration": 5, "seconds": 0.6833403510000835, "delta": 0.008174037868055567, "rank_total": 1.0, "plan_leaves": 6, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter5"}
+{"label": "gt_collab", "iteration": 6, "seconds": 1.0186214899999868, "delta": 0.0033021535368055743, "rank_total": 1.0, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter6"}
+{"label": "gt_collab", "iteration": 7, "seconds": 0.6711262490000536, "delta": 0.0021308877790310043, "rank_total": 1.0000000000000002, "plan_leaves": 6, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter7"}
+{"label": "gt_collab", "iteration": 8, "seconds": 1.0022622090000368, "delta": 0.0009339360439672151, "rank_total": 1.0000000000000002, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter8"}
+{"label": "gt_collab", "iteration": 9, "seconds": 0.6193130139999994, "delta": 0.0005917684301454673, "rank_total": 1.0000000000000002, "plan_leaves": 6, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter9"}
+{"label": "gt_collab", "iteration": 10, "seconds": 0.9158816679999973, "delta": 0.00026636134688021174, "rank_total": 1.0000000000000002, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter10"}
+{"label": "gt_collab", "iteration": 11, "seconds": 0.6123638710000705, "delta": 0.00016980386081077992, "rank_total": 1.0000000000000002, "plan_leaves": 6, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter11"}
+{"label": "gt_collab", "iteration": 12, "seconds": 1.0227588619999324, "delta": 8.08221834716627e-05, "rank_total": 1.0000000000000002, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter12"}
+{"label": "gt_collab", "iteration": 13, "seconds": 0.6992047260000618, "delta": 4.957895386778488e-05, "rank_total": 1.0, "plan_leaves": 6, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter13"}
+{"label": "gt_collab", "iteration": 14, "seconds": 1.0339487950000148, "delta": 2.4685157525294876e-05, "rank_total": 1.0000000000000002, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter14"}
+{"label": "gt_collab", "iteration": 15, "seconds": 0.48471214500000315, "delta": 1.46194404092026e-05, "rank_total": 1.0000000000000002, "plan_leaves": 6, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter15"}
+{"label": "gt_cite", "iteration": 1, "seconds": 0.7159795579999582, "delta": 0.5724489795918367, "rank_total": 0.9999999999999999, "plan_leaves": 8, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter1"}
+{"label": "gt_cite", "iteration": 2, "seconds": 1.3514672449999807, "delta": 0.1832580174927114, "rank_total": 0.9999999999999999, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter2"}
+{"label": "gt_cite", "iteration": 3, "seconds": 0.44378712200000336, "delta": 0.06241003748438152, "rank_total": 1.0, "plan_leaves": 4, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter3"}
+{"label": "gt_cite", "iteration": 4, "seconds": 0.7182145859999309, "delta": 0.02927297498810026, "rank_total": 1.0, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter4"}
+{"label": "gt_cite", "iteration": 5, "seconds": 0.49064426000006733, "delta": 0.013634672891530072, "rank_total": 1.0, "plan_leaves": 4, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter5"}
+{"label": "gt_cite", "iteration": 6, "seconds": 0.710313436999968, "delta": 0.005111860802393009, "rank_total": 1.0, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter6"}
+{"label": "gt_cite", "iteration": 7, "seconds": 0.5102490599999783, "delta": 0.0015731341377418495, "rank_total": 1.0, "plan_leaves": 4, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter7"}
+{"label": "gt_cite", "iteration": 8, "seconds": 1.181107263000058, "delta": 0.0005402747524157342, "rank_total": 0.9999999999999999, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter8"}
+{"label": "gt_cite", "iteration": 9, "seconds": 0.5156670600000552, "delta": 0.00031717641557674203, "rank_total": 1.0, "plan_leaves": 4, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter9"}
+{"label": "gt_cite", "iteration": 10, "seconds": 0.7717493510000395, "delta": 0.00012924854982723777, "rank_total": 0.9999999999999999, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter10"}
+{"label": "gt_cite", "iteration": 11, "seconds": 0.49975108199998886, "delta": 4.303878934518168e-05, "rank_total": 1.0, "plan_leaves": 4, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter11"}
+{"label": "gt_cite", "iteration": 12, "seconds": 0.6974947460000749, "delta": 1.4427501212666005e-05, "rank_total": 0.9999999999999999, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter12"}
+{"label": "gt_cite", "iteration": 13, "seconds": 0.49534681099999034, "delta": 6.268166286571564e-06, "rank_total": 1.0, "plan_leaves": 4, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter13"}
+{"label": "gt_cite", "iteration": 14, "seconds": 1.2936870170000248, "delta": 3.1005369394571103e-06, "rank_total": 0.9999999999999999, "plan_leaves": 1, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter14"}
+{"label": "gt_cite", "iteration": 15, "seconds": 0.4700465039999244, "delta": 1.1824929319337318e-06, "rank_total": 1.0, "plan_leaves": 4, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter15"}
+test_run_writes_derived_tables (test_graph.SparkGraphTests.test_run_writes_derived_tables) ... ok
+test_manifest_rejects_traversal_and_duplicate (test_ingestion.IngestionTests.test_manifest_rejects_traversal_and_duplicate) ... ok
+test_retry_transient_only (test_ingestion.IngestionTests.test_retry_transient_only) ... ok
+test_upload_conditional_and_immutable_collision (test_ingestion.IngestionTests.test_upload_conditional_and_immutable_collision) ... ok
+test_publish_replay_quarantine_gold_and_failed_gate (test_pipeline.PipelineTests.test_publish_replay_quarantine_gold_and_failed_gate) ... 
+[Stage 374:>                                                        (0 + 2) / 2]
+
+[Stage 374:============================>                            (1 + 1) / 2]
+
+                                                                                
+
+[Stage 410:>                (0 + 2) / 2][Stage 411:>                (0 + 0) / 2]
+
+[Stage 411:>                (0 + 2) / 2][Stage 413:>                (0 + 0) / 1]
+
+[Stage 411:========>        (1 + 1) / 2][Stage 413:>                (0 + 1) / 1]
+
+                                                                                
+
+[Stage 429:=> (1 + 1) / 2][Stage 430:>  (0 + 1) / 2][Stage 431:>  (0 + 0) / 2]
+
+[Stage 430:>                (0 + 2) / 2][Stage 431:>                (0 + 0) / 2]
+
+[Stage 431:>                (0 + 2) / 2][Stage 433:>                (0 + 0) / 1]
+
+                                                                                
+ok
+test_gate_boundaries_and_failures (test_quality.QualityTests.test_gate_boundaries_and_failures) ... ok
+test_first_get_adds_hash_and_preserves_source_identity (test_real_ingestion.RealIngestionTests.test_first_get_adds_hash_and_preserves_source_identity) ... ok
+test_hash_free_stage_counts_crc_and_failure_cleanup (test_real_ingestion.RealIngestionTests.test_hash_free_stage_counts_crc_and_failure_cleanup) ... ok
+test_public_manifest_shape_selection_and_total_budget (test_real_ingestion.RealIngestionTests.test_public_manifest_shape_selection_and_total_budget) ... ok
+test_restart_does_not_get_source_again (test_real_ingestion.RealIngestionTests.test_restart_does_not_get_source_again) ... ok
+test_lock_dense_strategy_records_policy (test_subset_density.DenseSelectionTests.test_lock_dense_strategy_records_policy) ... ok
+test_threshold_is_order_independent_and_budgeted (test_subset_density.DenseSelectionTests.test_threshold_is_order_independent_and_budgeted) ... ok
+test_tiny_files_are_not_dense (test_subset_density.DenseSelectionTests.test_tiny_files_are_not_dense) ... ok
+test_prefix_parser_drops_truncated_tail_and_counts_pairs (test_subset_density.ProfileTests.test_prefix_parser_drops_truncated_tail_and_counts_pairs) ... ok
+test_strata_summary_and_seeded_probes (test_subset_density.ProfileTests.test_strata_summary_and_seeded_probes) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 205.708s
+
+OK

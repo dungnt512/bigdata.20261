@@ -1,0 +1,948 @@
+﻿26/12/13 13:09:38 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/13 13:09:40 INFO SparkContext: Running Spark version 3.5.7
+26/12/13 13:09:40 INFO SparkContext: OS info Linux, 6.12.114+, amd64
+26/12/13 13:09:40 INFO SparkContext: Java version 17.0.21.1
+26/12/13 13:09:40 INFO ResourceUtils: ==============================================================
+26/12/13 13:09:40 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/13 13:09:40 INFO ResourceUtils: ==============================================================
+26/12/13 13:09:40 INFO SparkContext: Submitted application: openalex-tuning
+26/12/13 13:09:40 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/13 13:09:40 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/13 13:09:40 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/13 13:09:40 INFO SecurityManager: Changing view acls to: root
+26/12/13 13:09:40 INFO SecurityManager: Changing modify acls to: root
+26/12/13 13:09:40 INFO SecurityManager: Changing view acls groups to: 
+26/12/13 13:09:40 INFO SecurityManager: Changing modify acls groups to: 
+26/12/13 13:09:40 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/13 13:09:40 INFO Utils: Successfully started service 'sparkDriver' on port 36367.
+26/12/13 13:09:40 INFO SparkEnv: Registering MapOutputTracker
+26/12/13 13:09:40 INFO SparkEnv: Registering BlockManagerMaster
+26/12/13 13:09:40 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/13 13:09:40 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/13 13:09:40 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/13 13:09:40 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-6eceae21-6e5a-4909-a59b-405c50505040
+26/12/13 13:09:40 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/13 13:09:40 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/13 13:09:40 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/13 13:09:41 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/13 13:09:41 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/12/13 13:09:43 INFO ExecutorPodsAllocator: Going to request 4 executors from Kubernetes for ResourceProfile Id: 0, target: 4, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/12/13 13:09:43 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/12/13 13:09:43 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/13 13:09:43 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/13 13:09:43 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/13 13:09:43 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41841.
+26/12/13 13:09:43 INFO NettyBlockTransferService: Server created on 10.44.0.15 0.0.0.0:41841
+26/12/13 13:09:43 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/13 13:09:43 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.44.0.15, 41841, None)
+26/12/13 13:09:43 INFO BlockManagerMasterEndpoint: Registering block manager 10.44.0.15:41841 with 434.4 MiB RAM, BlockManagerId(driver, 10.44.0.15, 41841, None)
+26/12/13 13:09:43 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.44.0.15, 41841, None)
+26/12/13 13:09:43 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.44.0.15, 41841, None)
+26/12/13 13:09:43 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/13 13:09:44 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/13 13:09:44 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/13 13:09:44 INFO MetricsSystemImpl: s3a-file-system metrics system started
+26/12/13 13:09:45 INFO SingleEventLogFileWriter: Logging events to s3a://results/spark-events/spark-fad4dfa43b7749d1b9b3c918bbe90d6e.inprogress
+26/12/13 13:09:45 WARN S3ABlockOutputStream: Application invoked the Syncable API against stream writing to spark-events/spark-fad4dfa43b7749d1b9b3c918bbe90d6e.inprogress. This is unsupported
+26/12/13 13:10:13 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after waiting maxRegisteredResourcesWaitingTime: 30000000000(ns)
+26/12/13 13:10:13 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/12/13 13:10:13 INFO SharedState: Warehouse path is 'file:/app/spark-warehouse'.
+26/12/13 13:10:14 INFO CatalogUtil: Loading custom FileIO implementation: org.apache.iceberg.aws.s3.S3FileIO
+26/12/13 13:10:15 INFO BaseMetastoreTableOperations: Refreshing table metadata from new version: s3://lake/warehouse/run_dense_001/work_author_institutions/metadata/00001-e86f225e-afbc-44c5-88de-b42798143fcd.metadata.json
+26/12/13 13:10:17 INFO BaseMetastoreCatalog: Table loaded by catalog: lake.run_dense_001.work_author_institutions
+26/12/13 13:10:17 INFO BaseMetastoreTableOperations: Refreshing table metadata from new version: s3://lake/warehouse/run_dense_001/works/metadata/00000-fbaa29f0-004f-48d2-9c36-f41035bddf37.metadata.json
+26/12/13 13:10:17 INFO BaseMetastoreCatalog: Table loaded by catalog: lake.run_dense_001.works
+26/12/13 13:10:18 INFO SparkScanBuilder: Skipping aggregate pushdown: group by aggregation push down is not supported
+26/12/13 13:10:18 INFO V2ScanRelationPushDown: 
+Output: work_id#0, institution_id#2
+         
+26/12/13 13:10:18 INFO SnapshotScan: Scanning table lake.run_dense_001.work_author_institutions snapshot 5679806226489866118 created at 2026-12-13T05:24:50.754+00:00 with filter true
+26/12/13 13:10:18 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.run_dense_001.work_author_institutions
+26/12/13 13:10:19 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 1 partition(s) for table lake.run_dense_001.work_author_institutions
+26/12/13 13:10:19 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 32.0 KiB, free 434.4 MiB)
+26/12/13 13:10:19 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 3.6 KiB, free 434.4 MiB)
+26/12/13 13:10:19 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 10.44.0.15:41841 (size: 3.6 KiB, free: 434.4 MiB)
+26/12/13 13:10:19 INFO SparkContext: Created broadcast 0 from first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72
+26/12/13 13:10:19 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 32.0 KiB, free 434.3 MiB)
+26/12/13 13:10:19 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 3.6 KiB, free 434.3 MiB)
+26/12/13 13:10:19 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 10.44.0.15:41841 (size: 3.6 KiB, free: 434.4 MiB)
+26/12/13 13:10:19 INFO SparkContext: Created broadcast 1 from first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72
+26/12/13 13:10:20 INFO CodeGenerator: Code generated in 451.060517 ms
+26/12/13 13:10:20 INFO DAGScheduler: Registering RDD 3 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72) as input to shuffle 0
+26/12/13 13:10:20 INFO DAGScheduler: Got map stage job 0 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72) with 1 output partitions
+26/12/13 13:10:20 INFO DAGScheduler: Final stage: ShuffleMapStage 0 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72)
+26/12/13 13:10:20 INFO DAGScheduler: Parents of final stage: List()
+26/12/13 13:10:20 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:10:20 INFO DAGScheduler: Submitting ShuffleMapStage 0 (MapPartitionsRDD[3] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72), which has no missing parents
+26/12/13 13:10:21 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 31.7 KiB, free 434.3 MiB)
+26/12/13 13:10:21 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 434.3 MiB)
+26/12/13 13:10:21 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 10.44.0.15:41841 (size: 13.0 KiB, free: 434.4 MiB)
+26/12/13 13:10:21 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:10:21 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 0 (MapPartitionsRDD[3] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:10:21 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+26/12/13 13:10:25 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.44.1.4:42988
+26/12/13 13:10:25 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.44.2.5:59454
+26/12/13 13:10:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.44.1.4:43002) with ID 1,  ResourceProfileId 0
+26/12/13 13:10:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.44.3.4:44648
+26/12/13 13:10:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.44.2.5:59456) with ID 4,  ResourceProfileId 0
+26/12/13 13:10:26 INFO BlockManagerMasterEndpoint: Registering block manager 10.44.1.4:35375 with 1048.8 MiB RAM, BlockManagerId(1, 10.44.1.4, 35375, None)
+26/12/13 13:10:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.44.4.4:43320
+26/12/13 13:10:26 INFO BlockManagerMasterEndpoint: Registering block manager 10.44.2.5:33883 with 1048.8 MiB RAM, BlockManagerId(4, 10.44.2.5, 33883, None)
+26/12/13 13:10:26 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (10.44.1.4, executor 1, partition 0, PROCESS_LOCAL, 13542 bytes) 
+26/12/13 13:10:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.44.3.4:44660) with ID 3,  ResourceProfileId 0
+26/12/13 13:10:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.44.4.4:43330) with ID 2,  ResourceProfileId 0
+26/12/13 13:10:26 INFO BlockManagerMasterEndpoint: Registering block manager 10.44.3.4:41947 with 1048.8 MiB RAM, BlockManagerId(3, 10.44.3.4, 41947, None)
+26/12/13 13:10:26 INFO BlockManagerMasterEndpoint: Registering block manager 10.44.4.4:42047 with 1048.8 MiB RAM, BlockManagerId(2, 10.44.4.4, 42047, None)
+26/12/13 13:10:27 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on 10.44.1.4:35375 (size: 13.0 KiB, free: 1048.8 MiB)
+26/12/13 13:10:29 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on 10.44.1.4:35375 (size: 3.6 KiB, free: 1048.8 MiB)
+26/12/13 13:10:43 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 17492 ms on 10.44.1.4 (executor 1) (1/1)
+26/12/13 13:10:43 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/13 13:10:43 INFO DAGScheduler: ShuffleMapStage 0 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72) finished in 22.730 s
+26/12/13 13:10:43 INFO DAGScheduler: looking for newly runnable stages
+26/12/13 13:10:43 INFO DAGScheduler: running: Set()
+26/12/13 13:10:43 INFO DAGScheduler: waiting: Set()
+26/12/13 13:10:43 INFO DAGScheduler: failed: Set()
+26/12/13 13:10:43 INFO ShufflePartitionsUtil: For shuffle(0), advisory target size: 67108864, actual target size 17603100, minimum partition size: 1048576
+26/12/13 13:10:43 INFO CodeGenerator: Code generated in 128.892303 ms
+26/12/13 13:10:44 INFO DAGScheduler: Registering RDD 6 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72) as input to shuffle 1
+26/12/13 13:10:44 INFO DAGScheduler: Got map stage job 1 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72) with 4 output partitions
+26/12/13 13:10:44 INFO DAGScheduler: Final stage: ShuffleMapStage 2 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72)
+26/12/13 13:10:44 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 1)
+26/12/13 13:10:44 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:10:44 INFO DAGScheduler: Submitting ShuffleMapStage 2 (MapPartitionsRDD[6] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72), which has no missing parents
+26/12/13 13:10:44 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 54.2 KiB, free 434.2 MiB)
+26/12/13 13:10:44 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 21.0 KiB, free 434.2 MiB)
+26/12/13 13:10:44 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 10.44.0.15:41841 (size: 21.0 KiB, free: 434.4 MiB)
+26/12/13 13:10:44 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:10:44 INFO DAGScheduler: Submitting 4 missing tasks from ShuffleMapStage 2 (MapPartitionsRDD[6] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/12/13 13:10:44 INFO TaskSchedulerImpl: Adding task set 2.0 with 4 tasks resource profile 0
+26/12/13 13:10:44 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 1) (10.44.1.4, executor 1, partition 0, NODE_LOCAL, 9007 bytes) 
+26/12/13 13:10:44 INFO BlockManagerInfo: Removed broadcast_2_piece0 on 10.44.1.4:35375 in memory (size: 13.0 KiB, free: 1048.8 MiB)
+26/12/13 13:10:44 INFO BlockManagerInfo: Removed broadcast_2_piece0 on 10.44.0.15:41841 in memory (size: 13.0 KiB, free: 434.4 MiB)
+26/12/13 13:10:44 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 10.44.1.4:35375 (size: 21.0 KiB, free: 1048.8 MiB)
+26/12/13 13:10:44 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 10.44.1.4:43002
+26/12/13 13:10:46 INFO TaskSetManager: Starting task 1.0 in stage 2.0 (TID 2) (10.44.1.4, executor 1, partition 1, NODE_LOCAL, 9007 bytes) 
+26/12/13 13:10:46 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 1) in 2287 ms on 10.44.1.4 (executor 1) (1/4)
+26/12/13 13:10:47 INFO TaskSetManager: Starting task 2.0 in stage 2.0 (TID 3) (10.44.4.4, executor 2, partition 2, ANY, 9007 bytes) 
+26/12/13 13:10:47 INFO TaskSetManager: Starting task 3.0 in stage 2.0 (TID 4) (10.44.3.4, executor 3, partition 3, ANY, 9007 bytes) 
+26/12/13 13:10:47 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 2) in 1523 ms on 10.44.1.4 (executor 1) (2/4)
+26/12/13 13:10:48 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 10.44.4.4:42047 (size: 21.0 KiB, free: 1048.8 MiB)
+26/12/13 13:10:48 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on 10.44.3.4:41947 (size: 21.0 KiB, free: 1048.8 MiB)
+26/12/13 13:10:48 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 10.44.3.4:44660
+26/12/13 13:10:48 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 10.44.4.4:43330
+26/12/13 13:10:52 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 3) in 4657 ms on 10.44.4.4 (executor 2) (3/4)
+26/12/13 13:10:52 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 4) in 4826 ms on 10.44.3.4 (executor 3) (4/4)
+26/12/13 13:10:52 INFO TaskSchedulerImpl: Removed TaskSet 2.0, whose tasks have all completed, from pool 
+26/12/13 13:10:52 INFO DAGScheduler: ShuffleMapStage 2 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72) finished in 8.659 s
+26/12/13 13:10:52 INFO DAGScheduler: looking for newly runnable stages
+26/12/13 13:10:52 INFO DAGScheduler: running: Set()
+26/12/13 13:10:52 INFO DAGScheduler: waiting: Set()
+26/12/13 13:10:52 INFO DAGScheduler: failed: Set()
+26/12/13 13:10:52 INFO ShufflePartitionsUtil: For shuffle(1), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+26/12/13 13:10:52 INFO CodeGenerator: Code generated in 21.500079 ms
+26/12/13 13:10:52 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+26/12/13 13:10:52 INFO CodeGenerator: Code generated in 25.914958 ms
+26/12/13 13:10:52 INFO SparkContext: Starting job: first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72
+26/12/13 13:10:52 INFO DAGScheduler: Got job 2 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72) with 2 output partitions
+26/12/13 13:10:52 INFO DAGScheduler: Final stage: ResultStage 5 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72)
+26/12/13 13:10:52 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 4)
+26/12/13 13:10:52 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:10:52 INFO DAGScheduler: Submitting ResultStage 5 (MapPartitionsRDD[10] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72), which has no missing parents
+26/12/13 13:10:52 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 46.5 KiB, free 434.2 MiB)
+26/12/13 13:10:53 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 20.2 KiB, free 434.2 MiB)
+26/12/13 13:10:53 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on 10.44.0.15:41841 (size: 20.2 KiB, free: 434.4 MiB)
+26/12/13 13:10:53 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:10:53 INFO BlockManagerInfo: Removed broadcast_3_piece0 on 10.44.0.15:41841 in memory (size: 21.0 KiB, free: 434.4 MiB)
+26/12/13 13:10:53 INFO DAGScheduler: Submitting 2 missing tasks from ResultStage 5 (MapPartitionsRDD[10] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72) (first 15 tasks are for partitions Vector(0, 1))
+26/12/13 13:10:53 INFO TaskSchedulerImpl: Adding task set 5.0 with 2 tasks resource profile 0
+26/12/13 13:10:53 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 5) (10.44.4.4, executor 2, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/13 13:10:53 INFO BlockManagerInfo: Removed broadcast_3_piece0 on 10.44.1.4:35375 in memory (size: 21.0 KiB, free: 1048.8 MiB)
+26/12/13 13:10:53 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 6) (10.44.3.4, executor 3, partition 1, NODE_LOCAL, 9018 bytes) 
+26/12/13 13:10:53 INFO BlockManagerInfo: Removed broadcast_3_piece0 on 10.44.3.4:41947 in memory (size: 21.0 KiB, free: 1048.8 MiB)
+26/12/13 13:10:53 INFO BlockManagerInfo: Removed broadcast_3_piece0 on 10.44.4.4:42047 in memory (size: 21.0 KiB, free: 1048.8 MiB)
+26/12/13 13:10:53 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on 10.44.4.4:42047 (size: 20.2 KiB, free: 1048.8 MiB)
+26/12/13 13:10:53 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on 10.44.3.4:41947 (size: 20.2 KiB, free: 1048.8 MiB)
+26/12/13 13:10:53 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 10.44.3.4:44660
+26/12/13 13:10:53 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 10.44.4.4:43330
+26/12/13 13:10:53 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 6) in 512 ms on 10.44.3.4 (executor 3) (1/2)
+26/12/13 13:10:53 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 5) in 530 ms on 10.44.4.4 (executor 2) (2/2)
+26/12/13 13:10:53 INFO TaskSchedulerImpl: Removed TaskSet 5.0, whose tasks have all completed, from pool 
+26/12/13 13:10:53 INFO DAGScheduler: ResultStage 5 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72) finished in 0.588 s
+26/12/13 13:10:53 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/13 13:10:53 INFO TaskSchedulerImpl: Killing all running tasks in stage 5: Stage finished
+26/12/13 13:10:53 INFO DAGScheduler: Job 2 finished: first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:72, took 0.646550 s
+26/12/13 13:10:53 INFO SparkScanBuilder: Skipping aggregate pushdown: group by aggregation push down is not supported
+26/12/13 13:10:53 INFO V2ScanRelationPushDown: 
+Output: work_id#0, institution_id#2
+         
+26/12/13 13:10:53 INFO SnapshotScan: Scanning table lake.run_dense_001.work_author_institutions snapshot 5679806226489866118 created at 2026-12-13T05:24:50.754+00:00 with filter true
+26/12/13 13:10:53 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.run_dense_001.work_author_institutions
+26/12/13 13:10:53 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 1 partition(s) for table lake.run_dense_001.work_author_institutions
+26/12/13 13:10:53 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 32.0 KiB, free 434.2 MiB)
+26/12/13 13:10:53 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 3.6 KiB, free 434.2 MiB)
+26/12/13 13:10:53 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on 10.44.0.15:41841 (size: 3.6 KiB, free: 434.4 MiB)
+26/12/13 13:10:53 INFO BlockManagerInfo: Removed broadcast_4_piece0 on 10.44.0.15:41841 in memory (size: 20.2 KiB, free: 434.4 MiB)
+26/12/13 13:10:53 INFO SparkContext: Created broadcast 5 from first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73
+26/12/13 13:10:53 INFO BlockManagerInfo: Removed broadcast_4_piece0 on 10.44.3.4:41947 in memory (size: 20.2 KiB, free: 1048.8 MiB)
+26/12/13 13:10:53 INFO BlockManagerInfo: Removed broadcast_4_piece0 on 10.44.4.4:42047 in memory (size: 20.2 KiB, free: 1048.8 MiB)
+26/12/13 13:10:53 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 32.0 KiB, free 434.3 MiB)
+26/12/13 13:10:53 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 3.6 KiB, free 434.3 MiB)
+26/12/13 13:10:53 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on 10.44.0.15:41841 (size: 3.6 KiB, free: 434.4 MiB)
+26/12/13 13:10:53 INFO SparkContext: Created broadcast 6 from first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73
+26/12/13 13:10:53 INFO DAGScheduler: Registering RDD 14 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) as input to shuffle 2
+26/12/13 13:10:53 INFO DAGScheduler: Got map stage job 3 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) with 1 output partitions
+26/12/13 13:10:53 INFO DAGScheduler: Final stage: ShuffleMapStage 6 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73)
+26/12/13 13:10:53 INFO DAGScheduler: Parents of final stage: List()
+26/12/13 13:10:53 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:10:53 INFO DAGScheduler: Submitting ShuffleMapStage 6 (MapPartitionsRDD[14] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73), which has no missing parents
+26/12/13 13:10:53 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 31.7 KiB, free 434.2 MiB)
+26/12/13 13:10:53 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 13.1 KiB, free 434.2 MiB)
+26/12/13 13:10:53 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on 10.44.0.15:41841 (size: 13.1 KiB, free: 434.4 MiB)
+26/12/13 13:10:53 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:10:53 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 6 (MapPartitionsRDD[14] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:10:53 INFO TaskSchedulerImpl: Adding task set 6.0 with 1 tasks resource profile 0
+26/12/13 13:10:53 INFO TaskSetManager: Starting task 0.0 in stage 6.0 (TID 7) (10.44.3.4, executor 3, partition 0, PROCESS_LOCAL, 13547 bytes) 
+26/12/13 13:10:54 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on 10.44.3.4:41947 (size: 13.1 KiB, free: 1048.8 MiB)
+26/12/13 13:10:54 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on 10.44.3.4:41947 (size: 3.6 KiB, free: 1048.8 MiB)
+26/12/13 13:11:08 INFO TaskSetManager: Finished task 0.0 in stage 6.0 (TID 7) in 14628 ms on 10.44.3.4 (executor 3) (1/1)
+26/12/13 13:11:08 INFO TaskSchedulerImpl: Removed TaskSet 6.0, whose tasks have all completed, from pool 
+26/12/13 13:11:08 INFO DAGScheduler: ShuffleMapStage 6 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) finished in 14.642 s
+26/12/13 13:11:08 INFO DAGScheduler: looking for newly runnable stages
+26/12/13 13:11:08 INFO DAGScheduler: running: Set()
+26/12/13 13:11:08 INFO DAGScheduler: waiting: Set()
+26/12/13 13:11:08 INFO DAGScheduler: failed: Set()
+26/12/13 13:11:08 INFO ShufflePartitionsUtil: For shuffle(2), advisory target size: 67108864, actual target size 17603100, minimum partition size: 1048576
+26/12/13 13:11:08 INFO DAGScheduler: Registering RDD 17 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) as input to shuffle 3
+26/12/13 13:11:08 INFO DAGScheduler: Got map stage job 4 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) with 4 output partitions
+26/12/13 13:11:08 INFO DAGScheduler: Final stage: ShuffleMapStage 8 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73)
+26/12/13 13:11:08 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 7)
+26/12/13 13:11:08 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:08 INFO DAGScheduler: Submitting ShuffleMapStage 8 (MapPartitionsRDD[17] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73), which has no missing parents
+26/12/13 13:11:08 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 54.2 KiB, free 434.2 MiB)
+26/12/13 13:11:08 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 21.0 KiB, free 434.1 MiB)
+26/12/13 13:11:08 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on 10.44.0.15:41841 (size: 21.0 KiB, free: 434.4 MiB)
+26/12/13 13:11:08 INFO SparkContext: Created broadcast 8 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:08 INFO BlockManagerInfo: Removed broadcast_7_piece0 on 10.44.0.15:41841 in memory (size: 13.1 KiB, free: 434.4 MiB)
+26/12/13 13:11:08 INFO DAGScheduler: Submitting 4 missing tasks from ShuffleMapStage 8 (MapPartitionsRDD[17] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/12/13 13:11:08 INFO TaskSchedulerImpl: Adding task set 8.0 with 4 tasks resource profile 0
+26/12/13 13:11:08 INFO BlockManagerInfo: Removed broadcast_7_piece0 on 10.44.3.4:41947 in memory (size: 13.1 KiB, free: 1048.8 MiB)
+26/12/13 13:11:08 INFO TaskSetManager: Starting task 0.0 in stage 8.0 (TID 8) (10.44.3.4, executor 3, partition 0, NODE_LOCAL, 9007 bytes) 
+26/12/13 13:11:08 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on 10.44.3.4:41947 (size: 21.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:08 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 10.44.3.4:44660
+26/12/13 13:11:10 INFO TaskSetManager: Starting task 1.0 in stage 8.0 (TID 9) (10.44.3.4, executor 3, partition 1, NODE_LOCAL, 9007 bytes) 
+26/12/13 13:11:10 INFO TaskSetManager: Finished task 0.0 in stage 8.0 (TID 8) in 1277 ms on 10.44.3.4 (executor 3) (1/4)
+26/12/13 13:11:11 INFO TaskSetManager: Starting task 2.0 in stage 8.0 (TID 10) (10.44.3.4, executor 3, partition 2, NODE_LOCAL, 9007 bytes) 
+26/12/13 13:11:11 INFO TaskSetManager: Finished task 1.0 in stage 8.0 (TID 9) in 1225 ms on 10.44.3.4 (executor 3) (2/4)
+26/12/13 13:11:11 INFO TaskSetManager: Starting task 3.0 in stage 8.0 (TID 11) (10.44.4.4, executor 2, partition 3, ANY, 9007 bytes) 
+26/12/13 13:11:11 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on 10.44.4.4:42047 (size: 21.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:11 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 2 to 10.44.4.4:43330
+26/12/13 13:11:12 INFO TaskSetManager: Finished task 2.0 in stage 8.0 (TID 10) in 1218 ms on 10.44.3.4 (executor 3) (3/4)
+26/12/13 13:11:13 INFO TaskSetManager: Finished task 3.0 in stage 8.0 (TID 11) in 1471 ms on 10.44.4.4 (executor 2) (4/4)
+26/12/13 13:11:13 INFO TaskSchedulerImpl: Removed TaskSet 8.0, whose tasks have all completed, from pool 
+26/12/13 13:11:13 INFO DAGScheduler: ShuffleMapStage 8 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) finished in 4.686 s
+26/12/13 13:11:13 INFO DAGScheduler: looking for newly runnable stages
+26/12/13 13:11:13 INFO DAGScheduler: running: Set()
+26/12/13 13:11:13 INFO DAGScheduler: waiting: Set()
+26/12/13 13:11:13 INFO DAGScheduler: failed: Set()
+26/12/13 13:11:13 INFO ShufflePartitionsUtil: For shuffle(3), advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+26/12/13 13:11:13 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+26/12/13 13:11:13 INFO CodeGenerator: Code generated in 43.337412 ms
+26/12/13 13:11:13 INFO DAGScheduler: Registering RDD 20 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) as input to shuffle 4
+26/12/13 13:11:13 INFO DAGScheduler: Got map stage job 5 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) with 2 output partitions
+26/12/13 13:11:13 INFO DAGScheduler: Final stage: ShuffleMapStage 11 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73)
+26/12/13 13:11:13 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 10)
+26/12/13 13:11:13 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:13 INFO DAGScheduler: Submitting ShuffleMapStage 11 (MapPartitionsRDD[20] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73), which has no missing parents
+26/12/13 13:11:13 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 49.1 KiB, free 434.1 MiB)
+26/12/13 13:11:13 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 21.3 KiB, free 434.1 MiB)
+26/12/13 13:11:13 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on 10.44.0.15:41841 (size: 21.3 KiB, free: 434.3 MiB)
+26/12/13 13:11:13 INFO SparkContext: Created broadcast 9 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:13 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 11 (MapPartitionsRDD[20] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) (first 15 tasks are for partitions Vector(0, 1))
+26/12/13 13:11:13 INFO BlockManagerInfo: Removed broadcast_8_piece0 on 10.44.0.15:41841 in memory (size: 21.0 KiB, free: 434.4 MiB)
+26/12/13 13:11:13 INFO TaskSchedulerImpl: Adding task set 11.0 with 2 tasks resource profile 0
+26/12/13 13:11:13 INFO BlockManagerInfo: Removed broadcast_8_piece0 on 10.44.3.4:41947 in memory (size: 21.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:13 INFO TaskSetManager: Starting task 0.0 in stage 11.0 (TID 12) (10.44.3.4, executor 3, partition 0, NODE_LOCAL, 9007 bytes) 
+26/12/13 13:11:13 INFO BlockManagerInfo: Removed broadcast_8_piece0 on 10.44.4.4:42047 in memory (size: 21.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:13 INFO TaskSetManager: Starting task 1.0 in stage 11.0 (TID 13) (10.44.4.4, executor 2, partition 1, NODE_LOCAL, 9007 bytes) 
+26/12/13 13:11:13 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on 10.44.3.4:41947 (size: 21.3 KiB, free: 1048.8 MiB)
+26/12/13 13:11:13 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on 10.44.4.4:42047 (size: 21.3 KiB, free: 1048.8 MiB)
+26/12/13 13:11:13 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 10.44.3.4:44660
+26/12/13 13:11:13 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 3 to 10.44.4.4:43330
+26/12/13 13:11:13 INFO TaskSetManager: Finished task 1.0 in stage 11.0 (TID 13) in 282 ms on 10.44.4.4 (executor 2) (1/2)
+26/12/13 13:11:13 INFO TaskSetManager: Finished task 0.0 in stage 11.0 (TID 12) in 314 ms on 10.44.3.4 (executor 3) (2/2)
+26/12/13 13:11:13 INFO DAGScheduler: ShuffleMapStage 11 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) finished in 0.369 s
+26/12/13 13:11:13 INFO DAGScheduler: looking for newly runnable stages
+26/12/13 13:11:13 INFO DAGScheduler: running: Set()
+26/12/13 13:11:13 INFO DAGScheduler: waiting: Set()
+26/12/13 13:11:13 INFO DAGScheduler: failed: Set()
+26/12/13 13:11:13 INFO TaskSchedulerImpl: Removed TaskSet 11.0, whose tasks have all completed, from pool 
+26/12/13 13:11:13 INFO CodeGenerator: Code generated in 16.583052 ms
+26/12/13 13:11:13 INFO SparkContext: Starting job: first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73
+26/12/13 13:11:13 INFO DAGScheduler: Got job 6 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) with 1 output partitions
+26/12/13 13:11:13 INFO DAGScheduler: Final stage: ResultStage 15 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73)
+26/12/13 13:11:13 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 14)
+26/12/13 13:11:13 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:13 INFO DAGScheduler: Submitting ResultStage 15 (MapPartitionsRDD[23] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73), which has no missing parents
+26/12/13 13:11:14 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 13.8 KiB, free 434.2 MiB)
+26/12/13 13:11:14 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 6.4 KiB, free 434.2 MiB)
+26/12/13 13:11:14 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on 10.44.0.15:41841 (size: 6.4 KiB, free: 434.4 MiB)
+26/12/13 13:11:14 INFO BlockManagerInfo: Removed broadcast_9_piece0 on 10.44.0.15:41841 in memory (size: 21.3 KiB, free: 434.4 MiB)
+26/12/13 13:11:14 INFO SparkContext: Created broadcast 10 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:14 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 15 (MapPartitionsRDD[23] at first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:14 INFO TaskSchedulerImpl: Adding task set 15.0 with 1 tasks resource profile 0
+26/12/13 13:11:14 INFO BlockManagerInfo: Removed broadcast_9_piece0 on 10.44.3.4:41947 in memory (size: 21.3 KiB, free: 1048.8 MiB)
+26/12/13 13:11:14 INFO TaskSetManager: Starting task 0.0 in stage 15.0 (TID 14) (10.44.4.4, executor 2, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/13 13:11:14 INFO BlockManagerInfo: Removed broadcast_9_piece0 on 10.44.4.4:42047 in memory (size: 21.3 KiB, free: 1048.8 MiB)
+26/12/13 13:11:14 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on 10.44.4.4:42047 (size: 6.4 KiB, free: 1048.8 MiB)
+26/12/13 13:11:14 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 4 to 10.44.4.4:43330
+26/12/13 13:11:14 INFO TaskSetManager: Finished task 0.0 in stage 15.0 (TID 14) in 122 ms on 10.44.4.4 (executor 2) (1/1)
+26/12/13 13:11:14 INFO DAGScheduler: ResultStage 15 (first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73) finished in 0.159 s
+26/12/13 13:11:14 INFO DAGScheduler: Job 6 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/13 13:11:14 INFO TaskSchedulerImpl: Removed TaskSet 15.0, whose tasks have all completed, from pool 
+26/12/13 13:11:14 INFO TaskSchedulerImpl: Killing all running tasks in stage 15: Stage finished
+26/12/13 13:11:14 INFO DAGScheduler: Job 6 finished: first at /app/..2026_12_13_13_09_27.3385771812/experiments/tuning.py:73, took 0.170903 s
+26/12/13 13:11:14 INFO BaseMetastoreTableOperations: Refreshing table metadata from new version: s3://lake/warehouse/run_dense_001/institutions/metadata/00001-34aba5d5-e7e7-4a29-8718-b7c81c5240fd.metadata.json
+26/12/13 13:11:14 INFO BaseMetastoreCatalog: Table loaded by catalog: lake.run_dense_001.institutions.files
+26/12/13 13:11:14 INFO BaseMetastoreTableOperations: Refreshing table metadata from new version: s3://lake/warehouse/run_dense_001/institutions/metadata/00001-34aba5d5-e7e7-4a29-8718-b7c81c5240fd.metadata.json
+26/12/13 13:11:14 INFO BaseMetastoreCatalog: Table loaded by catalog: lake.run_dense_001.institutions
+26/12/13 13:11:14 INFO V2ScanRelationPushDown: 
+Output: record_count#64L, file_size_in_bytes#65L
+         
+26/12/13 13:11:14 INFO SnapshotScan: Scanning table lake.run_dense_001.institutions snapshot 8389448717485984894 created at 2026-12-13T05:24:27.956+00:00 with filter true
+26/12/13 13:11:14 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 1 partition(s) for table lake.run_dense_001.institutions.files
+26/12/13 13:11:14 INFO MemoryStore: Block broadcast_11 stored as values in memory (estimated size 32.0 KiB, free 434.2 MiB)
+26/12/13 13:11:14 INFO MemoryStore: Block broadcast_11_piece0 stored as bytes in memory (estimated size 4.9 KiB, free 434.2 MiB)
+26/12/13 13:11:14 INFO BlockManagerInfo: Added broadcast_11_piece0 in memory on 10.44.0.15:41841 (size: 4.9 KiB, free: 434.4 MiB)
+26/12/13 13:11:14 INFO SparkContext: Created broadcast 11 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:14 INFO BlockManagerInfo: Removed broadcast_10_piece0 on 10.44.0.15:41841 in memory (size: 6.4 KiB, free: 434.4 MiB)
+26/12/13 13:11:14 INFO BlockManagerInfo: Removed broadcast_10_piece0 on 10.44.4.4:42047 in memory (size: 6.4 KiB, free: 1048.8 MiB)
+26/12/13 13:11:14 INFO MemoryStore: Block broadcast_12 stored as values in memory (estimated size 32.0 KiB, free 434.2 MiB)
+26/12/13 13:11:14 INFO MemoryStore: Block broadcast_12_piece0 stored as bytes in memory (estimated size 4.9 KiB, free 434.2 MiB)
+26/12/13 13:11:14 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on 10.44.0.15:41841 (size: 4.9 KiB, free: 434.4 MiB)
+26/12/13 13:11:14 INFO SparkContext: Created broadcast 12 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:14 INFO CodeGenerator: Code generated in 17.749727 ms
+26/12/13 13:11:14 INFO DAGScheduler: Registering RDD 27 (first at /app/experiments/optimizer.py:136) as input to shuffle 5
+26/12/13 13:11:14 INFO DAGScheduler: Got map stage job 7 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:14 INFO DAGScheduler: Final stage: ShuffleMapStage 16 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:14 INFO DAGScheduler: Parents of final stage: List()
+26/12/13 13:11:14 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:14 INFO DAGScheduler: Submitting ShuffleMapStage 16 (MapPartitionsRDD[27] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:14 INFO MemoryStore: Block broadcast_13 stored as values in memory (estimated size 17.7 KiB, free 434.2 MiB)
+26/12/13 13:11:14 INFO MemoryStore: Block broadcast_13_piece0 stored as bytes in memory (estimated size 7.5 KiB, free 434.2 MiB)
+26/12/13 13:11:14 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on 10.44.0.15:41841 (size: 7.5 KiB, free: 434.4 MiB)
+26/12/13 13:11:14 INFO SparkContext: Created broadcast 13 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:14 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 16 (MapPartitionsRDD[27] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:14 INFO TaskSchedulerImpl: Adding task set 16.0 with 1 tasks resource profile 0
+26/12/13 13:11:14 INFO TaskSetManager: Starting task 0.0 in stage 16.0 (TID 15) (10.44.2.5, executor 4, partition 0, PROCESS_LOCAL, 20520 bytes) 
+26/12/13 13:11:15 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on 10.44.2.5:33883 (size: 7.5 KiB, free: 1048.8 MiB)
+26/12/13 13:11:16 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on 10.44.2.5:33883 (size: 4.9 KiB, free: 1048.8 MiB)
+26/12/13 13:11:19 INFO TaskSetManager: Finished task 0.0 in stage 16.0 (TID 15) in 4266 ms on 10.44.2.5 (executor 4) (1/1)
+26/12/13 13:11:19 INFO TaskSchedulerImpl: Removed TaskSet 16.0, whose tasks have all completed, from pool 
+26/12/13 13:11:19 INFO DAGScheduler: ShuffleMapStage 16 (first at /app/experiments/optimizer.py:136) finished in 4.299 s
+26/12/13 13:11:19 INFO DAGScheduler: looking for newly runnable stages
+26/12/13 13:11:19 INFO DAGScheduler: running: Set()
+26/12/13 13:11:19 INFO DAGScheduler: waiting: Set()
+26/12/13 13:11:19 INFO DAGScheduler: failed: Set()
+26/12/13 13:11:19 INFO CodeGenerator: Code generated in 23.252467 ms
+26/12/13 13:11:19 INFO SparkContext: Starting job: first at /app/experiments/optimizer.py:136
+26/12/13 13:11:19 INFO DAGScheduler: Got job 8 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:19 INFO DAGScheduler: Final stage: ResultStage 18 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:19 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 17)
+26/12/13 13:11:19 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:19 INFO DAGScheduler: Submitting ResultStage 18 (MapPartitionsRDD[30] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:19 INFO MemoryStore: Block broadcast_14 stored as values in memory (estimated size 16.5 KiB, free 434.1 MiB)
+26/12/13 13:11:19 INFO MemoryStore: Block broadcast_14_piece0 stored as bytes in memory (estimated size 7.0 KiB, free 434.1 MiB)
+26/12/13 13:11:19 INFO BlockManagerInfo: Added broadcast_14_piece0 in memory on 10.44.0.15:41841 (size: 7.0 KiB, free: 434.4 MiB)
+26/12/13 13:11:19 INFO SparkContext: Created broadcast 14 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:19 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 18 (MapPartitionsRDD[30] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:19 INFO TaskSchedulerImpl: Adding task set 18.0 with 1 tasks resource profile 0
+26/12/13 13:11:19 INFO TaskSetManager: Starting task 0.0 in stage 18.0 (TID 16) (10.44.2.5, executor 4, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/13 13:11:19 INFO BlockManagerInfo: Removed broadcast_13_piece0 on 10.44.0.15:41841 in memory (size: 7.5 KiB, free: 434.4 MiB)
+26/12/13 13:11:19 INFO BlockManagerInfo: Removed broadcast_13_piece0 on 10.44.2.5:33883 in memory (size: 7.5 KiB, free: 1048.8 MiB)
+26/12/13 13:11:19 INFO BlockManagerInfo: Added broadcast_14_piece0 in memory on 10.44.2.5:33883 (size: 7.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:19 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 5 to 10.44.2.5:59456
+26/12/13 13:11:19 INFO TaskSetManager: Finished task 0.0 in stage 18.0 (TID 16) in 351 ms on 10.44.2.5 (executor 4) (1/1)
+26/12/13 13:11:19 INFO TaskSchedulerImpl: Removed TaskSet 18.0, whose tasks have all completed, from pool 
+26/12/13 13:11:19 INFO DAGScheduler: ResultStage 18 (first at /app/experiments/optimizer.py:136) finished in 0.389 s
+26/12/13 13:11:19 INFO DAGScheduler: Job 8 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/13 13:11:19 INFO TaskSchedulerImpl: Killing all running tasks in stage 18: Stage finished
+26/12/13 13:11:19 INFO DAGScheduler: Job 8 finished: first at /app/experiments/optimizer.py:136, took 0.397743 s
+26/12/13 13:11:21 INFO CodeGenerator: Code generated in 54.342283 ms
+26/12/13 13:11:21 INFO CodeGenerator: Code generated in 11.474532 ms
+26/12/13 13:11:21 INFO BaseMetastoreTableOperations: Refreshing table metadata from new version: s3://lake/warehouse/run_dense_001/work_author_institutions/metadata/00001-e86f225e-afbc-44c5-88de-b42798143fcd.metadata.json
+26/12/13 13:11:21 INFO BaseMetastoreCatalog: Table loaded by catalog: lake.run_dense_001.work_author_institutions.files
+26/12/13 13:11:21 INFO BaseMetastoreTableOperations: Refreshing table metadata from new version: s3://lake/warehouse/run_dense_001/work_author_institutions/metadata/00001-e86f225e-afbc-44c5-88de-b42798143fcd.metadata.json
+26/12/13 13:11:21 INFO BaseMetastoreCatalog: Table loaded by catalog: lake.run_dense_001.work_author_institutions
+26/12/13 13:11:21 INFO V2ScanRelationPushDown: 
+Output: record_count#129L, file_size_in_bytes#130L
+         
+26/12/13 13:11:21 INFO SnapshotScan: Scanning table lake.run_dense_001.work_author_institutions snapshot 5679806226489866118 created at 2026-12-13T05:24:50.754+00:00 with filter true
+26/12/13 13:11:21 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 1 partition(s) for table lake.run_dense_001.work_author_institutions.files
+26/12/13 13:11:21 INFO MemoryStore: Block broadcast_15 stored as values in memory (estimated size 32.0 KiB, free 434.1 MiB)
+26/12/13 13:11:21 INFO MemoryStore: Block broadcast_15_piece0 stored as bytes in memory (estimated size 4.9 KiB, free 434.1 MiB)
+26/12/13 13:11:21 INFO BlockManagerInfo: Added broadcast_15_piece0 in memory on 10.44.0.15:41841 (size: 4.9 KiB, free: 434.4 MiB)
+26/12/13 13:11:21 INFO SparkContext: Created broadcast 15 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:21 INFO BlockManagerInfo: Removed broadcast_14_piece0 on 10.44.0.15:41841 in memory (size: 7.0 KiB, free: 434.4 MiB)
+26/12/13 13:11:21 INFO MemoryStore: Block broadcast_16 stored as values in memory (estimated size 32.0 KiB, free 434.1 MiB)
+26/12/13 13:11:21 INFO BlockManagerInfo: Removed broadcast_14_piece0 on 10.44.2.5:33883 in memory (size: 7.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:21 INFO MemoryStore: Block broadcast_16_piece0 stored as bytes in memory (estimated size 4.9 KiB, free 434.1 MiB)
+26/12/13 13:11:21 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on 10.44.0.15:41841 (size: 4.9 KiB, free: 434.4 MiB)
+26/12/13 13:11:21 INFO SparkContext: Created broadcast 16 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:21 INFO DAGScheduler: Registering RDD 34 (first at /app/experiments/optimizer.py:136) as input to shuffle 6
+26/12/13 13:11:21 INFO DAGScheduler: Got map stage job 9 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:21 INFO DAGScheduler: Final stage: ShuffleMapStage 19 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:21 INFO DAGScheduler: Parents of final stage: List()
+26/12/13 13:11:21 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:21 INFO DAGScheduler: Submitting ShuffleMapStage 19 (MapPartitionsRDD[34] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:21 INFO MemoryStore: Block broadcast_17 stored as values in memory (estimated size 17.7 KiB, free 434.1 MiB)
+26/12/13 13:11:21 INFO MemoryStore: Block broadcast_17_piece0 stored as bytes in memory (estimated size 7.5 KiB, free 434.1 MiB)
+26/12/13 13:11:21 INFO BlockManagerInfo: Added broadcast_17_piece0 in memory on 10.44.0.15:41841 (size: 7.5 KiB, free: 434.4 MiB)
+26/12/13 13:11:21 INFO SparkContext: Created broadcast 17 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:21 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 19 (MapPartitionsRDD[34] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:21 INFO TaskSchedulerImpl: Adding task set 19.0 with 1 tasks resource profile 0
+26/12/13 13:11:21 INFO TaskSetManager: Starting task 0.0 in stage 19.0 (TID 17) (10.44.2.5, executor 4, partition 0, PROCESS_LOCAL, 20536 bytes) 
+26/12/13 13:11:21 INFO BlockManagerInfo: Added broadcast_17_piece0 in memory on 10.44.2.5:33883 (size: 7.5 KiB, free: 1048.8 MiB)
+26/12/13 13:11:22 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on 10.44.2.5:33883 (size: 4.9 KiB, free: 1048.8 MiB)
+26/12/13 13:11:22 INFO TaskSetManager: Finished task 0.0 in stage 19.0 (TID 17) in 234 ms on 10.44.2.5 (executor 4) (1/1)
+26/12/13 13:11:22 INFO TaskSchedulerImpl: Removed TaskSet 19.0, whose tasks have all completed, from pool 
+26/12/13 13:11:22 INFO DAGScheduler: ShuffleMapStage 19 (first at /app/experiments/optimizer.py:136) finished in 0.247 s
+26/12/13 13:11:22 INFO DAGScheduler: looking for newly runnable stages
+26/12/13 13:11:22 INFO DAGScheduler: running: Set()
+26/12/13 13:11:22 INFO DAGScheduler: waiting: Set()
+26/12/13 13:11:22 INFO DAGScheduler: failed: Set()
+26/12/13 13:11:22 INFO SparkContext: Starting job: first at /app/experiments/optimizer.py:136
+26/12/13 13:11:22 INFO DAGScheduler: Got job 10 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:22 INFO DAGScheduler: Final stage: ResultStage 21 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:22 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 20)
+26/12/13 13:11:22 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:22 INFO DAGScheduler: Submitting ResultStage 21 (MapPartitionsRDD[37] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:22 INFO MemoryStore: Block broadcast_18 stored as values in memory (estimated size 16.5 KiB, free 434.1 MiB)
+26/12/13 13:11:22 INFO MemoryStore: Block broadcast_18_piece0 stored as bytes in memory (estimated size 7.0 KiB, free 434.1 MiB)
+26/12/13 13:11:22 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on 10.44.0.15:41841 (size: 7.0 KiB, free: 434.4 MiB)
+26/12/13 13:11:22 INFO SparkContext: Created broadcast 18 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:22 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 21 (MapPartitionsRDD[37] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:22 INFO TaskSchedulerImpl: Adding task set 21.0 with 1 tasks resource profile 0
+26/12/13 13:11:22 INFO BlockManagerInfo: Removed broadcast_17_piece0 on 10.44.0.15:41841 in memory (size: 7.5 KiB, free: 434.4 MiB)
+26/12/13 13:11:22 INFO TaskSetManager: Starting task 0.0 in stage 21.0 (TID 18) (10.44.2.5, executor 4, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/13 13:11:22 INFO BlockManagerInfo: Removed broadcast_17_piece0 on 10.44.2.5:33883 in memory (size: 7.5 KiB, free: 1048.8 MiB)
+26/12/13 13:11:22 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on 10.44.2.5:33883 (size: 7.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:22 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 6 to 10.44.2.5:59456
+26/12/13 13:11:22 INFO TaskSetManager: Finished task 0.0 in stage 21.0 (TID 18) in 86 ms on 10.44.2.5 (executor 4) (1/1)
+26/12/13 13:11:22 INFO DAGScheduler: ResultStage 21 (first at /app/experiments/optimizer.py:136) finished in 0.120 s
+26/12/13 13:11:22 INFO TaskSchedulerImpl: Removed TaskSet 21.0, whose tasks have all completed, from pool 
+26/12/13 13:11:22 INFO DAGScheduler: Job 10 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/13 13:11:22 INFO TaskSchedulerImpl: Killing all running tasks in stage 21: Stage finished
+26/12/13 13:11:22 INFO DAGScheduler: Job 10 finished: first at /app/experiments/optimizer.py:136, took 0.127678 s
+26/12/13 13:11:22 INFO BaseMetastoreTableOperations: Refreshing table metadata from new version: s3://lake/warehouse/run_dense_001/works/metadata/00000-fbaa29f0-004f-48d2-9c36-f41035bddf37.metadata.json
+26/12/13 13:11:22 INFO BaseMetastoreCatalog: Table loaded by catalog: lake.run_dense_001.works.files
+26/12/13 13:11:22 INFO BaseMetastoreTableOperations: Refreshing table metadata from new version: s3://lake/warehouse/run_dense_001/works/metadata/00000-fbaa29f0-004f-48d2-9c36-f41035bddf37.metadata.json
+26/12/13 13:11:22 INFO BaseMetastoreCatalog: Table loaded by catalog: lake.run_dense_001.works
+26/12/13 13:11:22 INFO V2ScanRelationPushDown: 
+Output: record_count#195L, file_size_in_bytes#196L
+         
+26/12/13 13:11:22 INFO SnapshotScan: Scanning table lake.run_dense_001.works snapshot 5658582365607308442 created at 2026-12-13T05:18:43.674+00:00 with filter true
+26/12/13 13:11:22 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 1 partition(s) for table lake.run_dense_001.works.files
+26/12/13 13:11:22 INFO MemoryStore: Block broadcast_19 stored as values in memory (estimated size 32.0 KiB, free 434.1 MiB)
+26/12/13 13:11:22 INFO MemoryStore: Block broadcast_19_piece0 stored as bytes in memory (estimated size 5.3 KiB, free 434.1 MiB)
+26/12/13 13:11:22 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on 10.44.0.15:41841 (size: 5.3 KiB, free: 434.4 MiB)
+26/12/13 13:11:22 INFO BlockManagerInfo: Removed broadcast_18_piece0 on 10.44.0.15:41841 in memory (size: 7.0 KiB, free: 434.4 MiB)
+26/12/13 13:11:22 INFO SparkContext: Created broadcast 19 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:22 INFO BlockManagerInfo: Removed broadcast_18_piece0 on 10.44.2.5:33883 in memory (size: 7.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:22 INFO MemoryStore: Block broadcast_20 stored as values in memory (estimated size 32.0 KiB, free 434.0 MiB)
+26/12/13 13:11:22 INFO MemoryStore: Block broadcast_20_piece0 stored as bytes in memory (estimated size 5.3 KiB, free 434.0 MiB)
+26/12/13 13:11:22 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on 10.44.0.15:41841 (size: 5.3 KiB, free: 434.4 MiB)
+26/12/13 13:11:22 INFO SparkContext: Created broadcast 20 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:22 INFO DAGScheduler: Registering RDD 41 (first at /app/experiments/optimizer.py:136) as input to shuffle 7
+26/12/13 13:11:22 INFO DAGScheduler: Got map stage job 11 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:22 INFO DAGScheduler: Final stage: ShuffleMapStage 22 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:22 INFO DAGScheduler: Parents of final stage: List()
+26/12/13 13:11:22 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:22 INFO DAGScheduler: Submitting ShuffleMapStage 22 (MapPartitionsRDD[41] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:22 INFO MemoryStore: Block broadcast_21 stored as values in memory (estimated size 17.7 KiB, free 434.0 MiB)
+26/12/13 13:11:22 INFO MemoryStore: Block broadcast_21_piece0 stored as bytes in memory (estimated size 7.5 KiB, free 434.0 MiB)
+26/12/13 13:11:22 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on 10.44.0.15:41841 (size: 7.5 KiB, free: 434.3 MiB)
+26/12/13 13:11:22 INFO SparkContext: Created broadcast 21 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:22 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 22 (MapPartitionsRDD[41] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:22 INFO TaskSchedulerImpl: Adding task set 22.0 with 1 tasks resource profile 0
+26/12/13 13:11:22 INFO TaskSetManager: Starting task 0.0 in stage 22.0 (TID 19) (10.44.1.4, executor 1, partition 0, PROCESS_LOCAL, 20315 bytes) 
+26/12/13 13:11:22 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on 10.44.1.4:35375 (size: 7.5 KiB, free: 1048.8 MiB)
+26/12/13 13:11:23 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on 10.44.1.4:35375 (size: 5.3 KiB, free: 1048.8 MiB)
+26/12/13 13:11:23 INFO TaskSetManager: Finished task 0.0 in stage 22.0 (TID 19) in 612 ms on 10.44.1.4 (executor 1) (1/1)
+26/12/13 13:11:23 INFO TaskSchedulerImpl: Removed TaskSet 22.0, whose tasks have all completed, from pool 
+26/12/13 13:11:23 INFO DAGScheduler: ShuffleMapStage 22 (first at /app/experiments/optimizer.py:136) finished in 0.626 s
+26/12/13 13:11:23 INFO DAGScheduler: looking for newly runnable stages
+26/12/13 13:11:23 INFO DAGScheduler: running: Set()
+26/12/13 13:11:23 INFO DAGScheduler: waiting: Set()
+26/12/13 13:11:23 INFO DAGScheduler: failed: Set()
+26/12/13 13:11:23 INFO SparkContext: Starting job: first at /app/experiments/optimizer.py:136
+26/12/13 13:11:23 INFO DAGScheduler: Got job 12 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:23 INFO DAGScheduler: Final stage: ResultStage 24 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:23 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 23)
+26/12/13 13:11:23 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:23 INFO DAGScheduler: Submitting ResultStage 24 (MapPartitionsRDD[44] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:23 INFO MemoryStore: Block broadcast_22 stored as values in memory (estimated size 16.5 KiB, free 434.0 MiB)
+26/12/13 13:11:23 INFO MemoryStore: Block broadcast_22_piece0 stored as bytes in memory (estimated size 7.0 KiB, free 434.0 MiB)
+26/12/13 13:11:23 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on 10.44.0.15:41841 (size: 7.0 KiB, free: 434.3 MiB)
+26/12/13 13:11:23 INFO SparkContext: Created broadcast 22 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:23 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 24 (MapPartitionsRDD[44] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:23 INFO TaskSchedulerImpl: Adding task set 24.0 with 1 tasks resource profile 0
+26/12/13 13:11:23 INFO BlockManagerInfo: Removed broadcast_21_piece0 on 10.44.0.15:41841 in memory (size: 7.5 KiB, free: 434.3 MiB)
+26/12/13 13:11:23 INFO BlockManagerInfo: Removed broadcast_21_piece0 on 10.44.1.4:35375 in memory (size: 7.5 KiB, free: 1048.8 MiB)
+26/12/13 13:11:23 INFO TaskSetManager: Starting task 0.0 in stage 24.0 (TID 20) (10.44.1.4, executor 1, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/13 13:11:23 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on 10.44.1.4:35375 (size: 7.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:23 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 7 to 10.44.1.4:43002
+26/12/13 13:11:23 INFO TaskSetManager: Finished task 0.0 in stage 24.0 (TID 20) in 205 ms on 10.44.1.4 (executor 1) (1/1)
+26/12/13 13:11:23 INFO TaskSchedulerImpl: Removed TaskSet 24.0, whose tasks have all completed, from pool 
+26/12/13 13:11:23 INFO DAGScheduler: ResultStage 24 (first at /app/experiments/optimizer.py:136) finished in 0.240 s
+26/12/13 13:11:23 INFO DAGScheduler: Job 12 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/13 13:11:23 INFO TaskSchedulerImpl: Killing all running tasks in stage 24: Stage finished
+26/12/13 13:11:23 INFO DAGScheduler: Job 12 finished: first at /app/experiments/optimizer.py:136, took 0.245852 s
+LAUNCH_CONF country spark.locality.wait=0
+26/12/13 13:11:23 INFO V2ScanRelationPushDown: 
+Output: record_count#264L, file_size_in_bytes#265L
+         
+26/12/13 13:11:23 INFO SnapshotScan: Scanning table lake.run_dense_001.institutions snapshot 8389448717485984894 created at 2026-12-13T05:24:27.956+00:00 with filter true
+26/12/13 13:11:23 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 1 partition(s) for table lake.run_dense_001.institutions.files
+26/12/13 13:11:23 INFO MemoryStore: Block broadcast_23 stored as values in memory (estimated size 32.0 KiB, free 434.0 MiB)
+26/12/13 13:11:23 INFO MemoryStore: Block broadcast_23_piece0 stored as bytes in memory (estimated size 4.9 KiB, free 434.0 MiB)
+26/12/13 13:11:23 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on 10.44.0.15:41841 (size: 4.9 KiB, free: 434.3 MiB)
+26/12/13 13:11:23 INFO SparkContext: Created broadcast 23 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:23 INFO BlockManagerInfo: Removed broadcast_22_piece0 on 10.44.0.15:41841 in memory (size: 7.0 KiB, free: 434.4 MiB)
+26/12/13 13:11:23 INFO BlockManagerInfo: Removed broadcast_22_piece0 on 10.44.1.4:35375 in memory (size: 7.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:23 INFO MemoryStore: Block broadcast_24 stored as values in memory (estimated size 32.0 KiB, free 434.0 MiB)
+26/12/13 13:11:23 INFO MemoryStore: Block broadcast_24_piece0 stored as bytes in memory (estimated size 4.9 KiB, free 434.0 MiB)
+26/12/13 13:11:23 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on 10.44.0.15:41841 (size: 4.9 KiB, free: 434.3 MiB)
+26/12/13 13:11:23 INFO SparkContext: Created broadcast 24 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:24 INFO DAGScheduler: Registering RDD 48 (first at /app/experiments/optimizer.py:136) as input to shuffle 8
+26/12/13 13:11:24 INFO DAGScheduler: Got map stage job 13 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:24 INFO DAGScheduler: Final stage: ShuffleMapStage 25 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:24 INFO DAGScheduler: Parents of final stage: List()
+26/12/13 13:11:24 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:24 INFO DAGScheduler: Submitting ShuffleMapStage 25 (MapPartitionsRDD[48] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:24 INFO MemoryStore: Block broadcast_25 stored as values in memory (estimated size 17.7 KiB, free 434.0 MiB)
+26/12/13 13:11:24 INFO MemoryStore: Block broadcast_25_piece0 stored as bytes in memory (estimated size 7.5 KiB, free 433.9 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on 10.44.0.15:41841 (size: 7.5 KiB, free: 434.3 MiB)
+26/12/13 13:11:24 INFO SparkContext: Created broadcast 25 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:24 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 25 (MapPartitionsRDD[48] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:24 INFO TaskSchedulerImpl: Adding task set 25.0 with 1 tasks resource profile 0
+26/12/13 13:11:24 INFO TaskSetManager: Starting task 0.0 in stage 25.0 (TID 21) (10.44.1.4, executor 1, partition 0, PROCESS_LOCAL, 20520 bytes) 
+26/12/13 13:11:24 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on 10.44.1.4:35375 (size: 7.5 KiB, free: 1048.8 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on 10.44.1.4:35375 (size: 4.9 KiB, free: 1048.8 MiB)
+26/12/13 13:11:24 INFO TaskSetManager: Finished task 0.0 in stage 25.0 (TID 21) in 152 ms on 10.44.1.4 (executor 1) (1/1)
+26/12/13 13:11:24 INFO TaskSchedulerImpl: Removed TaskSet 25.0, whose tasks have all completed, from pool 
+26/12/13 13:11:24 INFO DAGScheduler: ShuffleMapStage 25 (first at /app/experiments/optimizer.py:136) finished in 0.183 s
+26/12/13 13:11:24 INFO DAGScheduler: looking for newly runnable stages
+26/12/13 13:11:24 INFO DAGScheduler: running: Set()
+26/12/13 13:11:24 INFO DAGScheduler: waiting: Set()
+26/12/13 13:11:24 INFO DAGScheduler: failed: Set()
+26/12/13 13:11:24 INFO SparkContext: Starting job: first at /app/experiments/optimizer.py:136
+26/12/13 13:11:24 INFO DAGScheduler: Got job 14 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:24 INFO DAGScheduler: Final stage: ResultStage 27 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:24 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 26)
+26/12/13 13:11:24 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:24 INFO DAGScheduler: Submitting ResultStage 27 (MapPartitionsRDD[51] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:24 INFO MemoryStore: Block broadcast_26 stored as values in memory (estimated size 16.5 KiB, free 433.9 MiB)
+26/12/13 13:11:24 INFO MemoryStore: Block broadcast_26_piece0 stored as bytes in memory (estimated size 7.0 KiB, free 433.9 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on 10.44.0.15:41841 (size: 7.0 KiB, free: 434.3 MiB)
+26/12/13 13:11:24 INFO SparkContext: Created broadcast 26 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:24 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 27 (MapPartitionsRDD[51] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:24 INFO TaskSchedulerImpl: Adding task set 27.0 with 1 tasks resource profile 0
+26/12/13 13:11:24 INFO TaskSetManager: Starting task 0.0 in stage 27.0 (TID 22) (10.44.1.4, executor 1, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/13 13:11:24 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on 10.44.1.4:35375 (size: 7.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:24 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 8 to 10.44.1.4:43002
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_15_piece0 on 10.44.0.15:41841 in memory (size: 4.9 KiB, free: 434.3 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_19_piece0 on 10.44.0.15:41841 in memory (size: 5.3 KiB, free: 434.3 MiB)
+26/12/13 13:11:24 INFO TaskSetManager: Finished task 0.0 in stage 27.0 (TID 22) in 96 ms on 10.44.1.4 (executor 1) (1/1)
+26/12/13 13:11:24 INFO TaskSchedulerImpl: Removed TaskSet 27.0, whose tasks have all completed, from pool 
+26/12/13 13:11:24 INFO DAGScheduler: ResultStage 27 (first at /app/experiments/optimizer.py:136) finished in 0.130 s
+26/12/13 13:11:24 INFO DAGScheduler: Job 14 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/13 13:11:24 INFO TaskSchedulerImpl: Killing all running tasks in stage 27: Stage finished
+26/12/13 13:11:24 INFO DAGScheduler: Job 14 finished: first at /app/experiments/optimizer.py:136, took 0.136794 s
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_16_piece0 on 10.44.2.5:33883 in memory (size: 4.9 KiB, free: 1048.8 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_16_piece0 on 10.44.0.15:41841 in memory (size: 4.9 KiB, free: 434.3 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_25_piece0 on 10.44.0.15:41841 in memory (size: 7.5 KiB, free: 434.4 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_25_piece0 on 10.44.1.4:35375 in memory (size: 7.5 KiB, free: 1048.8 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_20_piece0 on 10.44.0.15:41841 in memory (size: 5.3 KiB, free: 434.4 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_20_piece0 on 10.44.1.4:35375 in memory (size: 5.3 KiB, free: 1048.8 MiB)
+26/12/13 13:11:24 INFO V2ScanRelationPushDown: 
+Output: record_count#329L, file_size_in_bytes#330L
+         
+26/12/13 13:11:24 INFO SnapshotScan: Scanning table lake.run_dense_001.work_author_institutions snapshot 5679806226489866118 created at 2026-12-13T05:24:50.754+00:00 with filter true
+26/12/13 13:11:24 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 1 partition(s) for table lake.run_dense_001.work_author_institutions.files
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_5_piece0 on 10.44.0.15:41841 in memory (size: 3.6 KiB, free: 434.4 MiB)
+26/12/13 13:11:24 INFO MemoryStore: Block broadcast_27 stored as values in memory (estimated size 32.0 KiB, free 434.1 MiB)
+26/12/13 13:11:24 INFO MemoryStore: Block broadcast_27_piece0 stored as bytes in memory (estimated size 4.9 KiB, free 434.1 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_11_piece0 on 10.44.0.15:41841 in memory (size: 4.9 KiB, free: 434.4 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on 10.44.0.15:41841 (size: 4.9 KiB, free: 434.4 MiB)
+26/12/13 13:11:24 INFO SparkContext: Created broadcast 27 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:24 INFO MemoryStore: Block broadcast_28 stored as values in memory (estimated size 32.0 KiB, free 434.1 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_12_piece0 on 10.44.0.15:41841 in memory (size: 4.9 KiB, free: 434.4 MiB)
+26/12/13 13:11:24 INFO MemoryStore: Block broadcast_28_piece0 stored as bytes in memory (estimated size 4.9 KiB, free 434.1 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_12_piece0 on 10.44.2.5:33883 in memory (size: 4.9 KiB, free: 1048.8 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Added broadcast_28_piece0 in memory on 10.44.0.15:41841 (size: 4.9 KiB, free: 434.4 MiB)
+26/12/13 13:11:24 INFO SparkContext: Created broadcast 28 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_1_piece0 on 10.44.0.15:41841 in memory (size: 3.6 KiB, free: 434.4 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_1_piece0 on 10.44.1.4:35375 in memory (size: 3.6 KiB, free: 1048.8 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_0_piece0 on 10.44.0.15:41841 in memory (size: 3.6 KiB, free: 434.4 MiB)
+26/12/13 13:11:24 INFO DAGScheduler: Registering RDD 55 (first at /app/experiments/optimizer.py:136) as input to shuffle 9
+26/12/13 13:11:24 INFO DAGScheduler: Got map stage job 15 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:24 INFO DAGScheduler: Final stage: ShuffleMapStage 28 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:24 INFO DAGScheduler: Parents of final stage: List()
+26/12/13 13:11:24 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:24 INFO DAGScheduler: Submitting ShuffleMapStage 28 (MapPartitionsRDD[55] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_6_piece0 on 10.44.0.15:41841 in memory (size: 3.6 KiB, free: 434.4 MiB)
+26/12/13 13:11:24 INFO MemoryStore: Block broadcast_29 stored as values in memory (estimated size 17.7 KiB, free 434.2 MiB)
+26/12/13 13:11:24 INFO MemoryStore: Block broadcast_29_piece0 stored as bytes in memory (estimated size 7.5 KiB, free 434.2 MiB)
+26/12/13 13:11:24 INFO BlockManagerInfo: Added broadcast_29_piece0 in memory on 10.44.0.15:41841 (size: 7.5 KiB, free: 434.4 MiB)
+26/12/13 13:11:24 INFO SparkContext: Created broadcast 29 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:24 INFO BlockManagerInfo: Removed broadcast_6_piece0 on 10.44.3.4:41947 in memory (size: 3.6 KiB, free: 1048.8 MiB)
+26/12/13 13:11:24 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 28 (MapPartitionsRDD[55] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:24 INFO TaskSchedulerImpl: Adding task set 28.0 with 1 tasks resource profile 0
+26/12/13 13:11:24 INFO TaskSetManager: Starting task 0.0 in stage 28.0 (TID 23) (10.44.1.4, executor 1, partition 0, PROCESS_LOCAL, 20536 bytes) 
+26/12/13 13:11:24 INFO BlockManagerInfo: Added broadcast_29_piece0 in memory on 10.44.1.4:35375 (size: 7.5 KiB, free: 1048.8 MiB)
+26/12/13 13:11:25 INFO BlockManagerInfo: Added broadcast_28_piece0 in memory on 10.44.1.4:35375 (size: 4.9 KiB, free: 1048.8 MiB)
+26/12/13 13:11:25 INFO TaskSetManager: Finished task 0.0 in stage 28.0 (TID 23) in 172 ms on 10.44.1.4 (executor 1) (1/1)
+26/12/13 13:11:25 INFO TaskSchedulerImpl: Removed TaskSet 28.0, whose tasks have all completed, from pool 
+26/12/13 13:11:25 INFO DAGScheduler: ShuffleMapStage 28 (first at /app/experiments/optimizer.py:136) finished in 0.197 s
+26/12/13 13:11:25 INFO DAGScheduler: looking for newly runnable stages
+26/12/13 13:11:25 INFO DAGScheduler: running: Set()
+26/12/13 13:11:25 INFO DAGScheduler: waiting: Set()
+26/12/13 13:11:25 INFO DAGScheduler: failed: Set()
+26/12/13 13:11:25 INFO SparkContext: Starting job: first at /app/experiments/optimizer.py:136
+26/12/13 13:11:25 INFO DAGScheduler: Got job 16 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:25 INFO DAGScheduler: Final stage: ResultStage 30 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:25 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 29)
+26/12/13 13:11:25 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:25 INFO DAGScheduler: Submitting ResultStage 30 (MapPartitionsRDD[58] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:25 INFO MemoryStore: Block broadcast_30 stored as values in memory (estimated size 16.5 KiB, free 434.2 MiB)
+26/12/13 13:11:25 INFO MemoryStore: Block broadcast_30_piece0 stored as bytes in memory (estimated size 7.0 KiB, free 434.2 MiB)
+26/12/13 13:11:25 INFO BlockManagerInfo: Added broadcast_30_piece0 in memory on 10.44.0.15:41841 (size: 7.0 KiB, free: 434.4 MiB)
+26/12/13 13:11:25 INFO SparkContext: Created broadcast 30 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:25 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 30 (MapPartitionsRDD[58] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:25 INFO TaskSchedulerImpl: Adding task set 30.0 with 1 tasks resource profile 0
+26/12/13 13:11:25 INFO TaskSetManager: Starting task 0.0 in stage 30.0 (TID 24) (10.44.1.4, executor 1, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/13 13:11:25 INFO BlockManagerInfo: Added broadcast_30_piece0 in memory on 10.44.1.4:35375 (size: 7.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:25 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 9 to 10.44.1.4:43002
+26/12/13 13:11:25 INFO TaskSetManager: Finished task 0.0 in stage 30.0 (TID 24) in 66 ms on 10.44.1.4 (executor 1) (1/1)
+26/12/13 13:11:25 INFO TaskSchedulerImpl: Removed TaskSet 30.0, whose tasks have all completed, from pool 
+26/12/13 13:11:25 INFO DAGScheduler: ResultStage 30 (first at /app/experiments/optimizer.py:136) finished in 0.078 s
+26/12/13 13:11:25 INFO DAGScheduler: Job 16 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/13 13:11:25 INFO TaskSchedulerImpl: Killing all running tasks in stage 30: Stage finished
+26/12/13 13:11:25 INFO DAGScheduler: Job 16 finished: first at /app/experiments/optimizer.py:136, took 0.086033 s
+26/12/13 13:11:25 INFO V2ScanRelationPushDown: 
+Output: record_count#395L, file_size_in_bytes#396L
+         
+26/12/13 13:11:25 INFO SnapshotScan: Scanning table lake.run_dense_001.works snapshot 5658582365607308442 created at 2026-12-13T05:18:43.674+00:00 with filter true
+26/12/13 13:11:25 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 1 partition(s) for table lake.run_dense_001.works.files
+26/12/13 13:11:25 INFO MemoryStore: Block broadcast_31 stored as values in memory (estimated size 32.0 KiB, free 434.2 MiB)
+26/12/13 13:11:25 INFO MemoryStore: Block broadcast_31_piece0 stored as bytes in memory (estimated size 5.3 KiB, free 434.1 MiB)
+26/12/13 13:11:25 INFO BlockManagerInfo: Added broadcast_31_piece0 in memory on 10.44.0.15:41841 (size: 5.3 KiB, free: 434.4 MiB)
+26/12/13 13:11:25 INFO SparkContext: Created broadcast 31 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:25 INFO MemoryStore: Block broadcast_32 stored as values in memory (estimated size 32.0 KiB, free 434.1 MiB)
+26/12/13 13:11:25 INFO MemoryStore: Block broadcast_32_piece0 stored as bytes in memory (estimated size 5.3 KiB, free 434.1 MiB)
+26/12/13 13:11:25 INFO BlockManagerInfo: Added broadcast_32_piece0 in memory on 10.44.0.15:41841 (size: 5.3 KiB, free: 434.3 MiB)
+26/12/13 13:11:25 INFO SparkContext: Created broadcast 32 from first at /app/experiments/optimizer.py:136
+26/12/13 13:11:25 INFO DAGScheduler: Registering RDD 62 (first at /app/experiments/optimizer.py:136) as input to shuffle 10
+26/12/13 13:11:25 INFO DAGScheduler: Got map stage job 17 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:25 INFO DAGScheduler: Final stage: ShuffleMapStage 31 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:25 INFO DAGScheduler: Parents of final stage: List()
+26/12/13 13:11:25 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:25 INFO DAGScheduler: Submitting ShuffleMapStage 31 (MapPartitionsRDD[62] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:25 INFO MemoryStore: Block broadcast_33 stored as values in memory (estimated size 17.7 KiB, free 434.1 MiB)
+26/12/13 13:11:25 INFO MemoryStore: Block broadcast_33_piece0 stored as bytes in memory (estimated size 7.5 KiB, free 434.1 MiB)
+26/12/13 13:11:25 INFO BlockManagerInfo: Added broadcast_33_piece0 in memory on 10.44.0.15:41841 (size: 7.5 KiB, free: 434.3 MiB)
+26/12/13 13:11:25 INFO SparkContext: Created broadcast 33 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:25 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 31 (MapPartitionsRDD[62] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:25 INFO TaskSchedulerImpl: Adding task set 31.0 with 1 tasks resource profile 0
+26/12/13 13:11:25 INFO TaskSetManager: Starting task 0.0 in stage 31.0 (TID 25) (10.44.3.4, executor 3, partition 0, PROCESS_LOCAL, 20315 bytes) 
+26/12/13 13:11:25 INFO BlockManagerInfo: Added broadcast_33_piece0 in memory on 10.44.3.4:41947 (size: 7.5 KiB, free: 1048.8 MiB)
+26/12/13 13:11:25 INFO BlockManagerInfo: Added broadcast_32_piece0 in memory on 10.44.3.4:41947 (size: 5.3 KiB, free: 1048.8 MiB)
+26/12/13 13:11:26 INFO TaskSetManager: Finished task 0.0 in stage 31.0 (TID 25) in 610 ms on 10.44.3.4 (executor 3) (1/1)
+26/12/13 13:11:26 INFO TaskSchedulerImpl: Removed TaskSet 31.0, whose tasks have all completed, from pool 
+26/12/13 13:11:26 INFO DAGScheduler: ShuffleMapStage 31 (first at /app/experiments/optimizer.py:136) finished in 0.624 s
+26/12/13 13:11:26 INFO DAGScheduler: looking for newly runnable stages
+26/12/13 13:11:26 INFO DAGScheduler: running: Set()
+26/12/13 13:11:26 INFO DAGScheduler: waiting: Set()
+26/12/13 13:11:26 INFO DAGScheduler: failed: Set()
+26/12/13 13:11:26 INFO SparkContext: Starting job: first at /app/experiments/optimizer.py:136
+26/12/13 13:11:26 INFO DAGScheduler: Got job 18 (first at /app/experiments/optimizer.py:136) with 1 output partitions
+26/12/13 13:11:26 INFO DAGScheduler: Final stage: ResultStage 33 (first at /app/experiments/optimizer.py:136)
+26/12/13 13:11:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 32)
+26/12/13 13:11:26 INFO DAGScheduler: Missing parents: List()
+26/12/13 13:11:26 INFO DAGScheduler: Submitting ResultStage 33 (MapPartitionsRDD[65] at first at /app/experiments/optimizer.py:136), which has no missing parents
+26/12/13 13:11:26 INFO MemoryStore: Block broadcast_34 stored as values in memory (estimated size 16.5 KiB, free 434.1 MiB)
+26/12/13 13:11:26 INFO MemoryStore: Block broadcast_34_piece0 stored as bytes in memory (estimated size 7.0 KiB, free 434.1 MiB)
+26/12/13 13:11:26 INFO BlockManagerInfo: Added broadcast_34_piece0 in memory on 10.44.0.15:41841 (size: 7.0 KiB, free: 434.3 MiB)
+26/12/13 13:11:26 INFO SparkContext: Created broadcast 34 from broadcast at DAGScheduler.scala:1611
+26/12/13 13:11:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 33 (MapPartitionsRDD[65] at first at /app/experiments/optimizer.py:136) (first 15 tasks are for partitions Vector(0))
+26/12/13 13:11:26 INFO TaskSchedulerImpl: Adding task set 33.0 with 1 tasks resource profile 0
+26/12/13 13:11:26 INFO TaskSetManager: Starting task 0.0 in stage 33.0 (TID 26) (10.44.3.4, executor 3, partition 0, NODE_LOCAL, 9018 bytes) 
+26/12/13 13:11:26 INFO BlockManagerInfo: Added broadcast_34_piece0 in memory on 10.44.3.4:41947 (size: 7.0 KiB, free: 1048.8 MiB)
+26/12/13 13:11:26 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 10 to 10.44.3.4:44660
+26/12/13 13:11:26 INFO TaskSetManager: Finished task 0.0 in stage 33.0 (TID 26) in 114 ms on 10.44.3.4 (executor 3) (1/1)
+26/12/13 13:11:26 INFO TaskSchedulerImpl: Removed TaskSet 33.0, whose tasks have all completed, from pool 
+26/12/13 13:11:26 INFO DAGScheduler: ResultStage 33 (first at /app/experiments/optimizer.py:136) finished in 0.124 s
+26/12/13 13:11:26 INFO DAGScheduler: Job 18 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/13 13:11:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 33: Stage finished
+26/12/13 13:11:26 INFO DAGScheduler: Job 18 finished: first at /app/experiments/optimizer.py:136, took 0.128649 s
+LAUNCH_CONF collaboration spark.locality.wait=0
+26/12/13 13:11:26 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/13 13:11:26 INFO SparkUI: Stopped Spark web UI at http://10.44.0.15:4040
+26/12/13 13:11:26 INFO KubernetesClusterSchedulerBackend: Shutting down all executors
+26/12/13 13:11:26 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Asking each executor to shut down
+26/12/13 13:11:26 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.
+26/12/13 13:11:26 ERROR Utils: Uncaught exception in thread Thread-4
+io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/lake/services?labelSelector=spark-app-selector%3Dspark-fad4dfa43b7749d1b9b3c918bbe90d6e. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. services is forbidden: User "system:serviceaccount:lake:spark" cannot deletecollection resource "services" in API group "" in the namespace "lake".
+	at io.fabric8.kubernetes.client.KubernetesClientException.copyAsCause(KubernetesClientException.java:238)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.waitForResult(OperationSupport.java:518)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleResponse(OperationSupport.java:535)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleDelete(OperationSupport.java:320)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.deleteAll(BaseOperation.java:504)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.delete(BaseOperation.java:469)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.$anonfun$stop$5(KubernetesClusterSchedulerBackend.scala:142)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.stop(KubernetesClusterSchedulerBackend.scala:143)
+	at org.apache.spark.scheduler.SchedulerBackend.stop(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.SchedulerBackend.stop$(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.cluster.CoarseGrainedSchedulerBackend.stop(CoarseGrainedSchedulerBackend.scala:54)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.$anonfun$stop$2(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.stop(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$stop$4(DAGScheduler.scala:3018)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.DAGScheduler.stop(DAGScheduler.scala:3018)
+	at org.apache.spark.SparkContext.$anonfun$stop$12(SparkContext.scala:2258)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2258)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:550)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/lake/services?labelSelector=spark-app-selector%3Dspark-fad4dfa43b7749d1b9b3c918bbe90d6e. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. services is forbidden: User "system:serviceaccount:lake:spark" cannot deletecollection resource "services" in API group "" in the namespace "lake".
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:671)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:651)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.assertResponseCode(OperationSupport.java:597)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.lambda$handleResponse$0(OperationSupport.java:560)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:646)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.http.StandardHttpClient.lambda$completeOrCancel$10(StandardHttpClient.java:140)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:863)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:841)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.http.ByteArrayBodyHandler.onBodyDone(ByteArrayBodyHandler.java:52)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:863)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:841)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.okhttp.OkHttpClientImpl$OkHttpAsyncBody.doConsume(OkHttpClientImpl.java:137)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	... 1 more
+26/12/13 13:11:26 ERROR Utils: Uncaught exception in thread Thread-4
+io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/lake/persistentvolumeclaims?labelSelector=spark-app-selector%3Dspark-fad4dfa43b7749d1b9b3c918bbe90d6e. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. persistentvolumeclaims is forbidden: User "system:serviceaccount:lake:spark" cannot deletecollection resource "persistentvolumeclaims" in API group "" in the namespace "lake".
+	at io.fabric8.kubernetes.client.KubernetesClientException.copyAsCause(KubernetesClientException.java:238)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.waitForResult(OperationSupport.java:518)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleResponse(OperationSupport.java:535)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleDelete(OperationSupport.java:320)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.deleteAll(BaseOperation.java:504)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.delete(BaseOperation.java:469)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.$anonfun$stop$6(KubernetesClusterSchedulerBackend.scala:152)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.stop(KubernetesClusterSchedulerBackend.scala:153)
+	at org.apache.spark.scheduler.SchedulerBackend.stop(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.SchedulerBackend.stop$(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.cluster.CoarseGrainedSchedulerBackend.stop(CoarseGrainedSchedulerBackend.scala:54)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.$anonfun$stop$2(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.stop(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$stop$4(DAGScheduler.scala:3018)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.DAGScheduler.stop(DAGScheduler.scala:3018)
+	at org.apache.spark.SparkContext.$anonfun$stop$12(SparkContext.scala:2258)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2258)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:550)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/lake/persistentvolumeclaims?labelSelector=spark-app-selector%3Dspark-fad4dfa43b7749d1b9b3c918bbe90d6e. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. persistentvolumeclaims is forbidden: User "system:serviceaccount:lake:spark" cannot deletecollection resource "persistentvolumeclaims" in API group "" in the namespace "lake".
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:671)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:651)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.assertResponseCode(OperationSupport.java:597)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.lambda$handleResponse$0(OperationSupport.java:560)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:646)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.http.StandardHttpClient.lambda$completeOrCancel$10(StandardHttpClient.java:140)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:863)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:841)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.http.ByteArrayBodyHandler.onBodyDone(ByteArrayBodyHandler.java:52)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:863)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:841)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.okhttp.OkHttpClientImpl$OkHttpAsyncBody.doConsume(OkHttpClientImpl.java:137)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	... 1 more
+26/12/13 13:11:26 ERROR Utils: Uncaught exception in thread Thread-4
+io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/lake/pods?labelSelector=spark-app-selector%3Dspark-fad4dfa43b7749d1b9b3c918bbe90d6e%2Cspark-role%3Dexecutor. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. pods is forbidden: User "system:serviceaccount:lake:spark" cannot deletecollection resource "pods" in API group "" in the namespace "lake".
+	at io.fabric8.kubernetes.client.KubernetesClientException.copyAsCause(KubernetesClientException.java:238)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.waitForResult(OperationSupport.java:518)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleResponse(OperationSupport.java:535)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleDelete(OperationSupport.java:320)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.deleteAll(BaseOperation.java:504)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.delete(BaseOperation.java:469)
+	at org.apache.spark.scheduler.cluster.k8s.ExecutorPodsAllocator.$anonfun$stop$1(ExecutorPodsAllocator.scala:545)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.cluster.k8s.ExecutorPodsAllocator.stop(ExecutorPodsAllocator.scala:546)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.stop(KubernetesClusterSchedulerBackend.scala:159)
+	at org.apache.spark.scheduler.SchedulerBackend.stop(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.SchedulerBackend.stop$(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.cluster.CoarseGrainedSchedulerBackend.stop(CoarseGrainedSchedulerBackend.scala:54)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.$anonfun$stop$2(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.stop(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$stop$4(DAGScheduler.scala:3018)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.DAGScheduler.stop(DAGScheduler.scala:3018)
+	at org.apache.spark.SparkContext.$anonfun$stop$12(SparkContext.scala:2258)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2258)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:550)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/lake/pods?labelSelector=spark-app-selector%3Dspark-fad4dfa43b7749d1b9b3c918bbe90d6e%2Cspark-role%3Dexecutor. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. pods is forbidden: User "system:serviceaccount:lake:spark" cannot deletecollection resource "pods" in API group "" in the namespace "lake".
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:671)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:651)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.assertResponseCode(OperationSupport.java:597)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.lambda$handleResponse$0(OperationSupport.java:560)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:646)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.http.StandardHttpClient.lambda$completeOrCancel$10(StandardHttpClient.java:140)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:863)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:841)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.http.ByteArrayBodyHandler.onBodyDone(ByteArrayBodyHandler.java:52)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:863)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:841)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.okhttp.OkHttpClientImpl$OkHttpAsyncBody.doConsume(OkHttpClientImpl.java:137)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	... 1 more
+26/12/13 13:11:26 ERROR Utils: Uncaught exception in thread Thread-4
+io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/lake/configmaps?labelSelector=spark-app-selector%3Dspark-fad4dfa43b7749d1b9b3c918bbe90d6e%2Cspark-role%3Dexecutor. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. configmaps is forbidden: User "system:serviceaccount:lake:spark" cannot deletecollection resource "configmaps" in API group "" in the namespace "lake".
+	at io.fabric8.kubernetes.client.KubernetesClientException.copyAsCause(KubernetesClientException.java:238)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.waitForResult(OperationSupport.java:518)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleResponse(OperationSupport.java:535)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleDelete(OperationSupport.java:320)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.deleteAll(BaseOperation.java:504)
+	at io.fabric8.kubernetes.client.dsl.internal.BaseOperation.delete(BaseOperation.java:469)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.$anonfun$stop$7(KubernetesClusterSchedulerBackend.scala:167)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.cluster.k8s.KubernetesClusterSchedulerBackend.stop(KubernetesClusterSchedulerBackend.scala:168)
+	at org.apache.spark.scheduler.SchedulerBackend.stop(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.SchedulerBackend.stop$(SchedulerBackend.scala:33)
+	at org.apache.spark.scheduler.cluster.CoarseGrainedSchedulerBackend.stop(CoarseGrainedSchedulerBackend.scala:54)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.$anonfun$stop$2(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.TaskSchedulerImpl.stop(TaskSchedulerImpl.scala:992)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$stop$4(DAGScheduler.scala:3018)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.scheduler.DAGScheduler.stop(DAGScheduler.scala:3018)
+	at org.apache.spark.SparkContext.$anonfun$stop$12(SparkContext.scala:2258)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2258)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:550)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: io.fabric8.kubernetes.client.KubernetesClientException: Failure executing: DELETE at: https://kubernetes.default.svc/api/v1/namespaces/lake/configmaps?labelSelector=spark-app-selector%3Dspark-fad4dfa43b7749d1b9b3c918bbe90d6e%2Cspark-role%3Dexecutor. Message: Forbidden!Configured service account doesn't have access. Service account may have been revoked. configmaps is forbidden: User "system:serviceaccount:lake:spark" cannot deletecollection resource "configmaps" in API group "" in the namespace "lake".
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:671)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.requestFailure(OperationSupport.java:651)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.assertResponseCode(OperationSupport.java:597)
+	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.lambda$handleResponse$0(OperationSupport.java:560)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:646)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.http.StandardHttpClient.lambda$completeOrCancel$10(StandardHttpClient.java:140)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:863)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:841)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.http.ByteArrayBodyHandler.onBodyDone(ByteArrayBodyHandler.java:52)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:863)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:841)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture.complete(CompletableFuture.java:2147)
+	at io.fabric8.kubernetes.client.okhttp.OkHttpClientImpl$OkHttpAsyncBody.doConsume(OkHttpClientImpl.java:137)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	... 1 more
+26/12/13 13:11:26 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/13 13:11:26 INFO MemoryStore: MemoryStore cleared
+26/12/13 13:11:26 INFO BlockManager: BlockManager stopped
+26/12/13 13:11:26 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/13 13:11:26 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/13 13:11:26 INFO SparkContext: Successfully stopped SparkContext
+26/12/13 13:11:27 INFO ShutdownHookManager: Shutdown hook called
+26/12/13 13:11:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-db9593c7-60ba-4ef0-b9ef-dbe0223b35a2
+26/12/13 13:11:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-e67a02a5-ec8e-4f34-83a6-35145c5adaae
+26/12/13 13:11:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-683eb772-14d6-43e2-bd6e-52cb66bc78cf
+26/12/13 13:11:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-b6600b8d-3785-469a-a35d-18d0e7bef879
+26/12/13 13:11:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-05daf7db-4ad4-430c-bd05-200cec7c0da0
+26/12/13 13:11:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-e237391e-41ca-4bf0-a575-ab21841a147a
+26/12/13 13:11:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-05daf7db-4ad4-430c-bd05-200cec7c0da0/pyspark-2b044366-a0be-4688-9916-2f842b56353e
+26/12/13 13:11:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-da63e06c-2ef0-4232-8986-8b06f054252f
+26/12/13 13:11:27 INFO MetricsSystemImpl: Stopping s3a-file-system metrics system...
+26/12/13 13:11:27 INFO MetricsSystemImpl: s3a-file-system metrics system stopped.
+26/12/13 13:11:27 INFO MetricsSystemImpl: s3a-file-system metrics system shutdown complete.

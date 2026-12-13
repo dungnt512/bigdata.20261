@@ -1,0 +1,287 @@
+{
+  "snapshot": "2026-10-14",
+  "manifest_sha256": "569dffc7a9196fab28fd60d71871908e121dcc9dfe66125e2a3c82ffe51077fc",
+  "files": 1898,
+  "records": 464765485,
+  "bytes": 675298563638,
+  "bytes_per_record_quantiles": [
+    447,
+    572,
+    725,
+    860,
+    908,
+    990,
+    1078,
+    1139,
+    1243,
+    1378,
+    1468,
+    1647,
+    1664,
+    1751,
+    1897,
+    2000,
+    2098,
+    2137,
+    2164
+  ],
+  "strata": {
+    "0-1000": {
+      "files": 587,
+      "bytes": 80858853481,
+      "records": 120314974,
+      "bytes_per_record": 672.0597677309892
+    },
+    "1000-1500": {
+      "files": 494,
+      "bytes": 137118250393,
+      "records": 111172618,
+      "bytes_per_record": 1233.3815004068717
+    },
+    "1500-2000": {
+      "files": 438,
+      "bytes": 218999545639,
+      "records": 123606465,
+      "bytes_per_record": 1771.7483113767553
+    },
+    ">=2000": {
+      "files": 379,
+      "bytes": 238321914125,
+      "records": 109671428,
+      "bytes_per_record": 2173.053806913137
+    }
+  },
+  "probes": [
+    {
+      "url": "s3://openalex/data/jsonl/works/updated_date=2025-11-06/part_0033.gz",
+      "stratum": "0-1000",
+      "bytes_per_record": 834.9545723879123,
+      "probe_compressed_bytes": 4194304,
+      "probe_json_bytes": 35353412,
+      "parsed_records": 5582,
+      "with_institution": 0.12182013615191688,
+      "with_two_institutions": 0.0032246506628448583,
+      "institution_pairs_per_1k_works": 4.836975994267288,
+      "references_mean": 0.3681476173414547,
+      "references_median": 0.0,
+      "with_references": 0.024722321748477247,
+      "top_types": [
+        [
+          "article",
+          3315
+        ],
+        [
+          "dataset",
+          821
+        ],
+        [
+          "dissertation",
+          405
+        ]
+      ]
+    },
+    {
+      "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-12/part_0004.gz",
+      "stratum": "0-1000",
+      "bytes_per_record": 243.70208,
+      "probe_compressed_bytes": 4194304,
+      "probe_json_bytes": 100489831,
+      "parsed_records": 17457,
+      "with_institution": 0.010540184453227932,
+      "with_two_institutions": 0.002405911668671593,
+      "institution_pairs_per_1k_works": 4.06713639227817,
+      "references_mean": 0.12413358538122243,
+      "references_median": 0,
+      "with_references": 0.008707108896144813,
+      "top_types": [
+        [
+          "other",
+          15833
+        ],
+        [
+          "dataset",
+          775
+        ],
+        [
+          "article",
+          454
+        ]
+      ]
+    },
+    {
+      "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-14/part_0000.gz",
+      "stratum": "1000-1500",
+      "bytes_per_record": 1023.0990372957233,
+      "probe_compressed_bytes": 4194304,
+      "probe_json_bytes": 31485082,
+      "parsed_records": 3810,
+      "with_institution": 0.1325459317585302,
+      "with_two_institutions": 0.01811023622047244,
+      "institution_pairs_per_1k_works": 26.509186351706038,
+      "references_mean": 0.6527559055118111,
+      "references_median": 0.0,
+      "with_references": 0.04199475065616798,
+      "top_types": [
+        [
+          "article",
+          1140
+        ],
+        [
+          "other",
+          1056
+        ],
+        [
+          "book-chapter",
+          480
+        ]
+      ]
+    },
+    {
+      "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-25/part_0012.gz",
+      "stratum": "1000-1500",
+      "bytes_per_record": 1469.9942779004944,
+      "probe_compressed_bytes": 4194304,
+      "probe_json_bytes": 28343669,
+      "parsed_records": 3303,
+      "with_institution": 0.18740538904026643,
+      "with_two_institutions": 0.08356039963669391,
+      "institution_pairs_per_1k_works": 404.1780199818347,
+      "references_mean": 2.7817135937026944,
+      "references_median": 0,
+      "with_references": 0.12473508931274599,
+      "top_types": [
+        [
+          "article",
+          2653
+        ],
+        [
+          "dataset",
+          159
+        ],
+        [
+          "dissertation",
+          142
+        ]
+      ]
+    },
+    {
+      "url": "s3://openalex/data/jsonl/works/updated_date=2026-08-31/part_0000.gz",
+      "stratum": "1500-2000",
+      "bytes_per_record": 1730.386435,
+      "probe_compressed_bytes": 4194304,
+      "probe_json_bytes": 24575630,
+      "parsed_records": 2238,
+      "with_institution": 0.1863270777479893,
+      "with_two_institutions": 0.043789097408400354,
+      "institution_pairs_per_1k_works": 88.91867739052725,
+      "references_mean": 4.192135835567471,
+      "references_median": 0.0,
+      "with_references": 0.19839142091152814,
+      "top_types": [
+        [
+          "article",
+          1092
+        ],
+        [
+          "dissertation",
+          692
+        ],
+        [
+          "other",
+          127
+        ]
+      ]
+    },
+    {
+      "url": "s3://openalex/data/jsonl/works/updated_date=2026-09-21/part_0001.gz",
+      "stratum": "1500-2000",
+      "bytes_per_record": 1893.392793321012,
+      "probe_compressed_bytes": 4194304,
+      "probe_json_bytes": 25266146,
+      "parsed_records": 1993,
+      "with_institution": 0.5689914701455093,
+      "with_two_institutions": 0.23582538886101354,
+      "institution_pairs_per_1k_works": 816.8590065228299,
+      "references_mean": 9.345208228800804,
+      "references_median": 0,
+      "with_references": 0.33115905669844453,
+      "top_types": [
+        [
+          "article",
+          1266
+        ],
+        [
+          "conference-paper",
+          176
+        ],
+        [
+          "dissertation",
+          152
+        ]
+      ]
+    },
+    {
+      "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-14/part_0062.gz",
+      "stratum": ">=2000",
+      "bytes_per_record": 2093.287558529696,
+      "probe_compressed_bytes": 4194304,
+      "probe_json_bytes": 33819677,
+      "parsed_records": 2195,
+      "with_institution": 0.8391799544419134,
+      "with_two_institutions": 0.23325740318906607,
+      "institution_pairs_per_1k_works": 11821.41230068337,
+      "references_mean": 18.955353075170844,
+      "references_median": 0,
+      "with_references": 0.3681093394077449,
+      "top_types": [
+        [
+          "dataset",
+          1035
+        ],
+        [
+          "article",
+          877
+        ],
+        [
+          "conference-paper",
+          94
+        ]
+      ]
+    },
+    {
+      "url": "s3://openalex/data/jsonl/works/updated_date=2026-10-02/part_0009.gz",
+      "stratum": ">=2000",
+      "bytes_per_record": 2141.917641473175,
+      "probe_compressed_bytes": 4194304,
+      "probe_json_bytes": 28315401,
+      "parsed_records": 2033,
+      "with_institution": 0.6064928676832267,
+      "with_two_institutions": 0.32415150024594197,
+      "institution_pairs_per_1k_works": 1394.9827840629612,
+      "references_mean": 10.077225774717167,
+      "references_median": 0,
+      "with_references": 0.4323659616330546,
+      "top_types": [
+        [
+          "article",
+          1208
+        ],
+        [
+          "dataset",
+          285
+        ],
+        [
+          "dissertation",
+          234
+        ]
+      ]
+    }
+  ],
+  "spearman_vs_bytes_per_record": {
+    "with_institution": 0.9523809523809523,
+    "with_two_institutions": 0.9523809523809523,
+    "institution_pairs_per_1k_works": 0.9523809523809523,
+    "references_mean": 0.9761904761904762
+  },
+  "probe_total_bytes": 33554432
+}

@@ -1,0 +1,65 @@
+{
+  "collaboration": {
+    "schema": "run_dense_001",
+    "application_id": "spark-fccfa8ee47114976b277c86907e3a774",
+    "executor_instances": "4",
+    "executor_cores": "2",
+    "executor_memory": "4g",
+    "adaptive": "true",
+    "label": "dense_graph_collab_local_collab",
+    "nodes": 62307,
+    "edges": 5358920,
+    "dangling_nodes": 3775,
+    "iterations": 8,
+    "converged": false,
+    "final_delta": 0.004282898824624364,
+    "damping": 0.85,
+    "tol": 0.0,
+    "checkpoint": "local",
+    "every": 3,
+    "partitions": 64,
+    "seconds": 111.87532096699942,
+    "top10": [
+      {
+        "id": 1294671590,
+        "rank": 0.0071502513486394305
+      },
+      {
+        "id": 19820366,
+        "rank": 0.0034507216005998202
+      },
+      {
+        "id": 136199984,
+        "rank": 0.0034104209916632766
+      },
+      {
+        "id": 154526488,
+        "rank": 0.002984708570321192
+      },
+      {
+        "id": 145311948,
+        "rank": 0.0019973081814488353
+      },
+      {
+        "id": 185261750,
+        "rank": 0.0019245916452733018
+      },
+      {
+        "id": 45129253,
+        "rank": 0.0018410432419745607
+      },
+      {
+        "id": 40120149,
+        "rank": 0.001795480152242535
+      },
+      {
+        "id": 97018004,
+        "rank": 0.0017602530547912022
+      },
+      {
+        "id": 201448701,
+        "rank": 0.001650105333195308
+      }
+    ]
+  }
+}

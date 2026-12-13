@@ -1,0 +1,276 @@
+{
+  "run_id": "dense_001",
+  "schema": "lake.run_dense_001",
+  "snapshot": "2026-10-14",
+  "manifest_sha256": "81bb7253ecdd128cfcb56f16261e022c182e718b307dde7b448aa2ec2176a9b9",
+  "code_version": "src-c6f44b2efe",
+  "entities": {
+    "works": {
+      "input": 2242636,
+      "rejected": 0,
+      "output": 2242636,
+      "deduplicated": 0,
+      "missing_publication_year": 51193
+    },
+    "institutions": {
+      "input": 143455,
+      "rejected": 0,
+      "output": 143455,
+      "deduplicated": 0,
+      "selected_output": 62280
+    },
+    "topics": {
+      "input": 4516,
+      "rejected": 0,
+      "output": 4516,
+      "deduplicated": 0,
+      "selected_output": 4421
+    }
+  },
+  "coverage": {
+    "institutions": {
+      "total": 62307,
+      "matched": 62280
+    },
+    "topics": {
+      "total": 4421,
+      "matched": 4421
+    }
+  },
+  "duplicate_keys": 0,
+  "gold_mismatches": 0,
+  "citation_closure": 0.011674902206381423,
+  "gold_validation": {
+    "publications": [
+      2191443,
+      2191443
+    ],
+    "oa_total": [
+      2191443,
+      2191443
+    ],
+    "collaboration_pairs": [
+      6782048,
+      6782048
+    ]
+  },
+  "compaction": {
+    "target_file_mb": 128,
+    "tables": {
+      "gold_01_publications": {
+        "before": {
+          "files": 3,
+          "bytes": 545182,
+          "records": 212597
+        },
+        "rewritten_files": 3,
+        "added_files": 1,
+        "after": {
+          "files": 1,
+          "bytes": 539437,
+          "records": 212597
+        }
+      },
+      "gold_02_citations": {
+        "before": {
+          "files": 1,
+          "bytes": 5097,
+          "records": 886
+        },
+        "rewritten_files": 0,
+        "added_files": 0,
+        "after": {
+          "files": 1,
+          "bytes": 5097,
+          "records": 886
+        }
+      },
+      "gold_03_institution_output": {
+        "before": {
+          "files": 8,
+          "bytes": 2520000,
+          "records": 488111
+        },
+        "rewritten_files": 8,
+        "added_files": 1,
+        "after": {
+          "files": 1,
+          "bytes": 1808063,
+          "records": 488111
+        }
+      },
+      "gold_04_collaboration": {
+        "before": {
+          "files": 9,
+          "bytes": 13019320,
+          "records": 2679460
+        },
+        "rewritten_files": 9,
+        "added_files": 1,
+        "after": {
+          "files": 1,
+          "bytes": 11380939,
+          "records": 2679460
+        }
+      },
+      "gold_05_oa": {
+        "before": {
+          "files": 1,
+          "bytes": 6638,
+          "records": 321
+        },
+        "rewritten_files": 0,
+        "added_files": 0,
+        "after": {
+          "files": 1,
+          "bytes": 6638,
+          "records": 321
+        }
+      },
+      "gold_06_topic_growth": {
+        "before": {
+          "files": 3,
+          "bytes": 17680,
+          "records": 869
+        },
+        "rewritten_files": 3,
+        "added_files": 1,
+        "after": {
+          "files": 1,
+          "bytes": 12660,
+          "records": 869
+        }
+      },
+      "gold_07_country_field": {
+        "before": {
+          "files": 5,
+          "bytes": 227090,
+          "records": 70274
+        },
+        "rewritten_files": 5,
+        "added_files": 1,
+        "after": {
+          "files": 1,
+          "bytes": 213160,
+          "records": 70274
+        }
+      },
+      "gold_08_international": {
+        "before": {
+          "files": 1,
+          "bytes": 1374,
+          "records": 99
+        },
+        "rewritten_files": 0,
+        "added_files": 0,
+        "after": {
+          "files": 1,
+          "bytes": 1374,
+          "records": 99
+        }
+      },
+      "institutions": {
+        "before": {
+          "files": 200,
+          "bytes": 1710474,
+          "records": 62280
+        },
+        "rewritten_files": 200,
+        "added_files": 1,
+        "after": {
+          "files": 1,
+          "bytes": 1155188,
+          "records": 62280
+        }
+      },
+      "topics": {
+        "before": {
+          "files": 200,
+          "bytes": 510017,
+          "records": 4421
+        },
+        "rewritten_files": 200,
+        "added_files": 1,
+        "after": {
+          "files": 1,
+          "bytes": 77144,
+          "records": 4421
+        }
+      },
+      "work_author_institutions": {
+        "before": {
+          "files": 200,
+          "bytes": 64861906,
+          "records": 7220287
+        },
+        "rewritten_files": 200,
+        "added_files": 1,
+        "after": {
+          "files": 1,
+          "bytes": 46047753,
+          "records": 7220287
+        }
+      },
+      "work_authors": {
+        "before": {
+          "files": 200,
+          "bytes": 60699908,
+          "records": 8334286
+        },
+        "rewritten_files": 200,
+        "added_files": 1,
+        "after": {
+          "files": 1,
+          "bytes": 54074513,
+          "records": 8334286
+        }
+      },
+      "work_references": {
+        "before": {
+          "files": 200,
+          "bytes": 196935117,
+          "records": 33547690
+        },
+        "rewritten_files": 200,
+        "added_files": 2,
+        "after": {
+          "files": 2,
+          "bytes": 196283070,
+          "records": 33547690
+        }
+      },
+      "work_topics": {
+        "before": {
+          "files": 200,
+          "bytes": 32051391,
+          "records": 6504993
+        },
+        "rewritten_files": 200,
+        "added_files": 1,
+        "after": {
+          "files": 1,
+          "bytes": 22850235,
+          "records": 6504993
+        }
+      },
+      "works": {
+        "before": {
+          "files": 322,
+          "bytes": 119529256,
+          "records": 2242636
+        },
+        "rewritten_files": 0,
+        "added_files": 0,
+        "after": {
+          "files": 322,
+          "bytes": 119529256,
+          "records": 2242636
+        }
+      }
+    },
+    "files_before": 1553,
+    "files_after": 337
+  },
+  "failures": [],
+  "status": "published"
+}

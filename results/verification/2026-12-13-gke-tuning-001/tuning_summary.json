@@ -1,0 +1,777 @@
+{
+ "joins": {
+  "tune_country_default": {
+   "seconds": {
+    "median": 19.879498661999946,
+    "min": 18.241077500000074,
+    "max": 35.51290071300002,
+    "n": 3
+   },
+   "digests": [
+    "ced9741f429db2c0f5e6624d5b814b5b452f34d1713935b4491f14d34f3d8366"
+   ],
+   "plan": {
+    "shuffle_exchanges": 4,
+    "work_id_shuffles": 3,
+    "broadcast_exchanges": 1,
+    "joins": [
+     "BroadcastHashJoin",
+     "SortMergeJoin"
+    ]
+   },
+   "in_place_join": false,
+   "copies_write_seconds": {},
+   "launch": {},
+   "tasks": {
+    "median": 96,
+    "min": 96,
+    "max": 96,
+    "n": 3
+   },
+   "shuffle_read_bytes": {
+    "median": 159136936,
+    "min": 159136559,
+    "max": 159140640,
+    "n": 3
+   },
+   "shuffle_write_bytes": {
+    "median": 159136936,
+    "min": 159136559,
+    "max": 159140640,
+    "n": 3
+   },
+   "peak_task_memory": {
+    "median": 335544272,
+    "min": 335544272,
+    "max": 335544272,
+    "n": 3
+   },
+   "spill": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "decisions": null,
+   "reasons": null,
+   "sql_conf": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.autoBroadcastJoinThreshold": "10485760",
+    "spark.sql.shuffle.partitions": "200",
+    "spark.sql.sources.v2.bucketing.enabled": "false"
+   },
+   "buckets": 16,
+   "slots": 4
+  },
+  "tune_country_auto": {
+   "seconds": {
+    "median": 13.445065826999894,
+    "min": 11.70990395900003,
+    "max": 22.380917824999983,
+    "n": 3
+   },
+   "digests": [
+    "ced9741f429db2c0f5e6624d5b814b5b452f34d1713935b4491f14d34f3d8366"
+   ],
+   "plan": {
+    "shuffle_exchanges": 4,
+    "work_id_shuffles": 3,
+    "broadcast_exchanges": 1,
+    "joins": [
+     "BroadcastHashJoin",
+     "SortMergeJoin"
+    ]
+   },
+   "in_place_join": false,
+   "copies_write_seconds": {},
+   "launch": {
+    "spark.locality.wait": {
+     "recommended": "0",
+     "active": "0"
+    }
+   },
+   "tasks": {
+    "median": 96,
+    "min": 96,
+    "max": 96,
+    "n": 3
+   },
+   "shuffle_read_bytes": {
+    "median": 149525086,
+    "min": 149524968,
+    "max": 149529237,
+    "n": 3
+   },
+   "shuffle_write_bytes": {
+    "median": 149525086,
+    "min": 149524968,
+    "max": 149529237,
+    "n": 3
+   },
+   "peak_task_memory": {
+    "median": 335544272,
+    "min": 335544272,
+    "max": 335544272,
+    "n": 3
+   },
+   "spill": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "decisions": [
+    {
+     "join": "work_author_institutions x works on work_id",
+     "key": "work_id",
+     "strategy": "shuffle",
+     "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+    },
+    {
+     "join": "work_author_institutions x institutions on institution_id",
+     "key": "institution_id",
+     "strategy": "broadcast",
+     "broadcast": "institutions",
+     "reason": "institutions has 62,280 rows and 1.1 MB on disk (limits 1,000,000 rows, 64 MB): send it to every executor and skip one shuffle"
+    }
+   ],
+   "reasons": [
+    "16 initial shuffle partitions for 159 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+    "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+    "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting",
+    "work_author_institutions, institutions has fewer files than the 4 executor slots: one task would hold most of the shuffle output and delay scheduling would keep the next stage on it"
+   ],
+   "sql_conf": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+    "spark.sql.shuffle.partitions": "16",
+    "spark.sql.autoBroadcastJoinThreshold": "-1"
+   },
+   "buckets": 16,
+   "slots": 4
+  },
+  "tune_country_plain": {
+   "seconds": {
+    "median": 7.239809369,
+    "min": 5.630174966999903,
+    "max": 10.688515361999976,
+    "n": 3
+   },
+   "digests": [
+    "ced9741f429db2c0f5e6624d5b814b5b452f34d1713935b4491f14d34f3d8366"
+   ],
+   "plan": {
+    "shuffle_exchanges": 3,
+    "work_id_shuffles": 2,
+    "broadcast_exchanges": 1,
+    "joins": [
+     "BroadcastHashJoin",
+     "SortMergeJoin"
+    ]
+   },
+   "in_place_join": false,
+   "copies_write_seconds": {
+    "aff": 32.609,
+    "works": 7.509
+   },
+   "launch": {
+    "spark.locality.wait": {
+     "recommended": "0",
+     "active": null
+    }
+   },
+   "tasks": {
+    "median": 14,
+    "min": 14,
+    "max": 14,
+    "n": 3
+   },
+   "shuffle_read_bytes": {
+    "median": 97018950,
+    "min": 97018936,
+    "max": 97018965,
+    "n": 3
+   },
+   "shuffle_write_bytes": {
+    "median": 97018950,
+    "min": 97018936,
+    "max": 97018965,
+    "n": 3
+   },
+   "peak_task_memory": {
+    "median": 304349120,
+    "min": 304349120,
+    "max": 304349120,
+    "n": 3
+   },
+   "spill": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "decisions": [
+    {
+     "join": "aff x works on work_id",
+     "key": "work_id",
+     "strategy": "shuffle",
+     "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+    },
+    {
+     "join": "aff x institutions on institution_id",
+     "key": "institution_id",
+     "strategy": "broadcast",
+     "broadcast": "institutions",
+     "reason": "institutions has 62,280 rows and 1.1 MB on disk (limits 1,000,000 rows, 64 MB): send it to every executor and skip one shuffle"
+    }
+   ],
+   "reasons": [
+    "16 initial shuffle partitions for 34 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+    "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+    "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting",
+    "institutions has fewer files than the 4 executor slots: one task would hold most of the shuffle output and delay scheduling would keep the next stage on it"
+   ],
+   "sql_conf": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+    "spark.sql.shuffle.partitions": "16",
+    "spark.sql.autoBroadcastJoinThreshold": "-1"
+   },
+   "buckets": 16,
+   "slots": 4
+  },
+  "tune_country_bucketed": {
+   "seconds": {
+    "median": 4.598736798000118,
+    "min": 4.56541961500011,
+    "max": 7.796701928999937,
+    "n": 3
+   },
+   "digests": [
+    "ced9741f429db2c0f5e6624d5b814b5b452f34d1713935b4491f14d34f3d8366"
+   ],
+   "plan": {
+    "shuffle_exchanges": 1,
+    "work_id_shuffles": 0,
+    "broadcast_exchanges": 1,
+    "joins": [
+     "BroadcastHashJoin",
+     "SortMergeJoin"
+    ]
+   },
+   "in_place_join": true,
+   "copies_write_seconds": {
+    "aff": 35.413,
+    "works": 9.567
+   },
+   "launch": {
+    "spark.locality.wait": {
+     "recommended": "0",
+     "active": null
+    }
+   },
+   "tasks": {
+    "median": 18,
+    "min": 18,
+    "max": 18,
+    "n": 3
+   },
+   "shuffle_read_bytes": {
+    "median": 760198,
+    "min": 760198,
+    "max": 760198,
+    "n": 3
+   },
+   "shuffle_write_bytes": {
+    "median": 760198,
+    "min": 760198,
+    "max": 760198,
+    "n": 3
+   },
+   "peak_task_memory": {
+    "median": 279183296,
+    "min": 279183296,
+    "max": 279183296,
+    "n": 3
+   },
+   "spill": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "decisions": [
+    {
+     "join": "aff x works on work_id",
+     "key": "work_id",
+     "strategy": "storage_partitioned",
+     "reason": "both sides are bucketed by work_id into 16 buckets: join bucket by bucket, no shuffle"
+    },
+    {
+     "join": "aff x institutions on institution_id",
+     "key": "institution_id",
+     "strategy": "broadcast",
+     "broadcast": "institutions",
+     "reason": "institutions has 62,280 rows and 1.1 MB on disk (limits 1,000,000 rows, 64 MB): send it to every executor and skip one shuffle"
+    }
+   ],
+   "reasons": [
+    "16 initial shuffle partitions for 31 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+    "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+    "storage-partitioned join enabled: Iceberg reports the bucket layout to Spark",
+    "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting",
+    "institutions has fewer files than the 4 executor slots: one task would hold most of the shuffle output and delay scheduling would keep the next stage on it"
+   ],
+   "sql_conf": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+    "spark.sql.shuffle.partitions": "16",
+    "spark.sql.autoBroadcastJoinThreshold": "-1",
+    "spark.sql.sources.v2.bucketing.enabled": "true",
+    "spark.sql.sources.v2.bucketing.pushPartValues.enabled": "true",
+    "spark.sql.requireAllClusterKeysForCoPartition": "false",
+    "spark.sql.iceberg.planning.preserve-data-grouping": "true"
+   },
+   "buckets": 16,
+   "slots": 4
+  },
+  "tune_collab_default": {
+   "seconds": {
+    "median": 25.868062173999988,
+    "min": 20.28320677900001,
+    "max": 30.491680452000082,
+    "n": 3
+   },
+   "digests": [
+    "2a4687fc8cb785d14c8c35c07ff861031cdc0d7121432a06271b95977fed4ca7"
+   ],
+   "plan": {
+    "shuffle_exchanges": 6,
+    "work_id_shuffles": 5,
+    "broadcast_exchanges": 0,
+    "joins": [
+     "SortMergeJoin",
+     "SortMergeJoin",
+     "SortMergeJoin"
+    ]
+   },
+   "in_place_join": false,
+   "copies_write_seconds": {},
+   "launch": {},
+   "tasks": {
+    "median": 179,
+    "min": 179,
+    "max": 179,
+    "n": 3
+   },
+   "shuffle_read_bytes": {
+    "median": 249913319,
+    "min": 249913319,
+    "max": 249913319,
+    "n": 3
+   },
+   "shuffle_write_bytes": {
+    "median": 184242203,
+    "min": 184242203,
+    "max": 184242203,
+    "n": 3
+   },
+   "peak_task_memory": {
+    "median": 402915248,
+    "min": 402915248,
+    "max": 402915248,
+    "n": 3
+   },
+   "spill": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "decisions": null,
+   "reasons": null,
+   "sql_conf": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.autoBroadcastJoinThreshold": "10485760",
+    "spark.sql.shuffle.partitions": "200",
+    "spark.sql.sources.v2.bucketing.enabled": "false"
+   },
+   "buckets": 16,
+   "slots": 4
+  },
+  "tune_collab_auto": {
+   "seconds": {
+    "median": 15.90291045999993,
+    "min": 13.952926826000066,
+    "max": 21.494263778000004,
+    "n": 3
+   },
+   "digests": [
+    "2a4687fc8cb785d14c8c35c07ff861031cdc0d7121432a06271b95977fed4ca7"
+   ],
+   "plan": {
+    "shuffle_exchanges": 6,
+    "work_id_shuffles": 5,
+    "broadcast_exchanges": 0,
+    "joins": [
+     "SortMergeJoin",
+     "SortMergeJoin",
+     "SortMergeJoin"
+    ]
+   },
+   "in_place_join": false,
+   "copies_write_seconds": {},
+   "launch": {
+    "spark.locality.wait": {
+     "recommended": "0",
+     "active": "0"
+    }
+   },
+   "tasks": {
+    "median": 179,
+    "min": 179,
+    "max": 179,
+    "n": 3
+   },
+   "shuffle_read_bytes": {
+    "median": 236294494,
+    "min": 236288084,
+    "max": 236296814,
+    "n": 3
+   },
+   "shuffle_write_bytes": {
+    "median": 173930519,
+    "min": 173927314,
+    "max": 173931679,
+    "n": 3
+   },
+   "peak_task_memory": {
+    "median": 402915248,
+    "min": 402915248,
+    "max": 402915248,
+    "n": 3
+   },
+   "spill": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "decisions": [
+    {
+     "join": "work_author_institutions x works on work_id",
+     "key": "work_id",
+     "strategy": "shuffle",
+     "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+    },
+    {
+     "join": "work_author_institutions x work_author_institutions on work_id",
+     "key": "work_id",
+     "strategy": "shuffle",
+     "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+    }
+   ],
+   "reasons": [
+    "16 initial shuffle partitions for 158 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+    "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+    "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting",
+    "work_author_institutions has fewer files than the 4 executor slots: one task would hold most of the shuffle output and delay scheduling would keep the next stage on it"
+   ],
+   "sql_conf": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+    "spark.sql.shuffle.partitions": "16",
+    "spark.sql.autoBroadcastJoinThreshold": "-1"
+   },
+   "buckets": 16,
+   "slots": 4
+  },
+  "tune_collab_plain": {
+   "seconds": {
+    "median": 5.679475681999975,
+    "min": 4.991877933000069,
+    "max": 7.08510797100007,
+    "n": 3
+   },
+   "digests": [
+    "2a4687fc8cb785d14c8c35c07ff861031cdc0d7121432a06271b95977fed4ca7"
+   ],
+   "plan": {
+    "shuffle_exchanges": 3,
+    "work_id_shuffles": 2,
+    "broadcast_exchanges": 0,
+    "joins": [
+     "SortMergeJoin"
+    ]
+   },
+   "in_place_join": false,
+   "copies_write_seconds": {
+    "base": 33.785
+   },
+   "launch": {},
+   "tasks": {
+    "median": 13,
+    "min": 13,
+    "max": 13,
+    "n": 3
+   },
+   "shuffle_read_bytes": {
+    "median": 142262865,
+    "min": 142262865,
+    "max": 142262865,
+    "n": 3
+   },
+   "shuffle_write_bytes": {
+    "median": 142262865,
+    "min": 142262865,
+    "max": 142262865,
+    "n": 3
+   },
+   "peak_task_memory": {
+    "median": 235143120,
+    "min": 235143120,
+    "max": 235143120,
+    "n": 3
+   },
+   "spill": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "decisions": [
+    {
+     "join": "base x base on work_id",
+     "key": "work_id",
+     "strategy": "shuffle",
+     "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+    }
+   ],
+   "reasons": [
+    "16 initial shuffle partitions for 23 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+    "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+    "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting"
+   ],
+   "sql_conf": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+    "spark.sql.shuffle.partitions": "16",
+    "spark.sql.autoBroadcastJoinThreshold": "-1"
+   },
+   "buckets": 16,
+   "slots": 4
+  },
+  "tune_collab_bucketed": {
+   "seconds": {
+    "median": 3.117805345999841,
+    "min": 2.627654105999909,
+    "max": 4.830727075999903,
+    "n": 3
+   },
+   "digests": [
+    "2a4687fc8cb785d14c8c35c07ff861031cdc0d7121432a06271b95977fed4ca7"
+   ],
+   "plan": {
+    "shuffle_exchanges": 1,
+    "work_id_shuffles": 0,
+    "broadcast_exchanges": 0,
+    "joins": [
+     "SortMergeJoin"
+    ]
+   },
+   "in_place_join": true,
+   "copies_write_seconds": {
+    "base": 49.702
+   },
+   "launch": {},
+   "tasks": {
+    "median": 17,
+    "min": 17,
+    "max": 17,
+    "n": 3
+   },
+   "shuffle_read_bytes": {
+    "median": 32529,
+    "min": 32529,
+    "max": 32529,
+    "n": 3
+   },
+   "shuffle_write_bytes": {
+    "median": 32529,
+    "min": 32529,
+    "max": 32529,
+    "n": 3
+   },
+   "peak_task_memory": {
+    "median": 209977296,
+    "min": 209977296,
+    "max": 209977296,
+    "n": 3
+   },
+   "spill": {
+    "median": 0,
+    "min": 0,
+    "max": 0,
+    "n": 3
+   },
+   "decisions": [
+    {
+     "join": "base x base on work_id",
+     "key": "work_id",
+     "strategy": "storage_partitioned",
+     "reason": "both sides are bucketed by work_id into 16 buckets: join bucket by bucket, no shuffle"
+    }
+   ],
+   "reasons": [
+    "16 initial shuffle partitions for 17 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+    "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+    "storage-partitioned join enabled: Iceberg reports the bucket layout to Spark",
+    "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting"
+   ],
+   "sql_conf": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+    "spark.sql.shuffle.partitions": "16",
+    "spark.sql.autoBroadcastJoinThreshold": "-1",
+    "spark.sql.sources.v2.bucketing.enabled": "true",
+    "spark.sql.sources.v2.bucketing.pushPartValues.enabled": "true",
+    "spark.sql.requireAllClusterKeysForCoPartition": "false",
+    "spark.sql.iceberg.planning.preserve-data-grouping": "true"
+   },
+   "buckets": 16,
+   "slots": 4
+  }
+ },
+ "advice_only": {
+  "country": {
+   "decisions": [
+    {
+     "join": "work_author_institutions x works on work_id",
+     "key": "work_id",
+     "strategy": "shuffle",
+     "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+    },
+    {
+     "join": "work_author_institutions x institutions on institution_id",
+     "key": "institution_id",
+     "strategy": "broadcast",
+     "broadcast": "institutions",
+     "reason": "institutions has 62,280 rows and 1.1 MB on disk (limits 1,000,000 rows, 64 MB): send it to every executor and skip one shuffle"
+    }
+   ],
+   "sql_conf": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+    "spark.sql.shuffle.partitions": "16",
+    "spark.sql.autoBroadcastJoinThreshold": "-1"
+   },
+   "launch_conf": {
+    "spark.locality.wait": "0"
+   },
+   "reasons": [
+    "16 initial shuffle partitions for 159 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+    "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+    "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting",
+    "work_author_institutions, institutions has fewer files than the 4 executor slots: one task would hold most of the shuffle output and delay scheduling would keep the next stage on it"
+   ],
+   "slots": 4,
+   "input_bytes": 166732197,
+   "hot_key_share": 0.04919241958377496
+  },
+  "collaboration": {
+   "decisions": [
+    {
+     "join": "work_author_institutions x works on work_id",
+     "key": "work_id",
+     "strategy": "shuffle",
+     "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+    },
+    {
+     "join": "work_author_institutions x work_author_institutions on work_id",
+     "key": "work_id",
+     "strategy": "shuffle",
+     "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+    }
+   ],
+   "sql_conf": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+    "spark.sql.shuffle.partitions": "16",
+    "spark.sql.autoBroadcastJoinThreshold": "-1"
+   },
+   "launch_conf": {
+    "spark.locality.wait": "0"
+   },
+   "reasons": [
+    "16 initial shuffle partitions for 158 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+    "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+    "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting",
+    "work_author_institutions has fewer files than the 4 executor slots: one task would hold most of the shuffle output and delay scheduling would keep the next stage on it"
+   ],
+   "slots": 4,
+   "input_bytes": 165577009,
+   "hot_key_share": 0.04919241958377496
+  }
+ },
+ "pagerank": {
+  "default_200": {
+   "iterations": [
+    37.34,
+    32.94,
+    48.6,
+    37.03,
+    30.38,
+    42.31,
+    38.43,
+    31.66
+   ],
+   "total_seconds": 298.7,
+   "shuffle_exchanges": 136,
+   "edge_reshuffle": true,
+   "shuffle_partitions_in_plan": [
+    "128",
+    "200"
+   ]
+  },
+  "aligned_128": {
+   "iterations": [
+    38.95,
+    32.29,
+    47.52,
+    42.85,
+    32.03,
+    43.19,
+    40.06,
+    31.16
+   ],
+   "total_seconds": 308.1,
+   "shuffle_exchanges": 73,
+   "edge_reshuffle": true,
+   "shuffle_partitions_in_plan": [
+    "128"
+   ]
+  }
+ },
+ "country_same_result": true,
+ "collab_same_result": true
+}

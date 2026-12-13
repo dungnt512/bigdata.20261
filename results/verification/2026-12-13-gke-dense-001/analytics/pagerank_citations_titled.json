@@ -1,0 +1,152 @@
+[
+ {
+  "rank": 1,
+  "work_id": "W4285719527",
+  "subset_citations": 47466,
+  "pagerank": 7.496986857300447e-05,
+  "title": null,
+  "year": null,
+  "type": null,
+  "openalex_cited_by_count": null
+ },
+ {
+  "rank": 2,
+  "work_id": "W2582743722",
+  "subset_citations": 4661,
+  "pagerank": 4.324155913918398e-06,
+  "title": "R: A Language and Environment for Statistical Computing",
+  "year": 2000,
+  "type": "dataset",
+  "openalex_cited_by_count": 102818
+ },
+ {
+  "rank": 3,
+  "work_id": "W1775749144",
+  "subset_citations": 2514,
+  "pagerank": 3.967173238109429e-06,
+  "title": "PROTEIN MEASUREMENT WITH THE FOLIN PHENOL REAGENT",
+  "year": 1951,
+  "type": "article",
+  "openalex_cited_by_count": 330560
+ },
+ {
+  "rank": 4,
+  "work_id": "W2128635872",
+  "subset_citations": 3072,
+  "pagerank": 3.694762676228949e-06,
+  "title": "A Rapid and Sensitive Method for the Quantitation of Microgram Quantities of Protein Utilizing the Principle of Protein-Dye Binding",
+  "year": 1976,
+  "type": "article",
+  "openalex_cited_by_count": 282087
+ },
+ {
+  "rank": 5,
+  "work_id": "W2194775991",
+  "subset_citations": 2553,
+  "pagerank": 3.2308042345466585e-06,
+  "title": "Deep Residual Learning for Image Recognition",
+  "year": 2016,
+  "type": "conference-paper",
+  "openalex_cited_by_count": 293977
+ },
+ {
+  "rank": 6,
+  "work_id": "W2100837269",
+  "subset_citations": 2376,
+  "pagerank": 3.1436347007971257e-06,
+  "title": "Cleavage of Structural Proteins during the Assembly of the Head of Bacteriophage T4",
+  "year": 1970,
+  "type": "article",
+  "openalex_cited_by_count": 262546
+ },
+ {
+  "rank": 7,
+  "work_id": "W4288400169",
+  "subset_citations": 1887,
+  "pagerank": 3.0244034335665654e-06,
+  "title": null,
+  "year": null,
+  "type": null,
+  "openalex_cited_by_count": null
+ },
+ {
+  "rank": 8,
+  "work_id": "W2395026888",
+  "subset_citations": 72,
+  "pagerank": 2.7516436225584477e-06,
+  "title": "A multi-decade record of high-quality f CO 2 data in version 3 of the Surface Ocean CO 2 Atlas (SOCAT)",
+  "year": 2016,
+  "type": "article",
+  "openalex_cited_by_count": 780
+ },
+ {
+  "rank": 9,
+  "work_id": "W1979290264",
+  "subset_citations": 2219,
+  "pagerank": 2.750234673893663e-06,
+  "title": "Using thematic analysis in psychology",
+  "year": 2006,
+  "type": "article",
+  "openalex_cited_by_count": 310924
+ },
+ {
+  "rank": 10,
+  "work_id": "W2915868289",
+  "subset_citations": 80,
+  "pagerank": 2.419041397444366e-06,
+  "title": "The Genomes On Line Database (GOLD) in 2007: status of genomic and metagenomic projects and their associated metadata",
+  "year": 2007,
+  "type": "article",
+  "openalex_cited_by_count": 393
+ },
+ {
+  "rank": 11,
+  "work_id": "W2107277218",
+  "subset_citations": 2734,
+  "pagerank": 2.3516239750846634e-06,
+  "title": "Analysis of Relative Gene Expression Data Using Real-Time Quantitative PCR and the 2−ΔΔCT Method",
+  "year": 2001,
+  "type": "article",
+  "openalex_cited_by_count": 194962
+ },
+ {
+  "rank": 12,
+  "work_id": "W1981368803",
+  "subset_citations": 2596,
+  "pagerank": 2.244281918501763e-06,
+  "title": "Generalized Gradient Approximation Made Simple",
+  "year": 1996,
+  "type": "article",
+  "openalex_cited_by_count": 229154
+ },
+ {
+  "rank": 13,
+  "work_id": "W2144634347",
+  "subset_citations": 1491,
+  "pagerank": 1.9571872340225672e-06,
+  "title": "Molecular Cloning: A Laboratory Manual",
+  "year": 1989,
+  "type": "article",
+  "openalex_cited_by_count": 42711
+ },
+ {
+  "rank": 14,
+  "work_id": "W2131350133",
+  "subset_citations": 777,
+  "pagerank": 1.8763157036323008e-06,
+  "title": "A short history of SHELX",
+  "year": 2007,
+  "type": "article",
+  "openalex_cited_by_count": 91954
+ },
+ {
+  "rank": 15,
+  "work_id": "W3128646645",
+  "subset_citations": 1581,
+  "pagerank": 1.7993534979504443e-06,
+  "title": "Global Cancer Statistics 2020: GLOBOCAN Estimates of Incidence and Mortality Worldwide for 36 Cancers in 185 Countries",
+  "year": 2021,
+  "type": "article",
+  "openalex_cited_by_count": 131222
+ }
+]

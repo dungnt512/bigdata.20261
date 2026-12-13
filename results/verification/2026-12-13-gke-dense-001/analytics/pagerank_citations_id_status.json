@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-13",
+  "api": "https://api.openalex.org/works/<id>",
+  "ids": [
+    {
+      "rank": 1,
+      "work_id": "W4285719527",
+      "http_status": 404,
+      "status": "deleted"
+    },
+    {
+      "rank": 7,
+      "work_id": "W4288400169",
+      "http_status": 200,
+      "resolves_to": "W2945792041",
+      "status": "merged"
+    }
+  ]
+}

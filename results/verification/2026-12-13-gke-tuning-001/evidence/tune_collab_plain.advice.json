@@ -1,0 +1,49 @@
+{
+ "label": "tune_collab_plain",
+ "workload": "collaboration",
+ "variant": "plain",
+ "slots": 4,
+ "buckets": 16,
+ "copies": {
+  "base": {
+   "table": "lake.run_dense_001.tune_tune_collab_plain_base",
+   "write_seconds": 33.785
+  }
+ },
+ "sql_conf": {
+  "spark.sql.adaptive.enabled": "true",
+  "spark.sql.adaptive.coalescePartitions.enabled": "true",
+  "spark.sql.adaptive.skewJoin.enabled": "true",
+  "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+  "spark.sql.shuffle.partitions": "16",
+  "spark.sql.autoBroadcastJoinThreshold": "-1"
+ },
+ "launch": {},
+ "advice": {
+  "decisions": [
+   {
+    "join": "base x base on work_id",
+    "key": "work_id",
+    "strategy": "shuffle",
+    "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+   }
+  ],
+  "sql_conf": {
+   "spark.sql.adaptive.enabled": "true",
+   "spark.sql.adaptive.coalescePartitions.enabled": "true",
+   "spark.sql.adaptive.skewJoin.enabled": "true",
+   "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+   "spark.sql.shuffle.partitions": "16",
+   "spark.sql.autoBroadcastJoinThreshold": "-1"
+  },
+  "launch_conf": {},
+  "reasons": [
+   "16 initial shuffle partitions for 23 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+   "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+   "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting"
+  ],
+  "slots": 4,
+  "input_bytes": 24154555,
+  "hot_key_share": 0.04919241958377496
+ }
+}

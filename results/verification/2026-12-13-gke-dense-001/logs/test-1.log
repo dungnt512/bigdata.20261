@@ -1,0 +1,215 @@
+﻿test_kubernetes_documents_and_rbac_scope (test_config.ConfigTests.test_kubernetes_documents_and_rbac_scope) ... ok
+test_vietnamese_docs_are_utf8 (test_config.ConfigTests.test_vietnamese_docs_are_utf8) ... ERROR
+test_download_integrity_skip_and_failure_cleanup (test_core.CoreTests.test_download_integrity_skip_and_failure_cleanup) ... ok
+test_rebuild_dedup_closure_and_collaboration_grain (test_core.CoreTests.test_rebuild_dedup_closure_and_collaboration_grain) ... ok
+test_selection_independent_of_listing_order_and_budget (test_core.CoreTests.test_selection_independent_of_listing_order_and_budget) ... ok
+test_strict_typed_ids_and_missing_affiliation (test_core.CoreTests.test_strict_typed_ids_and_missing_affiliation) ... ok
+test_chart_params_build_adhoc_metrics_and_filters (test_dashboard_spec.DashboardSpecTests.test_chart_params_build_adhoc_metrics_and_filters) ... ok
+test_plan_skips_graph_charts_until_graph_tables_exist (test_dashboard_spec.DashboardSpecTests.test_plan_skips_graph_charts_until_graph_tables_exist) ... ok
+test_spec_is_consistent (test_dashboard_spec.DashboardSpecTests.test_spec_is_consistent) ... ok
+test_compare_refuses_wrong_result (test_experiments.ExperimentTests.test_compare_refuses_wrong_result) ... ok
+test_fault_client_driver_needs_no_application_label (test_experiments.ExperimentTests.test_fault_client_driver_needs_no_application_label) ... ok
+test_fault_selects_only_correct_executors (test_experiments.ExperimentTests.test_fault_selects_only_correct_executors) ... ok
+test_metrics_retry_and_peak_memory (test_experiments.ExperimentTests.test_metrics_retry_and_peak_memory) ... ok
+test_low_cost_placement_and_actual_worker_isolation (test_gcp_profile.GcpProfileTests.test_low_cost_placement_and_actual_worker_isolation) ... ok
+test_code_configmap_is_mounted_at_app_and_must_be_current (test_gke_jobs.CodeOverlayTests.test_code_configmap_is_mounted_at_app_and_must_be_current) ... FAIL
+test_benchmark_graph_ingest_and_evidence (test_gke_jobs.GkeJobTests.test_benchmark_graph_ingest_and_evidence) ... ok
+test_pipeline_job_reads_manifest_from_minio_and_sizes_executors (test_gke_jobs.GkeJobTests.test_pipeline_job_reads_manifest_from_minio_and_sizes_executors) ... ok
+test_digest_follows_dockerignore_and_line_endings (test_gke_jobs.SourceVersionTests.test_digest_follows_dockerignore_and_line_endings) ... ok
+test_mass_conserved_with_dangling_node (test_graph.ReferencePageRankTests.test_mass_conserved_with_dangling_node) ... ok
+test_uniform_on_cycle_and_without_edges (test_graph.ReferencePageRankTests.test_uniform_on_cycle_and_without_edges) ... ok
+26/12/13 04:59:26 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+{"label": "t_none", "iteration": 1, "seconds": 2.219943306999994, "delta": 0.4760000000000001, "rank_total": 1.0, "plan_chars": 2662, "checkpointed": false, "checkpoint_mode": "none", "job_group": "t_none_iter1"}
+{"label": "t_none", "iteration": 2, "seconds": 2.7702772530000175, "delta": 0.30056000000000005, "rank_total": 1.0, "plan_chars": 7706, "checkpointed": false, "checkpoint_mode": "none", "job_group": "t_none_iter2"}
+{"label": "t_none", "iteration": 3, "seconds": 3.5043918380000036, "delta": 0.23975440000000003, "rank_total": 1.0000000000000002, "plan_chars": 19689, "checkpointed": false, "checkpoint_mode": "none", "job_group": "t_none_iter3"}
+{"label": "t_none", "iteration": 4, "seconds": 7.062156738999988, "delta": 0.20245490399999996, "rank_total": 1.0000000000000002, "plan_chars": 47096, "checkpointed": false, "checkpoint_mode": "none", "job_group": "t_none_iter4"}
+{"label": "t_none", "iteration": 5, "seconds": 14.40632776999999, "delta": 0.17185949128, "rank_total": 1.0000000000000002, "plan_chars": 108779, "checkpointed": false, "checkpoint_mode": "none", "job_group": "t_none_iter5"}
+
+[Stage 0:>                                                          (0 + 2) / 2]
+
+[Stage 0:=============================>                             (1 + 1) / 2]
+
+                                                                                
+
+[Stage 5:=============================>                             (1 + 1) / 2]
+
+                                                                                
+test_matches_oracle_in_every_checkpoint_mode (test_graph.SparkGraphTests.test_matches_oracle_in_every_checkpoint_mode) ... 
+[Stage 23:>                                                         (0 + 2) / 2]
+
+                                                                                
+ERROR
+test_numeric_ids (test_graph.SparkGraphTests.test_numeric_ids) ... 
+[Stage 122:>                                                        (0 + 2) / 2]
+
+                                                                                
+ok
+{"label": "gt_collab", "iteration": 1, "seconds": 1.1134364430000119, "delta": 0.306, "rank_total": 1.0000000000000002, "plan_chars": 12208, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter1"}
+{"label": "gt_collab", "iteration": 2, "seconds": 1.9208932810000192, "delta": 0.10596666666666668, "rank_total": 1.0000000000000002, "plan_chars": 70, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter2"}
+{"label": "gt_collab", "iteration": 3, "seconds": 1.0265366819999713, "delta": 0.036847500000000005, "rank_total": 1.0000000000000002, "plan_chars": 5640, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter3"}
+{"label": "gt_collab", "iteration": 4, "seconds": 1.363719773000014, "delta": 0.016472197222222262, "rank_total": 1.0000000000000002, "plan_chars": 70, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter4"}
+{"label": "gt_collab", "iteration": 5, "seconds": 0.9707387469999844, "delta": 0.008174037868055567, "rank_total": 1.0, "plan_chars": 5640, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter5"}
+{"label": "gt_collab", "iteration": 6, "seconds": 1.4117468090000216, "delta": 0.0033021535368055743, "rank_total": 1.0, "plan_chars": 70, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter6"}
+{"label": "gt_collab", "iteration": 7, "seconds": 0.834582987000033, "delta": 0.0021308877790310043, "rank_total": 1.0000000000000002, "plan_chars": 5640, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter7"}
+{"label": "gt_collab", "iteration": 8, "seconds": 1.765014865000012, "delta": 0.0009339360439672151, "rank_total": 1.0000000000000002, "plan_chars": 70, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter8"}
+{"label": "gt_collab", "iteration": 9, "seconds": 0.9168171459999712, "delta": 0.0005917684301454673, "rank_total": 1.0000000000000002, "plan_chars": 5640, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter9"}
+{"label": "gt_collab", "iteration": 10, "seconds": 1.245630934000019, "delta": 0.00026636134688021174, "rank_total": 1.0000000000000002, "plan_chars": 70, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter10"}
+{"label": "gt_collab", "iteration": 11, "seconds": 0.6746078519999514, "delta": 0.00016980386081077992, "rank_total": 1.0000000000000002, "plan_chars": 5640, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter11"}
+{"label": "gt_collab", "iteration": 12, "seconds": 1.0445271979999688, "delta": 8.08221834716627e-05, "rank_total": 1.0000000000000002, "plan_chars": 72, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter12"}
+{"label": "gt_collab", "iteration": 13, "seconds": 0.9692045829999643, "delta": 4.957895386778488e-05, "rank_total": 1.0, "plan_chars": 5661, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter13"}
+{"label": "gt_collab", "iteration": 14, "seconds": 0.9071398840000029, "delta": 2.4685157525294876e-05, "rank_total": 1.0000000000000002, "plan_chars": 72, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter14"}
+{"label": "gt_collab", "iteration": 15, "seconds": 0.6583402949999595, "delta": 1.46194404092026e-05, "rank_total": 1.0000000000000002, "plan_chars": 5661, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_collab_iter15"}
+{"label": "gt_cite", "iteration": 1, "seconds": 1.1051893430000064, "delta": 0.5724489795918367, "rank_total": 0.9999999999999999, "plan_chars": 8898, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter1"}
+{"label": "gt_cite", "iteration": 2, "seconds": 1.0951357730000382, "delta": 0.1832580174927114, "rank_total": 0.9999999999999999, "plan_chars": 74, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter2"}
+{"label": "gt_cite", "iteration": 3, "seconds": 0.5635508489999665, "delta": 0.06241003748438152, "rank_total": 1.0, "plan_chars": 2878, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter3"}
+{"label": "gt_cite", "iteration": 4, "seconds": 0.8390695520000122, "delta": 0.02927297498810026, "rank_total": 1.0, "plan_chars": 74, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter4"}
+{"label": "gt_cite", "iteration": 5, "seconds": 0.6724402620000092, "delta": 0.013634672891530072, "rank_total": 1.0, "plan_chars": 2877, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter5"}
+{"label": "gt_cite", "iteration": 6, "seconds": 1.4148885019999966, "delta": 0.005111860802393009, "rank_total": 1.0, "plan_chars": 74, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter6"}
+{"label": "gt_cite", "iteration": 7, "seconds": 0.722466269999984, "delta": 0.0015731341377418495, "rank_total": 1.0, "plan_chars": 2878, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter7"}
+{"label": "gt_cite", "iteration": 8, "seconds": 0.9316564319999543, "delta": 0.0005402747524157342, "rank_total": 0.9999999999999999, "plan_chars": 74, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter8"}
+{"label": "gt_cite", "iteration": 9, "seconds": 0.5860099820000073, "delta": 0.00031717641557674203, "rank_total": 1.0, "plan_chars": 2878, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter9"}
+{"label": "gt_cite", "iteration": 10, "seconds": 1.3151390049999918, "delta": 0.00012924854982723777, "rank_total": 0.9999999999999999, "plan_chars": 74, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter10"}
+{"label": "gt_cite", "iteration": 11, "seconds": 0.5854688349999719, "delta": 4.303878934518168e-05, "rank_total": 1.0, "plan_chars": 2878, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter11"}
+{"label": "gt_cite", "iteration": 12, "seconds": 0.9288451809999856, "delta": 1.4427501212666005e-05, "rank_total": 0.9999999999999999, "plan_chars": 74, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter12"}
+{"label": "gt_cite", "iteration": 13, "seconds": 0.6690812749999964, "delta": 6.268166286571564e-06, "rank_total": 1.0, "plan_chars": 2878, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter13"}
+{"label": "gt_cite", "iteration": 14, "seconds": 0.9945401219999894, "delta": 3.1005369394571103e-06, "rank_total": 0.9999999999999999, "plan_chars": 74, "checkpointed": true, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter14"}
+{"label": "gt_cite", "iteration": 15, "seconds": 0.8610526230000346, "delta": 1.1824929319337318e-06, "rank_total": 1.0, "plan_chars": 2878, "checkpointed": false, "checkpoint_mode": "reliable", "job_group": "gt_cite_iter15"}
+test_run_writes_derived_tables (test_graph.SparkGraphTests.test_run_writes_derived_tables) ... ok
+test_manifest_rejects_traversal_and_duplicate (test_ingestion.IngestionTests.test_manifest_rejects_traversal_and_duplicate) ... ok
+test_retry_transient_only (test_ingestion.IngestionTests.test_retry_transient_only) ... ok
+test_upload_conditional_and_immutable_collision (test_ingestion.IngestionTests.test_upload_conditional_and_immutable_collision) ... ok
+test_publish_replay_quarantine_gold_and_failed_gate (test_pipeline.PipelineTests.test_publish_replay_quarantine_gold_and_failed_gate) ... 
+[Stage 374:>                                                        (0 + 2) / 2]
+
+                                                                                
+
+[Stage 409:>                                                        (0 + 2) / 2]
+
+[Stage 410:>                (0 + 2) / 2][Stage 411:>                (0 + 0) / 2]
+
+[Stage 410:========>        (1 + 1) / 2][Stage 411:>                (0 + 1) / 2]
+
+[Stage 411:>                (0 + 2) / 2][Stage 413:>                (0 + 0) / 1]
+
+                                                                                
+
+[Stage 429:>  (0 + 2) / 2][Stage 430:>  (0 + 0) / 2][Stage 431:>  (0 + 0) / 2]
+
+[Stage 429:=> (1 + 1) / 2][Stage 430:>  (0 + 1) / 2][Stage 431:>  (0 + 0) / 2]
+
+[Stage 430:=> (1 + 1) / 2][Stage 431:>  (0 + 1) / 2][Stage 433:>  (0 + 0) / 1]
+
+[Stage 431:========>        (1 + 1) / 2][Stage 433:>                (0 + 1) / 1]
+
+                                                                                
+ok
+test_gate_boundaries_and_failures (test_quality.QualityTests.test_gate_boundaries_and_failures) ... ok
+test_first_get_adds_hash_and_preserves_source_identity (test_real_ingestion.RealIngestionTests.test_first_get_adds_hash_and_preserves_source_identity) ... ok
+test_hash_free_stage_counts_crc_and_failure_cleanup (test_real_ingestion.RealIngestionTests.test_hash_free_stage_counts_crc_and_failure_cleanup) ... ok
+test_public_manifest_shape_selection_and_total_budget (test_real_ingestion.RealIngestionTests.test_public_manifest_shape_selection_and_total_budget) ... ok
+test_restart_does_not_get_source_again (test_real_ingestion.RealIngestionTests.test_restart_does_not_get_source_again) ... ok
+test_lock_dense_strategy_records_policy (test_subset_density.DenseSelectionTests.test_lock_dense_strategy_records_policy) ... ok
+test_threshold_is_order_independent_and_budgeted (test_subset_density.DenseSelectionTests.test_threshold_is_order_independent_and_budgeted) ... ok
+test_tiny_files_are_not_dense (test_subset_density.DenseSelectionTests.test_tiny_files_are_not_dense) ... ok
+test_prefix_parser_drops_truncated_tail_and_counts_pairs (test_subset_density.ProfileTests.test_prefix_parser_drops_truncated_tail_and_counts_pairs) ... ok
+test_strata_summary_and_seeded_probes (test_subset_density.ProfileTests.test_strata_summary_and_seeded_probes) ... ok
+
+======================================================================
+ERROR: test_vietnamese_docs_are_utf8 (test_config.ConfigTests.test_vietnamese_docs_are_utf8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_config.py", line 20, in test_vietnamese_docs_are_utf8
+    text = path.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'README.md'
+
+======================================================================
+ERROR: test_matches_oracle_in_every_checkpoint_mode (test_graph.SparkGraphTests.test_matches_oracle_in_every_checkpoint_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_graph.py", line 106, in test_matches_oracle_in_every_checkpoint_mode
+    ranks, history, summary = pagerank(self.spark, edges, nodes, "t_" + mode, max_iter=iterations,
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/analytics/graph.py", line 123, in pagerank
+    F.sum("rank").alias("total")).first()
+                                  ^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/sql/dataframe.py", line 2997, in first
+    return self.head()
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/sql/dataframe.py", line 2973, in head
+    rs = self.head(1)
+         ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/sql/dataframe.py", line 2975, in head
+    return self.take(n)
+           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/sql/dataframe.py", line 1407, in take
+    return self.limit(num).collect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/sql/dataframe.py", line 1263, in collect
+    sock_info = self._jdf.collectToPython()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/py4j/java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py", line 179, in deco
+    return f(*a, **kw)
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/py4j/protocol.py", line 326, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling o675.collectToPython.
+: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOfRange(Arrays.java:3822)
+	at java.base/java.lang.StringLatin1.newString(StringLatin1.java:769)
+	at java.base/java.lang.StringBuilder.toString(StringBuilder.java:453)
+	at org.apache.spark.sql.catalyst.util.StringConcat.toString(StringUtils.scala:64)
+	at org.apache.spark.sql.catalyst.util.StringUtils$PlanStringConcat.toString(StringUtils.scala:152)
+	at org.apache.spark.sql.execution.QueryExecution.explainString(QueryExecution.scala:254)
+	at org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.onUpdatePlan(AdaptiveSparkPlanExec.scala:780)
+	at org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$getFinalPhysicalPlan$2(AdaptiveSparkPlanExec.scala:285)
+	at org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec$$Lambda$3466/0x000078f6e9005c00.apply$mcVJ$sp(Unknown Source)
+	at scala.runtime.java8.JFunction1$mcVJ$sp.apply(JFunction1$mcVJ$sp.java:23)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$getFinalPhysicalPlan$1(AdaptiveSparkPlanExec.scala:285)
+	at org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec$$Lambda$3434/0x000078f6e8ff47c8.apply(Unknown Source)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.getFinalPhysicalPlan(AdaptiveSparkPlanExec.scala:272)
+	at org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.withFinalPlanUpdate(AdaptiveSparkPlanExec.scala:419)
+	at org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.executeCollect(AdaptiveSparkPlanExec.scala:392)
+	at org.apache.spark.sql.Dataset.$anonfun$collectToPython$1(Dataset.scala:4149)
+	at org.apache.spark.sql.Dataset$$Lambda$4375/0x000078f6e91b5950.apply(Unknown Source)
+	at org.apache.spark.sql.Dataset.$anonfun$withAction$2(Dataset.scala:4323)
+	at org.apache.spark.sql.Dataset$$Lambda$4108/0x000078f6e9124250.apply(Unknown Source)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+	at org.apache.spark.sql.Dataset.$anonfun$withAction$1(Dataset.scala:4321)
+	at org.apache.spark.sql.Dataset$$Lambda$4094/0x000078f6e9120da8.apply(Unknown Source)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$$$Lambda$1355/0x000078f6e8936108.apply(Unknown Source)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.execution.SQLExecution$$$Lambda$1345/0x000078f6e8932bc0.apply(Unknown Source)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.Dataset.withAction(Dataset.scala:4321)
+
+
+======================================================================
+FAIL: test_code_configmap_is_mounted_at_app_and_must_be_current (test_gke_jobs.CodeOverlayTests.test_code_configmap_is_mounted_at_app_and_must_be_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_gke_jobs.py", line 70, in test_code_configmap_is_mounted_at_app_and_must_be_current
+    self.assertIn("infra/gcp-executor.yaml", files())  # pod template read by the driver
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'infra/gcp-executor.yaml' not found in ['..2026_12_13_04_59_01.2315880653/analytics/dashboard.json', '..2026_12_13_04_59_01.2315880653/analytics/graph.py', '..2026_12_13_04_59_01.2315880653/analytics/sql/01_publications.sql', '..2026_12_13_04_59_01.2315880653/analytics/sql/02_citations.sql', '..2026_12_13_04_59_01.2315880653/analytics/sql/03_institution_output.sql', '..2026_12_13_04_59_01.2315880653/analytics/sql/04_collaboration.sql', '..2026_12_13_04_59_01.2315880653/analytics/sql/05_oa.sql', '..2026_12_13_04_59_01.2315880653/analytics/sql/06_topic_growth.sql', '..2026_12_13_04_59_01.2315880653/analytics/sql/07_country_field.sql', '..2026_12_13_04_59_01.2315880653/analytics/sql/08_international.sql', '..2026_12_13_04_59_01.2315880653/etl/__init__.py', '..2026_12_13_04_59_01.2315880653/etl/build_tables.py', '..2026_12_13_04_59_01.2315880653/etl/local_demo.py', '..2026_12_13_04_59_01.2315880653/etl/normalize.py', '..2026_12_13_04_59_01.2315880653/etl/quality.py', '..2026_12_13_04_59_01.2315880653/experiments/__init__.py', '..2026_12_13_04_59_01.2315880653/experiments/benchmark.py', '..2026_12_13_04_59_01.2315880653/experiments/compare.py', '..2026_12_13_04_59_01.2315880653/experiments/event_metrics.py', '..2026_12_13_04_59_01.2315880653/experiments/fault.py', '..2026_12_13_04_59_01.2315880653/infra/benchmark-job.yaml', '..2026_12_13_04_59_01.2315880653/infra/bootstrap.py', '..2026_12_13_04_59_01.2315880653/infra/check_dashboard.py', '..2026_12_13_04_59_01.2315880653/infra/code_configmap.py', '..2026_12_13_04_59_01.2315880653/infra/compose.smoke.yaml', '..2026_12_13_04_59_01.2315880653/infra/dashboard.py', '..2026_12_13_04_59_01.2315880653/infra/gcp-executor.yaml', '..2026_12_13_04_59_01.2315880653/infra/gcp_profile.py', '..2026_12_13_04_59_01.2315880653/infra/gke_jobs.py', '..2026_12_13_04_59_01.2315880653/infra/ingest-job.yaml', '..2026_12_13_04_59_01.2315880653/infra/launch.py', '..2026_12_13_04_59_01.2315880653/infra/pipeline-job.yaml', '..2026_12_13_04_59_01.2315880653/infra/render.py', '..2026_12_13_04_59_01.2315880653/infra/render_smoke.py', '..2026_12_13_04_59_01.2315880653/infra/smoke.py', '..2026_12_13_04_59_01.2315880653/infra/source_version.py', '..2026_12_13_04_59_01.2315880653/infra/spark_config.py', '..2026_12_13_04_59_01.2315880653/infra/stack.yaml', '..2026_12_13_04_59_01.2315880653/infra/superset.yaml', '..2026_12_13_04_59_01.2315880653/infra/superset_config.py', '..2026_12_13_04_59_01.2315880653/infra/trino.yaml', '..2026_12_13_04_59_01.2315880653/ingest/__init__.py', '..2026_12_13_04_59_01.2315880653/ingest/download.py', '..2026_12_13_04_59_01.2315880653/ingest/lock.py', '..2026_12_13_04_59_01.2315880653/ingest/profile.py', '..2026_12_13_04_59_01.2315880653/ingest/run.py', '..2026_12_13_04_59_01.2315880653/ingest/subset.py', '..2026_12_13_04_59_01.2315880653/pipeline.py', '..2026_12_13_04_59_01.2315880653/tests/fixtures/works.jsonl', '..2026_12_13_04_59_01.2315880653/tests/test_config.py', '..2026_12_13_04_59_01.2315880653/tests/test_core.py', '..2026_12_13_04_59_01.2315880653/tests/test_dashboard_spec.py', '..2026_12_13_04_59_01.2315880653/tests/test_experiments.py', '..2026_12_13_04_59_01.2315880653/tests/test_gcp_profile.py', '..2026_12_13_04_59_01.2315880653/tests/test_gke_jobs.py', '..2026_12_13_04_59_01.2315880653/tests/test_graph.py', '..2026_12_13_04_59_01.2315880653/tests/test_ingestion.py', '..2026_12_13_04_59_01.2315880653/tests/test_pipeline.py', '..2026_12_13_04_59_01.2315880653/tests/test_quality.py', '..2026_12_13_04_59_01.2315880653/tests/test_real_ingestion.py', '..2026_12_13_04_59_01.2315880653/tests/test_subset_density.py', 'pipeline.py']
+
+----------------------------------------------------------------------
+Ran 37 tests in 245.052s
+
+FAILED (failures=1, errors=2)

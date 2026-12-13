@@ -1,0 +1,13 @@
+{
+  "job": "lake-ingest-dense-001",
+  "startTime": "2026-12-13T04:58:59Z",
+  "completionTime": "2026-12-13T05:06:28Z",
+  "duration": "7m29s",
+  "succeeded": 1,
+  "objects": {
+    "manifest_total": 97,
+    "works_downloaded": 8,
+    "dimension_already_present_skipped": 89
+  },
+  "note": "times from the Kubernetes Job status; per-object log lines report status 'skipped' for dimension files already ingested by the pilot from the same 2026-10-14 snapshot"
+}

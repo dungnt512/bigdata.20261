@@ -1,0 +1,75 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(14) HashAggregate(keys=[publication_year#301], functions=[count(1)], output=[publication_year#301, count#444L])
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 8
+         +- Exchange hashpartitioning(publication_year#301, 16), ENSURE_REQUIREMENTS, [plan_id=1734]
+            +- *(13) HashAggregate(keys=[publication_year#301], functions=[partial_count(1)], output=[publication_year#301, count#455L])
+               +- *(13) Project [publication_year#301]
+                  +- *(13) SortMergeJoin [work_id#286], [work_id#404], Inner, (institution_id#288 < institution_id#406)
+                     :- *(9) Project [work_id#286, institution_id#288, publication_year#301]
+                     :  +- *(9) SortMergeJoin [work_id#286], [work_id#299], Inner
+                     :     :- *(7) Sort [work_id#286 ASC NULLS FIRST], false, 0
+                     :     :  +- AQEShuffleRead coalesced
+                     :     :     +- ShuffleQueryStage 5
+                     :     :        +- Exchange hashpartitioning(work_id#286, 16), ENSURE_REQUIREMENTS, [plan_id=1586]
+                     :     :           +- *(5) HashAggregate(keys=[work_id#286, institution_id#288], functions=[], output=[work_id#286, institution_id#288])
+                     :     :              +- AQEShuffleRead coalesced
+                     :     :                 +- ShuffleQueryStage 0
+                     :     :                    +- Exchange hashpartitioning(work_id#286, institution_id#288, 16), ENSURE_REQUIREMENTS, [plan_id=1323]
+                     :     :                       +- *(1) HashAggregate(keys=[work_id#286, institution_id#288], functions=[], output=[work_id#286, institution_id#288])
+                     :     :                          +- *(1) Filter (isnotnull(work_id#286) AND isnotnull(institution_id#288))
+                     :     :                             +- *(1) ColumnarToRow
+                     :     :                                +- BatchScan lake.run_dense_001.work_author_institutions[work_id#286, institution_id#288] lake.run_dense_001.work_author_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                     :     +- *(8) Sort [work_id#299 ASC NULLS FIRST], false, 0
+                     :        +- AQEShuffleRead coalesced
+                     :           +- ShuffleQueryStage 1
+                     :              +- Exchange hashpartitioning(work_id#299, 16), ENSURE_REQUIREMENTS, [plan_id=1343]
+                     :                 +- *(2) Filter isnotnull(work_id#299)
+                     :                    +- *(2) ColumnarToRow
+                     :                       +- BatchScan lake.run_dense_001.works[work_id#299, publication_year#301] lake.run_dense_001.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                     +- *(12) Project [work_id#404, institution_id#406]
+                        +- *(12) SortMergeJoin [work_id#404], [work_id#407], Inner
+                           :- *(10) Sort [work_id#404 ASC NULLS FIRST], false, 0
+                           :  +- AQEShuffleRead coalesced
+                           :     +- ShuffleQueryStage 7
+                           :        +- ReusedExchange [work_id#404, institution_id#406], Exchange hashpartitioning(work_id#286, 16), ENSURE_REQUIREMENTS, [plan_id=1586]
+                           +- *(11) Sort [work_id#407 ASC NULLS FIRST], false, 0
+                              +- AQEShuffleRead coalesced
+                                 +- ShuffleQueryStage 4
+                                    +- Exchange hashpartitioning(work_id#407, 16), ENSURE_REQUIREMENTS, [plan_id=1385]
+                                       +- *(4) Filter isnotnull(work_id#407)
+                                          +- *(4) ColumnarToRow
+                                             +- BatchScan lake.run_dense_001.works[work_id#407] lake.run_dense_001.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[publication_year#301], functions=[count(1)], output=[publication_year#301, count#444L])
+   +- Exchange hashpartitioning(publication_year#301, 16), ENSURE_REQUIREMENTS, [plan_id=1260]
+      +- HashAggregate(keys=[publication_year#301], functions=[partial_count(1)], output=[publication_year#301, count#455L])
+         +- Project [publication_year#301]
+            +- SortMergeJoin [work_id#286], [work_id#404], Inner, (institution_id#288 < institution_id#406)
+               :- Project [work_id#286, institution_id#288, publication_year#301]
+               :  +- SortMergeJoin [work_id#286], [work_id#299], Inner
+               :     :- Sort [work_id#286 ASC NULLS FIRST], false, 0
+               :     :  +- Exchange hashpartitioning(work_id#286, 16), ENSURE_REQUIREMENTS, [plan_id=1239]
+               :     :     +- HashAggregate(keys=[work_id#286, institution_id#288], functions=[], output=[work_id#286, institution_id#288])
+               :     :        +- Exchange hashpartitioning(work_id#286, institution_id#288, 16), ENSURE_REQUIREMENTS, [plan_id=1235]
+               :     :           +- HashAggregate(keys=[work_id#286, institution_id#288], functions=[], output=[work_id#286, institution_id#288])
+               :     :              +- Filter (isnotnull(work_id#286) AND isnotnull(institution_id#288))
+               :     :                 +- BatchScan lake.run_dense_001.work_author_institutions[work_id#286, institution_id#288] lake.run_dense_001.work_author_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+               :     +- Sort [work_id#299 ASC NULLS FIRST], false, 0
+               :        +- Exchange hashpartitioning(work_id#299, 16), ENSURE_REQUIREMENTS, [plan_id=1240]
+               :           +- Filter isnotnull(work_id#299)
+               :              +- BatchScan lake.run_dense_001.works[work_id#299, publication_year#301] lake.run_dense_001.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+               +- Project [work_id#404, institution_id#406]
+                  +- SortMergeJoin [work_id#404], [work_id#407], Inner
+                     :- Sort [work_id#404 ASC NULLS FIRST], false, 0
+                     :  +- Exchange hashpartitioning(work_id#404, 16), ENSURE_REQUIREMENTS, [plan_id=1249]
+                     :     +- HashAggregate(keys=[work_id#404, institution_id#406], functions=[], output=[work_id#404, institution_id#406])
+                     :        +- Exchange hashpartitioning(work_id#404, institution_id#406, 16), ENSURE_REQUIREMENTS, [plan_id=1245]
+                     :           +- HashAggregate(keys=[work_id#404, institution_id#406], functions=[], output=[work_id#404, institution_id#406])
+                     :              +- Filter (isnotnull(work_id#404) AND isnotnull(institution_id#406))
+                     :                 +- BatchScan lake.run_dense_001.work_author_institutions[work_id#404, institution_id#406] lake.run_dense_001.work_author_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                     +- Sort [work_id#407 ASC NULLS FIRST], false, 0
+                        +- Exchange hashpartitioning(work_id#407, 16), ENSURE_REQUIREMENTS, [plan_id=1250]
+                           +- Filter isnotnull(work_id#407)
+                              +- BatchScan lake.run_dense_001.works[work_id#407] lake.run_dense_001.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []

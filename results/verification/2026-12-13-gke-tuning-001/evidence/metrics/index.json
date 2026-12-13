@@ -1,0 +1,112 @@
+[
+ {
+  "app": "spark-176144fd878d4aa1b75982616ce67211",
+  "driver_pod": "lake-tuning-tune-collab-default-6x62r",
+  "app_name": "openalex-tuning",
+  "bytes": 4328828,
+  "wall_seconds": 101.109,
+  "tasks": 539,
+  "failed_tasks": 0,
+  "executors_removed": 0,
+  "groups": 3
+ },
+ {
+  "app": "spark-2cf6ca8376fc4cf5ae98452e388287da",
+  "driver_pod": "lake-graph-dense-cite-aligned-6bfcq",
+  "app_name": "openalex-graph",
+  "bytes": 50475687,
+  "wall_seconds": 915.901,
+  "tasks": 5097,
+  "failed_tasks": 0,
+  "executors_removed": 0,
+  "groups": 9
+ },
+ {
+  "app": "spark-3323e4f60e9648a48631041f23aa41ff",
+  "driver_pod": "lake-tuning-tune-collab-auto-jc564",
+  "app_name": "openalex-tuning",
+  "bytes": 5069077,
+  "wall_seconds": 118.678,
+  "tasks": 560,
+  "failed_tasks": 0,
+  "executors_removed": 0,
+  "groups": 3
+ },
+ {
+  "app": "spark-3571d003020848a4bbe0e2bbeb222eb7",
+  "driver_pod": "lake-tuning-tune-country-default-n4d4l",
+  "app_name": "openalex-tuning",
+  "bytes": 2746511,
+  "wall_seconds": 100.385,
+  "tasks": 290,
+  "failed_tasks": 0,
+  "executors_removed": 0,
+  "groups": 3
+ },
+ {
+  "app": "spark-91fe7ca9dc4d465ba8e63d8803a0b11e",
+  "driver_pod": "lake-tuning-tune-country-plain-zm7vk",
+  "app_name": "openalex-tuning",
+  "bytes": 2785370,
+  "wall_seconds": 126.579,
+  "tasks": 186,
+  "failed_tasks": 0,
+  "executors_removed": 0,
+  "groups": 3
+ },
+ {
+  "app": "spark-bfd771e396df442698b817e022eab9dd",
+  "driver_pod": "lake-tuning-tune-country-auto-t5cj2",
+  "app_name": "openalex-tuning",
+  "bytes": 3483845,
+  "wall_seconds": 113.746,
+  "tasks": 311,
+  "failed_tasks": 0,
+  "executors_removed": 0,
+  "groups": 3
+ },
+ {
+  "app": "spark-d7fc6a808b5a4dcb80e776df495ceff5",
+  "driver_pod": "lake-tuning-tune-collab-bucketed-5lhsg",
+  "app_name": "openalex-tuning",
+  "bytes": 2333288,
+  "wall_seconds": 122.56,
+  "tasks": 171,
+  "failed_tasks": 0,
+  "executors_removed": 0,
+  "groups": 3
+ },
+ {
+  "app": "spark-e925ed69a0d749d9b7c9d4f7f39419cc",
+  "driver_pod": "lake-tuning-tune-country-bucketed-nxrv2",
+  "app_name": "openalex-tuning",
+  "bytes": 2507333,
+  "wall_seconds": 124.569,
+  "tasks": 175,
+  "failed_tasks": 0,
+  "executors_removed": 0,
+  "groups": 3
+ },
+ {
+  "app": "spark-f0d6136f47504f82b3dbb17d2d86b059",
+  "driver_pod": "lake-tuning-tune-collab-plain-hlhzh",
+  "app_name": "openalex-tuning",
+  "bytes": 2561967,
+  "wall_seconds": 111.004,
+  "tasks": 170,
+  "failed_tasks": 0,
+  "executors_removed": 0,
+  "groups": 3
+ },
+ {
+  "app": "spark-fad4dfa43b7749d1b9b3c918bbe90d6e",
+  "driver_pod": "lake-tuning-tune-advice-2mtm4",
+  "app_name": "openalex-tuning",
+  "bytes": 1064901,
+  "wall_seconds": 106.248,
+  "tasks": 27,
+  "failed_tasks": 0,
+  "executors_removed": 0,
+  "groups": 0
+ }
+]

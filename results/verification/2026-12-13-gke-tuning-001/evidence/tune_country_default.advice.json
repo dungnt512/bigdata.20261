@@ -1,0 +1,18 @@
+{
+ "label": "tune_country_default",
+ "workload": "country",
+ "variant": "default",
+ "slots": 4,
+ "buckets": 16,
+ "copies": {},
+ "sql_conf": {
+  "spark.sql.adaptive.enabled": "true",
+  "spark.sql.adaptive.coalescePartitions.enabled": "true",
+  "spark.sql.adaptive.skewJoin.enabled": "true",
+  "spark.sql.autoBroadcastJoinThreshold": "10485760",
+  "spark.sql.shuffle.partitions": "200",
+  "spark.sql.sources.v2.bucketing.enabled": "false"
+ },
+ "launch": {},
+ "advice": null
+}

@@ -1,0 +1,15 @@
+{
+  "source": "console output of preflight_coverage.py (this folder), run 2026-12-13T04:43Z before the dense ingest",
+  "dimension_ids": {
+    "institutions": 143455,
+    "topics": 4516
+  },
+  "works_sampled": 31874,
+  "institution_ids_referenced": 10562,
+  "institution_coverage": 0.9999053209619391,
+  "topic_ids_referenced": 4291,
+  "topic_coverage": 1.0,
+  "missing_institution_examples": [
+    "I4210089805"
+  ]
+}

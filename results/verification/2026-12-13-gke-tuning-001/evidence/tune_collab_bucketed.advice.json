@@ -1,0 +1,58 @@
+{
+ "label": "tune_collab_bucketed",
+ "workload": "collaboration",
+ "variant": "bucketed",
+ "slots": 4,
+ "buckets": 16,
+ "copies": {
+  "base": {
+   "table": "lake.run_dense_001.tune_tune_collab_bucketed_base",
+   "write_seconds": 49.702
+  }
+ },
+ "sql_conf": {
+  "spark.sql.adaptive.enabled": "true",
+  "spark.sql.adaptive.coalescePartitions.enabled": "true",
+  "spark.sql.adaptive.skewJoin.enabled": "true",
+  "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+  "spark.sql.shuffle.partitions": "16",
+  "spark.sql.autoBroadcastJoinThreshold": "-1",
+  "spark.sql.sources.v2.bucketing.enabled": "true",
+  "spark.sql.sources.v2.bucketing.pushPartValues.enabled": "true",
+  "spark.sql.requireAllClusterKeysForCoPartition": "false",
+  "spark.sql.iceberg.planning.preserve-data-grouping": "true"
+ },
+ "launch": {},
+ "advice": {
+  "decisions": [
+   {
+    "join": "base x base on work_id",
+    "key": "work_id",
+    "strategy": "storage_partitioned",
+    "reason": "both sides are bucketed by work_id into 16 buckets: join bucket by bucket, no shuffle"
+   }
+  ],
+  "sql_conf": {
+   "spark.sql.adaptive.enabled": "true",
+   "spark.sql.adaptive.coalescePartitions.enabled": "true",
+   "spark.sql.adaptive.skewJoin.enabled": "true",
+   "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+   "spark.sql.shuffle.partitions": "16",
+   "spark.sql.autoBroadcastJoinThreshold": "-1",
+   "spark.sql.sources.v2.bucketing.enabled": "true",
+   "spark.sql.sources.v2.bucketing.pushPartValues.enabled": "true",
+   "spark.sql.requireAllClusterKeysForCoPartition": "false",
+   "spark.sql.iceberg.planning.preserve-data-grouping": "true"
+  },
+  "launch_conf": {},
+  "reasons": [
+   "16 initial shuffle partitions for 17 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+   "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+   "storage-partitioned join enabled: Iceberg reports the bucket layout to Spark",
+   "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting"
+  ],
+  "slots": 4,
+  "input_bytes": 17784045,
+  "hot_key_share": 0.04919241958377496
+ }
+}

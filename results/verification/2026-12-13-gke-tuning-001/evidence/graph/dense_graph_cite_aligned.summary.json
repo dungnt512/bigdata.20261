@@ -1,0 +1,66 @@
+{
+  "citation": {
+    "schema": "run_dense_001",
+    "application_id": "spark-2cf6ca8376fc4cf5ae98452e388287da",
+    "executor_instances": "4",
+    "executor_cores": "2",
+    "executor_memory": "4g",
+    "adaptive": "true",
+    "label": "dense_graph_cite_aligned_cite",
+    "nodes": 20411408,
+    "edges": 33537717,
+    "dangling_nodes": 19496021,
+    "iterations": 8,
+    "converged": false,
+    "final_delta": 3.8714172082254735e-10,
+    "damping": 0.85,
+    "tol": 0.0,
+    "checkpoint": "local",
+    "every": 3,
+    "partitions": 128,
+    "seconds": 308.06741917600084,
+    "scope": "open",
+    "top10": [
+      {
+        "id": 4285719527,
+        "rank": 7.49680283707428e-05
+      },
+      {
+        "id": 2582743722,
+        "rank": 4.324040852351464e-06
+      },
+      {
+        "id": 1775749144,
+        "rank": 3.967066489894094e-06
+      },
+      {
+        "id": 2128635872,
+        "rank": 3.6946638028248955e-06
+      },
+      {
+        "id": 2194775991,
+        "rank": 3.2307160445466827e-06
+      },
+      {
+        "id": 2100837269,
+        "rank": 3.143552637975519e-06
+      },
+      {
+        "id": 4288400169,
+        "rank": 3.0243083907490297e-06
+      },
+      {
+        "id": 2395026888,
+        "rank": 2.7515518540432073e-06
+      },
+      {
+        "id": 1979290264,
+        "rank": 2.7501543253946167e-06
+      },
+      {
+        "id": 2915868289,
+        "rank": 2.4189610294189684e-06
+      }
+    ]
+  }
+}

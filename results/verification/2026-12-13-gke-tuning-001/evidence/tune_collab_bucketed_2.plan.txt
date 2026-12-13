@@ -1,0 +1,29 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(4) HashAggregate(keys=[publication_year#267], functions=[count(1)], output=[publication_year#267, count#423L])
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 0
+         +- Exchange hashpartitioning(publication_year#267, 16), ENSURE_REQUIREMENTS, [plan_id=1015]
+            +- *(3) HashAggregate(keys=[publication_year#267], functions=[partial_count(1)], output=[publication_year#267, count#434L])
+               +- *(3) Project [publication_year#267]
+                  +- *(3) SortMergeJoin [work_id#265], [work_id#395], Inner, (institution_id#266 < institution_id#396)
+                     :- *(1) Sort [work_id#265 ASC NULLS FIRST], false, 0
+                     :  +- *(1) Filter isnotnull(institution_id#266)
+                     :     +- *(1) ColumnarToRow
+                     :        +- BatchScan lake.run_dense_001.tune_tune_collab_bucketed_base[work_id#265, institution_id#266, publication_year#267] lake.run_dense_001.tune_tune_collab_bucketed_base (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=work_id_bucket] RuntimeFilters: []
+                     +- *(2) Sort [work_id#395 ASC NULLS FIRST], false, 0
+                        +- *(2) Filter isnotnull(institution_id#396)
+                           +- *(2) ColumnarToRow
+                              +- BatchScan lake.run_dense_001.tune_tune_collab_bucketed_base[work_id#395, institution_id#396] lake.run_dense_001.tune_tune_collab_bucketed_base (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=work_id_bucket] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[publication_year#267], functions=[count(1)], output=[publication_year#267, count#423L])
+   +- Exchange hashpartitioning(publication_year#267, 16), ENSURE_REQUIREMENTS, [plan_id=971]
+      +- HashAggregate(keys=[publication_year#267], functions=[partial_count(1)], output=[publication_year#267, count#434L])
+         +- Project [publication_year#267]
+            +- SortMergeJoin [work_id#265], [work_id#395], Inner, (institution_id#266 < institution_id#396)
+               :- Sort [work_id#265 ASC NULLS FIRST], false, 0
+               :  +- Filter isnotnull(institution_id#266)
+               :     +- BatchScan lake.run_dense_001.tune_tune_collab_bucketed_base[work_id#265, institution_id#266, publication_year#267] lake.run_dense_001.tune_tune_collab_bucketed_base (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=work_id_bucket] RuntimeFilters: []
+               +- Sort [work_id#395 ASC NULLS FIRST], false, 0
+                  +- Filter isnotnull(institution_id#396)
+                     +- BatchScan lake.run_dense_001.tune_tune_collab_bucketed_base[work_id#395, institution_id#396] lake.run_dense_001.tune_tune_collab_bucketed_base (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=work_id_bucket] RuntimeFilters: []

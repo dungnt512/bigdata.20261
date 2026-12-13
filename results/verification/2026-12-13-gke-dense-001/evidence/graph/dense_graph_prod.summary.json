@@ -1,0 +1,135 @@
+{
+  "collaboration": {
+    "schema": "run_dense_001",
+    "application_id": "spark-b8edae9d03804507813f53477e88ffe3",
+    "executor_instances": "4",
+    "executor_cores": "2",
+    "executor_memory": "4g",
+    "adaptive": "true",
+    "label": "dense_graph_prod_collab",
+    "nodes": 62307,
+    "edges": 5358920,
+    "dangling_nodes": 3775,
+    "iterations": 17,
+    "converged": true,
+    "final_delta": 7.057952300969635e-05,
+    "damping": 0.85,
+    "tol": 0.0001,
+    "checkpoint": "reliable",
+    "every": 3,
+    "partitions": 128,
+    "seconds": 199.45534834599675,
+    "top10": [
+      {
+        "id": 1294671590,
+        "rank": 0.007178660244724484
+      },
+      {
+        "id": 19820366,
+        "rank": 0.0034662009353122847
+      },
+      {
+        "id": 136199984,
+        "rank": 0.003428097516522347
+      },
+      {
+        "id": 154526488,
+        "rank": 0.0030095652328324964
+      },
+      {
+        "id": 145311948,
+        "rank": 0.0020090429215197806
+      },
+      {
+        "id": 185261750,
+        "rank": 0.0019330083943493493
+      },
+      {
+        "id": 45129253,
+        "rank": 0.0018474325448393308
+      },
+      {
+        "id": 40120149,
+        "rank": 0.0017996304466094486
+      },
+      {
+        "id": 97018004,
+        "rank": 0.0017698616287541268
+      },
+      {
+        "id": 201448701,
+        "rank": 0.0016579067761854744
+      }
+    ]
+  },
+  "citation": {
+    "schema": "run_dense_001",
+    "application_id": "spark-b8edae9d03804507813f53477e88ffe3",
+    "executor_instances": "4",
+    "executor_cores": "2",
+    "executor_memory": "4g",
+    "adaptive": "true",
+    "label": "dense_graph_prod_cite",
+    "nodes": 20411408,
+    "edges": 33537717,
+    "dangling_nodes": 19496021,
+    "iterations": 3,
+    "converged": true,
+    "final_delta": 3.550650536535835e-05,
+    "damping": 0.85,
+    "tol": 0.0001,
+    "checkpoint": "reliable",
+    "every": 3,
+    "partitions": 128,
+    "seconds": 140.3134632170022,
+    "scope": "open",
+    "top10": [
+      {
+        "id": 4285719527,
+        "rank": 7.496986857300447e-05
+      },
+      {
+        "id": 2582743722,
+        "rank": 4.324155913918398e-06
+      },
+      {
+        "id": 1775749144,
+        "rank": 3.967173238109429e-06
+      },
+      {
+        "id": 2128635872,
+        "rank": 3.694762676228949e-06
+      },
+      {
+        "id": 2194775991,
+        "rank": 3.2308042345466585e-06
+      },
+      {
+        "id": 2100837269,
+        "rank": 3.1436347007971257e-06
+      },
+      {
+        "id": 4288400169,
+        "rank": 3.0244034335665654e-06
+      },
+      {
+        "id": 2395026888,
+        "rank": 2.7516436225584477e-06
+      },
+      {
+        "id": 1979290264,
+        "rank": 2.750234673893663e-06
+      },
+      {
+        "id": 2915868289,
+        "rank": 2.419041397444366e-06
+      }
+    ]
+  },
+  "created_tables": [
+    "graph_institution_rank",
+    "graph_top_links",
+    "graph_country_links",
+    "graph_citation_rank"
+  ]
+}

@@ -1,0 +1,101 @@
+[
+ {
+  "job_group": "dense_layout_year_2023_w4_0",
+  "task_attempts": 402,
+  "task_max_median": 25.666666666666668,
+  "task_duration_median_ms": 33.0,
+  "task_duration_max_ms": 847,
+  "shuffle_remote_read_bytes": 3440924,
+  "shuffle_local_read_bytes": 3374767,
+  "shuffle_write_bytes": 6815691,
+  "input_bytes": 2047282,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 6815691,
+  "peak_task_execution_memory": 134610912,
+  "stages": {
+   "16": {
+    "task_attempts": 200,
+    "max_median": 16.08108108108108
+   },
+   "17": {
+    "task_attempts": 200,
+    "max_median": 6.2631578947368425
+   },
+   "14": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "15": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ },
+ {
+  "job_group": "dense_layout_year_2023_w4_1",
+  "task_attempts": 402,
+  "task_max_median": 16.91176470588235,
+  "task_duration_median_ms": 34.0,
+  "task_duration_max_ms": 575,
+  "shuffle_remote_read_bytes": 3442747,
+  "shuffle_local_read_bytes": 3372944,
+  "shuffle_write_bytes": 6815691,
+  "input_bytes": 2047282,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 6815691,
+  "peak_task_execution_memory": 134610912,
+  "stages": {
+   "18": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "19": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "20": {
+    "task_attempts": 200,
+    "max_median": 3.707317073170732
+   },
+   "21": {
+    "task_attempts": 200,
+    "max_median": 3.8823529411764706
+   }
+  }
+ },
+ {
+  "job_group": "dense_layout_year_2023_w4_2",
+  "task_attempts": 402,
+  "task_max_median": 28.62962962962963,
+  "task_duration_median_ms": 27.0,
+  "task_duration_max_ms": 773,
+  "shuffle_remote_read_bytes": 3406513,
+  "shuffle_local_read_bytes": 3409178,
+  "shuffle_write_bytes": 6815691,
+  "input_bytes": 2047282,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 6815691,
+  "peak_task_execution_memory": 134610912,
+  "stages": {
+   "24": {
+    "task_attempts": 200,
+    "max_median": 3.2222222222222223
+   },
+   "25": {
+    "task_attempts": 200,
+    "max_median": 3.411764705882353
+   },
+   "22": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "23": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ }
+]

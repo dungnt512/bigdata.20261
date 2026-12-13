@@ -1,0 +1,57 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(8) HashAggregate(keys=[country_code#396, publication_year#301], functions=[count(1)], output=[country_code#396, publication_year#301, count#419L])
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 4
+         +- Exchange hashpartitioning(country_code#396, publication_year#301, 16), ENSURE_REQUIREMENTS, [plan_id=1696]
+            +- *(7) HashAggregate(keys=[country_code#396, publication_year#301], functions=[partial_count(1)], output=[country_code#396, publication_year#301, count#430L])
+               +- *(7) Project [publication_year#301, country_code#396]
+                  +- *(7) BroadcastHashJoin [institution_id#288], [institution_id#394], Inner, BuildRight, false
+                     :- *(7) Project [institution_id#288, publication_year#301]
+                     :  +- *(7) SortMergeJoin [work_id#286], [work_id#299], Inner
+                     :     :- *(5) Sort [work_id#286 ASC NULLS FIRST], false, 0
+                     :     :  +- AQEShuffleRead coalesced
+                     :     :     +- ShuffleQueryStage 3
+                     :     :        +- Exchange hashpartitioning(work_id#286, 16), ENSURE_REQUIREMENTS, [plan_id=1607]
+                     :     :           +- *(4) HashAggregate(keys=[work_id#286, institution_id#288], functions=[], output=[work_id#286, institution_id#288])
+                     :     :              +- AQEShuffleRead coalesced
+                     :     :                 +- ShuffleQueryStage 0
+                     :     :                    +- Exchange hashpartitioning(work_id#286, institution_id#288, 16), ENSURE_REQUIREMENTS, [plan_id=1429]
+                     :     :                       +- *(1) HashAggregate(keys=[work_id#286, institution_id#288], functions=[], output=[work_id#286, institution_id#288])
+                     :     :                          +- *(1) Filter (isnotnull(work_id#286) AND isnotnull(institution_id#288))
+                     :     :                             +- *(1) ColumnarToRow
+                     :     :                                +- BatchScan lake.run_dense_001.work_author_institutions[work_id#286, institution_id#288] lake.run_dense_001.work_author_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                     :     +- *(6) Sort [work_id#299 ASC NULLS FIRST], false, 0
+                     :        +- AQEShuffleRead coalesced
+                     :           +- ShuffleQueryStage 1
+                     :              +- Exchange hashpartitioning(work_id#299, 16), ENSURE_REQUIREMENTS, [plan_id=1449]
+                     :                 +- *(2) Filter isnotnull(work_id#299)
+                     :                    +- *(2) ColumnarToRow
+                     :                       +- BatchScan lake.run_dense_001.works[work_id#299, publication_year#301] lake.run_dense_001.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+                     +- BroadcastQueryStage 2
+                        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=1467]
+                           +- *(3) Filter isnotnull(institution_id#394)
+                              +- *(3) ColumnarToRow
+                                 +- BatchScan lake.run_dense_001.institutions[institution_id#394, country_code#396] lake.run_dense_001.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[country_code#396, publication_year#301], functions=[count(1)], output=[country_code#396, publication_year#301, count#419L])
+   +- Exchange hashpartitioning(country_code#396, publication_year#301, 16), ENSURE_REQUIREMENTS, [plan_id=1385]
+      +- HashAggregate(keys=[country_code#396, publication_year#301], functions=[partial_count(1)], output=[country_code#396, publication_year#301, count#430L])
+         +- Project [publication_year#301, country_code#396]
+            +- BroadcastHashJoin [institution_id#288], [institution_id#394], Inner, BuildRight, false
+               :- Project [institution_id#288, publication_year#301]
+               :  +- SortMergeJoin [work_id#286], [work_id#299], Inner
+               :     :- Sort [work_id#286 ASC NULLS FIRST], false, 0
+               :     :  +- Exchange hashpartitioning(work_id#286, 16), ENSURE_REQUIREMENTS, [plan_id=1373]
+               :     :     +- HashAggregate(keys=[work_id#286, institution_id#288], functions=[], output=[work_id#286, institution_id#288])
+               :     :        +- Exchange hashpartitioning(work_id#286, institution_id#288, 16), ENSURE_REQUIREMENTS, [plan_id=1369]
+               :     :           +- HashAggregate(keys=[work_id#286, institution_id#288], functions=[], output=[work_id#286, institution_id#288])
+               :     :              +- Filter (isnotnull(work_id#286) AND isnotnull(institution_id#288))
+               :     :                 +- BatchScan lake.run_dense_001.work_author_institutions[work_id#286, institution_id#288] lake.run_dense_001.work_author_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+               :     +- Sort [work_id#299 ASC NULLS FIRST], false, 0
+               :        +- Exchange hashpartitioning(work_id#299, 16), ENSURE_REQUIREMENTS, [plan_id=1374]
+               :           +- Filter isnotnull(work_id#299)
+               :              +- BatchScan lake.run_dense_001.works[work_id#299, publication_year#301] lake.run_dense_001.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=1380]
+                  +- Filter isnotnull(institution_id#394)
+                     +- BatchScan lake.run_dense_001.institutions[institution_id#394, country_code#396] lake.run_dense_001.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []

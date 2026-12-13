@@ -1,0 +1,61 @@
+BEFORE
+*(11) HashAggregate(keys=[country_code#63, publication_year#31], functions=[count(1)], output=[country_code#63, publication_year#31, count#200L])
++- Exchange hashpartitioning(country_code#63, publication_year#31, 200), ENSURE_REQUIREMENTS, [plan_id=903]
+   +- *(10) HashAggregate(keys=[country_code#63, publication_year#31], functions=[partial_count(1)], output=[country_code#63, publication_year#31, count#211L])
+      +- *(10) Project [publication_year#31, country_code#63]
+         +- *(10) SortMergeJoin [institution_id#50, _salt#162L], [institution_id#61, cast(_salt#173 as bigint)], Inner
+            :- *(7) Sort [institution_id#50 ASC NULLS FIRST, _salt#162L ASC NULLS FIRST], false, 0
+            :  +- Exchange hashpartitioning(institution_id#50, _salt#162L, 200), ENSURE_REQUIREMENTS, [plan_id=883]
+            :     +- *(6) Project [institution_id#50, publication_year#31, CASE WHEN institution_id#50 IN (I4210108322,I1294671590,I2801280572,I142606810,I19820366,I136199984,I154526488,I185261750,I97018004,I145311948) THEN pmod(xxhash64(work_id#48, 42), 16) ELSE 0 END AS _salt#162L]
+            :        +- *(6) SortMergeJoin [work_id#48], [work_id#29], Inner
+            :           :- *(3) Sort [work_id#48 ASC NULLS FIRST], false, 0
+            :           :  +- Exchange hashpartitioning(work_id#48, 200), ENSURE_REQUIREMENTS, [plan_id=866]
+            :           :     +- *(2) HashAggregate(keys=[work_id#48, institution_id#50], functions=[], output=[work_id#48, institution_id#50])
+            :           :        +- Exchange hashpartitioning(work_id#48, institution_id#50, 200), ENSURE_REQUIREMENTS, [plan_id=862]
+            :           :           +- *(1) HashAggregate(keys=[work_id#48, institution_id#50], functions=[], output=[work_id#48, institution_id#50])
+            :           :              +- *(1) Filter (((isnotnull(work_id#48) AND isnotnull(institution_id#50)) AND (pmod(xxhash64(work_id#48, 42, 42), 10000) < 10000)) AND CASE WHEN institution_id#50 IN (I4210108322,I1294671590,I2801280572,I142606810,I19820366,I136199984,I154526488,I185261750,I97018004,I145311948) THEN isnotnull(pmod(xxhash64(work_id#48, 42), 16)) ELSE true END)
+            :           :                 +- *(1) ColumnarToRow
+            :           :                    +- BatchScan lake.run_dense_001.work_author_institutions[work_id#48, institution_id#50] lake.run_dense_001.work_author_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            :           +- *(5) Sort [work_id#29 ASC NULLS FIRST], false, 0
+            :              +- Exchange hashpartitioning(work_id#29, 200), ENSURE_REQUIREMENTS, [plan_id=875]
+            :                 +- *(4) Filter (isnotnull(work_id#29) AND (pmod(xxhash64(work_id#29, 42, 42), 10000) < 10000))
+            :                    +- *(4) ColumnarToRow
+            :                       +- BatchScan lake.run_dense_001.works[work_id#29, publication_year#31] lake.run_dense_001.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            +- *(9) Sort [institution_id#61 ASC NULLS FIRST, cast(_salt#173 as bigint) ASC NULLS FIRST], false, 0
+               +- Exchange hashpartitioning(institution_id#61, cast(_salt#173 as bigint), 200), ENSURE_REQUIREMENTS, [plan_id=894]
+                  +- *(8) Generate explode(_salts#167), [institution_id#61, country_code#63], false, [_salt#173]
+                     +- *(8) Project [institution_id#61, country_code#63, CASE WHEN institution_id#61 IN (I4210108322,I1294671590,I2801280572,I142606810,I19820366,I136199984,I154526488,I185261750,I97018004,I145311948) THEN org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b ELSE [0] END AS _salts#167]
+                        +- *(8) Filter (isnotnull(institution_id#61) AND (size(CASE WHEN institution_id#61 IN (I4210108322,I1294671590,I2801280572,I142606810,I19820366,I136199984,I154526488,I185261750,I97018004,I145311948) THEN org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b ELSE [0] END, true) > 0))
+                           +- *(8) ColumnarToRow
+                              +- BatchScan lake.run_dense_001.institutions[institution_id#61, country_code#63] lake.run_dense_001.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+
+AFTER ACTION
+*(11) HashAggregate(keys=[country_code#63, publication_year#31], functions=[count(1)], output=[country_code#63, publication_year#31, count#200L])
++- Exchange hashpartitioning(country_code#63, publication_year#31, 200), ENSURE_REQUIREMENTS, [plan_id=903]
+   +- *(10) HashAggregate(keys=[country_code#63, publication_year#31], functions=[partial_count(1)], output=[country_code#63, publication_year#31, count#211L])
+      +- *(10) Project [publication_year#31, country_code#63]
+         +- *(10) SortMergeJoin [institution_id#50, _salt#162L], [institution_id#61, cast(_salt#173 as bigint)], Inner
+            :- *(7) Sort [institution_id#50 ASC NULLS FIRST, _salt#162L ASC NULLS FIRST], false, 0
+            :  +- Exchange hashpartitioning(institution_id#50, _salt#162L, 200), ENSURE_REQUIREMENTS, [plan_id=883]
+            :     +- *(6) Project [institution_id#50, publication_year#31, CASE WHEN institution_id#50 IN (I4210108322,I1294671590,I2801280572,I142606810,I19820366,I136199984,I154526488,I185261750,I97018004,I145311948) THEN pmod(xxhash64(work_id#48, 42), 16) ELSE 0 END AS _salt#162L]
+            :        +- *(6) SortMergeJoin [work_id#48], [work_id#29], Inner
+            :           :- *(3) Sort [work_id#48 ASC NULLS FIRST], false, 0
+            :           :  +- Exchange hashpartitioning(work_id#48, 200), ENSURE_REQUIREMENTS, [plan_id=866]
+            :           :     +- *(2) HashAggregate(keys=[work_id#48, institution_id#50], functions=[], output=[work_id#48, institution_id#50])
+            :           :        +- Exchange hashpartitioning(work_id#48, institution_id#50, 200), ENSURE_REQUIREMENTS, [plan_id=862]
+            :           :           +- *(1) HashAggregate(keys=[work_id#48, institution_id#50], functions=[], output=[work_id#48, institution_id#50])
+            :           :              +- *(1) Filter (((isnotnull(work_id#48) AND isnotnull(institution_id#50)) AND (pmod(xxhash64(work_id#48, 42, 42), 10000) < 10000)) AND CASE WHEN institution_id#50 IN (I4210108322,I1294671590,I2801280572,I142606810,I19820366,I136199984,I154526488,I185261750,I97018004,I145311948) THEN isnotnull(pmod(xxhash64(work_id#48, 42), 16)) ELSE true END)
+            :           :                 +- *(1) ColumnarToRow
+            :           :                    +- BatchScan lake.run_dense_001.work_author_institutions[work_id#48, institution_id#50] lake.run_dense_001.work_author_institutions (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            :           +- *(5) Sort [work_id#29 ASC NULLS FIRST], false, 0
+            :              +- Exchange hashpartitioning(work_id#29, 200), ENSURE_REQUIREMENTS, [plan_id=875]
+            :                 +- *(4) Filter (isnotnull(work_id#29) AND (pmod(xxhash64(work_id#29, 42, 42), 10000) < 10000))
+            :                    +- *(4) ColumnarToRow
+            :                       +- BatchScan lake.run_dense_001.works[work_id#29, publication_year#31] lake.run_dense_001.works (branch=null) [filters=work_id IS NOT NULL, groupedBy=] RuntimeFilters: []
+            +- *(9) Sort [institution_id#61 ASC NULLS FIRST, cast(_salt#173 as bigint) ASC NULLS FIRST], false, 0
+               +- Exchange hashpartitioning(institution_id#61, cast(_salt#173 as bigint), 200), ENSURE_REQUIREMENTS, [plan_id=894]
+                  +- *(8) Generate explode(_salts#167), [institution_id#61, country_code#63], false, [_salt#173]
+                     +- *(8) Project [institution_id#61, country_code#63, CASE WHEN institution_id#61 IN (I4210108322,I1294671590,I2801280572,I142606810,I19820366,I136199984,I154526488,I185261750,I97018004,I145311948) THEN org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b ELSE [0] END AS _salts#167]
+                        +- *(8) Filter (isnotnull(institution_id#61) AND (size(CASE WHEN institution_id#61 IN (I4210108322,I1294671590,I2801280572,I142606810,I19820366,I136199984,I154526488,I185261750,I97018004,I145311948) THEN org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f1dd012b ELSE [0] END, true) > 0))
+                           +- *(8) ColumnarToRow
+                              +- BatchScan lake.run_dense_001.institutions[institution_id#61, country_code#63] lake.run_dense_001.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []

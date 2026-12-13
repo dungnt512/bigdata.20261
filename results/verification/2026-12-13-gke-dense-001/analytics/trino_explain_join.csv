@@ -1,0 +1,109 @@
+"Query Plan"
+"Trino version: 476
+Queued: 436.19us, Analysis: 117.64ms, Planning: 213.81ms, Execution: 14.44s
+Fragment 1 [HASH]
+    CPU: 22.89ms, Scheduled: 31.59ms, Blocked 56.36s (Input: 14.09s, Output: 0.00ns), Input: 8269 rows (169.39kB); per task: avg.: 8269.00 std.dev.: 0.00, Output: 8269 rows (169.39kB)
+    Peak Memory: 203.41kB, Tasks count: 1; per task: max: 203.41kB
+    Output layout: [country_code, publication_year, count]
+    Output partitioning: SINGLE []
+    Aggregate[type = FINAL, keys = [country_code, publication_year]]
+    │   Layout: [country_code:varchar, publication_year:integer, count:bigint]
+    │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}
+    │   CPU: 18.00ms (0.15%), Scheduled: 24.00ms (0.09%), Blocked: 0.00ns (0.00%), Output: 8269 rows (169.39kB)
+    │   Input avg.: 4134.50 rows, Input std.dev.: 0.71%
+    │   count := count(count_8)
+    └─ LocalExchange[partitioning = HASH, arguments = [country_code::varchar, publication_year::integer]]
+       │   Layout: [country_code:varchar, publication_year:integer, count_8:bigint]
+       │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}
+       │   CPU: 2.00ms (0.02%), Scheduled: 4.00ms (0.01%), Blocked: 28.18s (33.75%), Output: 8269 rows (169.39kB)
+       │   Input avg.: 4134.50 rows, Input std.dev.: 100.00%
+       └─ RemoteSource[sourceFragmentIds = [2]]
+              Layout: [country_code:varchar, publication_year:integer, count_8:bigint]
+              CPU: 1.00ms (0.01%), Scheduled: 1.00ms (0.00%), Blocked: 14.09s (16.87%), Output: 8269 rows (169.39kB)
+              Input avg.: 4134.50 rows, Input std.dev.: 100.00%
+
+Fragment 2 [SOURCE]
+    CPU: 8.85s, Scheduled: 13.04s, Blocked 41.20s (Input: 3.54s, Output: 0.00ns), Input: 9525203 rows (292.43MB); per task: avg.: 9525203.00 std.dev.: 0.00, Output: 8269 rows (169.39kB)
+    Peak Memory: 93.67MB, Tasks count: 1; per task: max: 93.67MB
+    Output layout: [country_code, publication_year, count_8]
+    Output partitioning: HASH [country_code, publication_year]
+    Aggregate[type = PARTIAL, keys = [country_code, publication_year]]
+    │   Layout: [country_code:varchar, publication_year:integer, count_8:bigint]
+    │   CPU: 1.43s (12.12%), Scheduled: 1.54s (5.63%), Blocked: 0.00ns (0.00%), Output: 8269 rows (169.39kB)
+    │   Input avg.: 7220227.00 rows, Input std.dev.: 0.00%
+    │   count_8 := count(*)
+    └─ InnerJoin[criteria = (institution_id = institution_id_4), distribution = REPLICATED]
+       │   Layout: [publication_year:integer, country_code:varchar]
+       │   Estimates: {rows: ? (?), cpu: ?, memory: 1.39MB, network: 0B}
+       │   CPU: 2.96s (25.18%), Scheduled: 3.84s (14.06%), Blocked: 12.99s (15.56%), Output: 7220227 rows (83.58MB)
+       │   Left (probe) Input avg.: 7220287.00 rows, Input std.dev.: 0.00%
+       │   Right (build) Input avg.: 62280.00 rows, Input std.dev.: 0.00%
+       │   Distribution: REPLICATED
+       │   dynamicFilterAssignments = {institution_id_4 -> #df_527}
+       ├─ InnerJoin[criteria = (work_id = work_id_0), distribution = REPLICATED]
+       │  │   Layout: [institution_id:varchar, publication_year:integer]
+       │  │   Estimates: {rows: ? (?), cpu: ?, memory: 52.21MB, network: 0B}
+       │  │   CPU: 3.09s (26.28%), Scheduled: 4.53s (16.60%), Blocked: 19.75s (23.65%), Output: 7220287 rows (170.60MB)
+       │  │   Left (probe) Input avg.: 7220287.00 rows, Input std.dev.: 0.00%
+       │  │   Right (build) Input avg.: 1121318.00 rows, Input std.dev.: 0.04%
+       │  │   Distribution: REPLICATED
+       │  │   dynamicFilterAssignments = {work_id_0 -> #df_528}
+       │  ├─ ScanFilter[table = iceberg:run_dense_001.work_author_institutions$data@5679806226489866118, dynamicFilters = {institution_id = #df_527, work_id = #df_528}]
+       │  │      Layout: [work_id:varchar, institution_id:varchar]
+       │  │      Estimates: {rows: 7220287 (113.86MB), cpu: 113.86M, memory: 0B, network: 0B}/{rows: 7220287 (113.86MB), cpu: 113.86M, memory: 0B, network: 0B}
+       │  │      CPU: 824.00ms (7.00%), Scheduled: 897.00ms (3.29%), Blocked: 0.00ns (0.00%), Output: 7220287 rows (246.26MB)
+       │  │      Input avg.: 7220287.00 rows, Input std.dev.: 0.00%
+       │  │      institution_id := 3:institution_id:varchar
+       │  │      work_id := 1:work_id:varchar
+       │  │      Input: 7220287 rows (246.27MB), Filtered: 0.00%, Physical input: 16.71MB, Physical input time: 83.67ms, Splits: 1, Splits generation wait time: 726.26ms
+       │  │      Dynamic filters: 
+       │  │          - df_527, [ SortedRangeSet[type=varchar, ranges=62280, {[I100005738], ..., [I99981631]}] ], collection time=1.40s
+       │  │          - df_528, ALL, collection time=1.49s
+       │  └─ LocalExchange[partitioning = HASH, arguments = [work_id_0::varchar]]
+       │     │   Layout: [work_id_0:varchar, publication_year:integer]
+       │     │   Estimates: {rows: 2242636 (52.21MB), cpu: 52.21M, memory: 0B, network: 0B}
+       │     │   CPU: 400.00ms (3.40%), Scheduled: 1.64s (6.01%), Blocked: 4.87s (5.83%), Output: 2242636 rows (44.82MB)
+       │     │   Input avg.: 1121318.00 rows, Input std.dev.: 4.65%
+       │     └─ RemoteSource[sourceFragmentIds = [3]]
+       │            Layout: [work_id_0:varchar, publication_year:integer]
+       │            CPU: 121.00ms (1.03%), Scheduled: 516.00ms (1.89%), Blocked: 3.32s (3.98%), Output: 2242636 rows (44.82MB)
+       │            Input avg.: 1121318.00 rows, Input std.dev.: 4.65%
+       └─ LocalExchange[partitioning = SINGLE]
+          │   Layout: [institution_id_4:varchar, country_code:varchar]
+          │   Estimates: {rows: 62280 (1.39MB), cpu: 0, memory: 0B, network: 0B}
+          │   CPU: 1.00ms (0.01%), Scheduled: 1.00ms (0.00%), Blocked: 76.00ms (0.09%), Output: 62280 rows (1.35MB)
+          │   Input avg.: 31140.00 rows, Input std.dev.: 47.39%
+          └─ RemoteSource[sourceFragmentIds = [4]]
+                 Layout: [institution_id_4:varchar, country_code:varchar]
+                 CPU: 8.00ms (0.07%), Scheduled: 48.00ms (0.18%), Blocked: 221.00ms (0.26%), Output: 62280 rows (1.35MB)
+                 Input avg.: 31140.00 rows, Input std.dev.: 47.39%
+
+Fragment 3 [SOURCE]
+    CPU: 2.90s, Scheduled: 14.29s, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 2242636 rows (44.82MB); per task: avg.: 2242636.00 std.dev.: 0.00, Output: 2242636 rows (44.82MB)
+    Peak Memory: 4.57MB, Tasks count: 1; per task: max: 4.57MB
+    Output layout: [work_id_0, publication_year]
+    Output partitioning: BROADCAST []
+    TableScan[table = iceberg:run_dense_001.works$data@5658582365607308442]
+        Layout: [work_id_0:varchar, publication_year:integer]
+        Estimates: {rows: 2242636 (52.21MB), cpu: 52.21M, memory: 0B, network: 0B}
+        CPU: 2.88s (24.45%), Scheduled: 14.19s (51.97%), Blocked: 0.00ns (0.00%), Output: 2242636 rows (44.82MB)
+        Input avg.: 6964.71 rows, Input std.dev.: 341.53%
+        work_id_0 := 1:work_id:varchar
+        publication_year := 3:publication_year:integer
+        Input: 2242636 rows (44.82MB), Physical input: 49.21MB, Physical input time: 9.10s, Splits: 322, Splits generation wait time: 248.01ms
+
+Fragment 4 [SOURCE]
+    CPU: 33.50ms, Scheduled: 76.49ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 62280 rows (1.59MB); per task: avg.: 62280.00 std.dev.: 0.00, Output: 62280 rows (1.59MB)
+    Peak Memory: 1.91MB, Tasks count: 1; per task: max: 1.91MB
+    Output layout: [institution_id_4, country_code]
+    Output partitioning: BROADCAST []
+    TableScan[table = iceberg:run_dense_001.institutions$data@8389448717485984894]
+        Layout: [institution_id_4:varchar, country_code:varchar]
+        Estimates: {rows: 62280 (1.39MB), cpu: 1.39M, memory: 0B, network: 0B}
+        CPU: 34.00ms (0.29%), Scheduled: 76.00ms (0.28%), Blocked: 0.00ns (0.00%), Output: 62280 rows (1.59MB)
+        Input avg.: 62280.00 rows, Input std.dev.: 0.00%
+        institution_id_4 := 1:institution_id:varchar
+        country_code := 3:country_code:varchar
+        Input: 62280 rows (1.59MB), Physical input: 1.10MB, Physical input time: 33.14ms, Splits: 1, Splits generation wait time: 68.33ms
+
+"

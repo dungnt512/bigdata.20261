@@ -1,0 +1,1081 @@
+AdaptiveSparkPlan isFinalPlan=false
++- Project [id#76L, dangling#276, (2.573980521263048E-6 + (0.85 * coalesce(incoming#974, 0.0))) AS rank#1065, rank#515 AS previous#1066]
+   +- SortMergeJoin [id#76L], [id#977L], LeftOuter
+      :- InMemoryTableScan [id#76L, dangling#276, rank#515]
+      :     +- InMemoryRelation [id#76L, dangling#276, rank#515, previous#516], StorageLevel(disk, memory, 1 replicas)
+      :           +- AdaptiveSparkPlan isFinalPlan=true
+                     +- == Final Plan ==
+                        *(5) Project [id#76L, dangling#276, (3.2339709663690567E-6 + (0.85 * coalesce(incoming#480, 0.0))) AS rank#515, rank#277 AS previous#516]
+                        +- *(5) SortMergeJoin [id#76L], [id#483L], LeftOuter
+                           :- *(3) Sort [id#76L ASC NULLS FIRST], false, 0
+                           :  +- TableCacheQueryStage 0
+                           :     +- InMemoryTableScan [id#76L, dangling#276, rank#277]
+                           :           +- InMemoryRelation [id#76L, dangling#276, rank#277, previous#278], StorageLevel(disk, memory, 1 replicas)
+                           :                 +- AdaptiveSparkPlan isFinalPlan=true
+                        +- == Final Plan ==
+                           *(5) Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                           +- *(5) BroadcastHashJoin [id#76L], [id#270L], LeftOuter, BuildRight, false
+                              :- ShuffleQueryStage 2
+                              :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=617]
+                              :     +- TableCacheQueryStage 0
+                              :        +- InMemoryTableScan [id#76L]
+                              :              +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                              :                    +- AdaptiveSparkPlan isFinalPlan=true
+                           +- == Final Plan ==
+                              ShuffleQueryStage 1
+                              +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                                 +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- AQEShuffleRead coalesced
+                                       +- ShuffleQueryStage 0
+                                          +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                             +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                                +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                   +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                      +- *(1) ColumnarToRow
+                                                         +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- == Initial Plan ==
+                              Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                              +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                    +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                       +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                          +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                             +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                              +- BroadcastQueryStage 3
+                                 +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=736]
+                                    +- *(4) HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                       +- AQEShuffleRead coalesced
+                                          +- ShuffleQueryStage 1
+                                             +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=655]
+                                                +- *(3) HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                   +- Union
+                                                      :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                      :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                      :     +- *(1) ColumnarToRow
+                                                      :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                         +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                            +- *(2) ColumnarToRow
+                                                               +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                        +- == Initial Plan ==
+                           Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                           +- SortMergeJoin [id#76L], [id#270L], LeftOuter
+                              :- Sort [id#76L ASC NULLS FIRST], false, 0
+                              :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=587]
+                              :     +- InMemoryTableScan [id#76L]
+                              :           +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                              :                 +- AdaptiveSparkPlan isFinalPlan=true
+                        +- == Final Plan ==
+                           ShuffleQueryStage 1
+                           +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                              +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- AQEShuffleRead coalesced
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                          +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                             +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                   +- *(1) ColumnarToRow
+                                                      +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                        +- == Initial Plan ==
+                           Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                           +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                              +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                 +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                       +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                          +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                              +- Sort [id#270L ASC NULLS FIRST], false, 0
+                                 +- HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                    +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=583]
+                                       +- HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                          +- Union
+                                             :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                             :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                             :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                             +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                   +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- *(4) Sort [id#483L ASC NULLS FIRST], false, 0
+                              +- *(4) HashAggregate(keys=[dst#47L], functions=[sum((rank#277 * share#150))], output=[id#483L, incoming#480])
+                                 +- ShuffleQueryStage 4
+                                    +- Exchange hashpartitioning(dst#47L, 200), ENSURE_REQUIREMENTS, [plan_id=1043]
+                                       +- *(2) HashAggregate(keys=[dst#47L], functions=[partial_sum((rank#277 * share#150))], output=[dst#47L, sum#687])
+                                          +- *(2) Project [dst#47L, share#150, rank#277]
+                                             +- *(2) BroadcastHashJoin [src#46L], [src#452L], Inner, BuildRight, false
+                                                :- *(2) Filter (isnotnull(src#46L) AND isnotnull(dst#47L))
+                                                :  +- TableCacheQueryStage 1
+                                                :     +- InMemoryTableScan [src#46L, dst#47L, share#150], [isnotnull(src#46L), isnotnull(dst#47L)]
+                                                :           +- InMemoryRelation [src#46L, dst#47L, share#150], StorageLevel(disk, memory, 1 replicas)
+                                                :                 +- AdaptiveSparkPlan isFinalPlan=true
+                                             +- == Final Plan ==
+                                                ShuffleQueryStage 3
+                                                +- Exchange hashpartitioning(src#46L, 64), REPARTITION_BY_NUM, [plan_id=506]
+                                                   +- *(7) Project [src#46L, dst#47L, (weight#37 / out_weight#125) AS share#150]
+                                                      +- *(7) BroadcastHashJoin [src#46L], [src#134L], Inner, BuildRight, false
+                                                         :- AQEShuffleRead local
+                                                         :  +- ShuffleQueryStage 0
+                                                         :     +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=339]
+                                                         :        +- Union
+                                                         :           :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L, CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#47L, cast(shared_works#31L as double) AS weight#37]
+                                                         :           :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                         :           :     +- *(1) ColumnarToRow
+                                                         :           :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30, shared_works#31L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                         :           +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#65L, cast(shared_works#58L as double) AS weight#66]
+                                                         :              +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                         :                 +- *(2) ColumnarToRow
+                                                         :                    +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57, shared_works#58L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                         +- BroadcastQueryStage 2
+                                                            +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=465]
+                                                               +- *(6) HashAggregate(keys=[src#134L], functions=[sum(weight#37)], output=[src#134L, out_weight#125])
+                                                                  +- AQEShuffleRead coalesced
+                                                                     +- ShuffleQueryStage 1
+                                                                        +- Exchange hashpartitioning(src#134L, 200), ENSURE_REQUIREMENTS, [plan_id=380]
+                                                                           +- *(5) HashAggregate(keys=[src#134L], functions=[partial_sum(weight#37)], output=[src#134L, sum#167])
+                                                                              +- Union
+                                                                                 :- *(3) Project [CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#134L, cast(shared_works#130L as double) AS weight#37]
+                                                                                 :  +- *(3) Filter (CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                 :     +- *(3) ColumnarToRow
+                                                                                 :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#128, institution_b#129, shared_works#130L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                                 +- *(4) Project [CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, cast(shared_works#133L as double) AS weight#66]
+                                                                                    +- *(4) Filter (CASE WHEN NOT (regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                       +- *(4) ColumnarToRow
+                                                                                          +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#131, institution_b#132, shared_works#133L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                             +- == Initial Plan ==
+                                                Exchange hashpartitioning(src#46L, 64), REPARTITION_BY_NUM, [plan_id=262]
+                                                +- Project [src#46L, dst#47L, (weight#37 / out_weight#125) AS share#150]
+                                                   +- SortMergeJoin [src#46L], [src#134L], Inner
+                                                      :- Sort [src#46L ASC NULLS FIRST], false, 0
+                                                      :  +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=257]
+                                                      :     +- Union
+                                                      :        :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L, CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#47L, cast(shared_works#31L as double) AS weight#37]
+                                                      :        :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                      :        :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30, shared_works#31L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      :        +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#65L, cast(shared_works#58L as double) AS weight#66]
+                                                      :           +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                      :              +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57, shared_works#58L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      +- Sort [src#134L ASC NULLS FIRST], false, 0
+                                                         +- HashAggregate(keys=[src#134L], functions=[sum(weight#37)], output=[src#134L, out_weight#125])
+                                                            +- Exchange hashpartitioning(src#134L, 200), ENSURE_REQUIREMENTS, [plan_id=253]
+                                                               +- HashAggregate(keys=[src#134L], functions=[partial_sum(weight#37)], output=[src#134L, sum#167])
+                                                                  +- Union
+                                                                     :- Project [CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#134L, cast(shared_works#130L as double) AS weight#37]
+                                                                     :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                     :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#128, institution_b#129, shared_works#130L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                     +- Project [CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, cast(shared_works#133L as double) AS weight#66]
+                                                                        +- Filter (CASE WHEN NOT (regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                           +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#131, institution_b#132, shared_works#133L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                +- BroadcastQueryStage 3
+                                                   +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=982]
+                                                      +- *(1) Project [id#76L AS src#452L, rank#277]
+                                                         +- *(1) Filter isnotnull(id#76L)
+                                                            +- TableCacheQueryStage 2
+                                                               +- InMemoryTableScan [id#76L, rank#277], [isnotnull(id#76L)]
+                                                                     +- InMemoryRelation [id#76L, dangling#276, rank#277, previous#278], StorageLevel(disk, memory, 1 replicas)
+                                                                           +- AdaptiveSparkPlan isFinalPlan=true
+                                                      +- == Final Plan ==
+                                                         *(5) Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                                                         +- *(5) BroadcastHashJoin [id#76L], [id#270L], LeftOuter, BuildRight, false
+                                                            :- ShuffleQueryStage 2
+                                                            :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=617]
+                                                            :     +- TableCacheQueryStage 0
+                                                            :        +- InMemoryTableScan [id#76L]
+                                                            :              +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                                                            :                    +- AdaptiveSparkPlan isFinalPlan=true
+                           +- == Final Plan ==
+                              ShuffleQueryStage 1
+                              +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                                 +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- AQEShuffleRead coalesced
+                                       +- ShuffleQueryStage 0
+                                          +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                             +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                                +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                   +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                      +- *(1) ColumnarToRow
+                                                         +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- == Initial Plan ==
+                              Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                              +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                    +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                       +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                          +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                             +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                            +- BroadcastQueryStage 3
+                                                               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=736]
+                                                                  +- *(4) HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                                                     +- AQEShuffleRead coalesced
+                                                                        +- ShuffleQueryStage 1
+                                                                           +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=655]
+                                                                              +- *(3) HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                                                 +- Union
+                                                                                    :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                                                    :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                    :     +- *(1) ColumnarToRow
+                                                                                    :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                                    +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                                                       +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                          +- *(2) ColumnarToRow
+                                                                                             +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      +- == Initial Plan ==
+                                                         Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                                                         +- SortMergeJoin [id#76L], [id#270L], LeftOuter
+                                                            :- Sort [id#76L ASC NULLS FIRST], false, 0
+                                                            :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=587]
+                                                            :     +- InMemoryTableScan [id#76L]
+                                                            :           +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                                                            :                 +- AdaptiveSparkPlan isFinalPlan=true
+                        +- == Final Plan ==
+                           ShuffleQueryStage 1
+                           +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                              +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- AQEShuffleRead coalesced
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                          +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                             +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                   +- *(1) ColumnarToRow
+                                                      +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                        +- == Initial Plan ==
+                           Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                           +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                              +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                 +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                       +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                          +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                            +- Sort [id#270L ASC NULLS FIRST], false, 0
+                                                               +- HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                                                  +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=583]
+                                                                     +- HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                                        +- Union
+                                                                           :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                                           :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                           :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                           +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                                              +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                 +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                     +- == Initial Plan ==
+                        Project [id#76L, dangling#276, (3.2339709663690567E-6 + (0.85 * coalesce(incoming#480, 0.0))) AS rank#515, rank#277 AS previous#516]
+                        +- SortMergeJoin [id#76L], [id#483L], LeftOuter
+                           :- Sort [id#76L ASC NULLS FIRST], false, 0
+                           :  +- InMemoryTableScan [id#76L, dangling#276, rank#277]
+                           :        +- InMemoryRelation [id#76L, dangling#276, rank#277, previous#278], StorageLevel(disk, memory, 1 replicas)
+                           :              +- AdaptiveSparkPlan isFinalPlan=true
+                     +- == Final Plan ==
+                        *(5) Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                        +- *(5) BroadcastHashJoin [id#76L], [id#270L], LeftOuter, BuildRight, false
+                           :- ShuffleQueryStage 2
+                           :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=617]
+                           :     +- TableCacheQueryStage 0
+                           :        +- InMemoryTableScan [id#76L]
+                           :              +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                           :                    +- AdaptiveSparkPlan isFinalPlan=true
+                           +- == Final Plan ==
+                              ShuffleQueryStage 1
+                              +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                                 +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- AQEShuffleRead coalesced
+                                       +- ShuffleQueryStage 0
+                                          +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                             +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                                +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                   +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                      +- *(1) ColumnarToRow
+                                                         +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- == Initial Plan ==
+                              Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                              +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                    +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                       +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                          +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                             +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- BroadcastQueryStage 3
+                              +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=736]
+                                 +- *(4) HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                    +- AQEShuffleRead coalesced
+                                       +- ShuffleQueryStage 1
+                                          +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=655]
+                                             +- *(3) HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                +- Union
+                                                   :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                   :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                   :     +- *(1) ColumnarToRow
+                                                   :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                      +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                         +- *(2) ColumnarToRow
+                                                            +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                     +- == Initial Plan ==
+                        Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                        +- SortMergeJoin [id#76L], [id#270L], LeftOuter
+                           :- Sort [id#76L ASC NULLS FIRST], false, 0
+                           :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=587]
+                           :     +- InMemoryTableScan [id#76L]
+                           :           +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                           :                 +- AdaptiveSparkPlan isFinalPlan=true
+                        +- == Final Plan ==
+                           ShuffleQueryStage 1
+                           +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                              +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- AQEShuffleRead coalesced
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                          +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                             +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                   +- *(1) ColumnarToRow
+                                                      +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                        +- == Initial Plan ==
+                           Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                           +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                              +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                 +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                       +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                          +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- Sort [id#270L ASC NULLS FIRST], false, 0
+                              +- HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                 +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=583]
+                                    +- HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                       +- Union
+                                          :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                          :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                          :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                          +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                             +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- Sort [id#483L ASC NULLS FIRST], false, 0
+                              +- HashAggregate(keys=[dst#47L], functions=[sum((rank#277 * share#150))], output=[id#483L, incoming#480])
+                                 +- Exchange hashpartitioning(dst#47L, 200), ENSURE_REQUIREMENTS, [plan_id=831]
+                                    +- HashAggregate(keys=[dst#47L], functions=[partial_sum((rank#277 * share#150))], output=[dst#47L, sum#687])
+                                       +- Project [dst#47L, share#150, rank#277]
+                                          +- BroadcastHashJoin [src#46L], [src#452L], Inner, BuildRight, false
+                                             :- Filter (isnotnull(src#46L) AND isnotnull(dst#47L))
+                                             :  +- InMemoryTableScan [src#46L, dst#47L, share#150], [isnotnull(src#46L), isnotnull(dst#47L)]
+                                             :        +- InMemoryRelation [src#46L, dst#47L, share#150], StorageLevel(disk, memory, 1 replicas)
+                                             :              +- AdaptiveSparkPlan isFinalPlan=true
+                                       +- == Final Plan ==
+                                          ShuffleQueryStage 3
+                                          +- Exchange hashpartitioning(src#46L, 64), REPARTITION_BY_NUM, [plan_id=506]
+                                             +- *(7) Project [src#46L, dst#47L, (weight#37 / out_weight#125) AS share#150]
+                                                +- *(7) BroadcastHashJoin [src#46L], [src#134L], Inner, BuildRight, false
+                                                   :- AQEShuffleRead local
+                                                   :  +- ShuffleQueryStage 0
+                                                   :     +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=339]
+                                                   :        +- Union
+                                                   :           :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L, CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#47L, cast(shared_works#31L as double) AS weight#37]
+                                                   :           :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                   :           :     +- *(1) ColumnarToRow
+                                                   :           :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30, shared_works#31L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   :           +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#65L, cast(shared_works#58L as double) AS weight#66]
+                                                   :              +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                   :                 +- *(2) ColumnarToRow
+                                                   :                    +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57, shared_works#58L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   +- BroadcastQueryStage 2
+                                                      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=465]
+                                                         +- *(6) HashAggregate(keys=[src#134L], functions=[sum(weight#37)], output=[src#134L, out_weight#125])
+                                                            +- AQEShuffleRead coalesced
+                                                               +- ShuffleQueryStage 1
+                                                                  +- Exchange hashpartitioning(src#134L, 200), ENSURE_REQUIREMENTS, [plan_id=380]
+                                                                     +- *(5) HashAggregate(keys=[src#134L], functions=[partial_sum(weight#37)], output=[src#134L, sum#167])
+                                                                        +- Union
+                                                                           :- *(3) Project [CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#134L, cast(shared_works#130L as double) AS weight#37]
+                                                                           :  +- *(3) Filter (CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                           :     +- *(3) ColumnarToRow
+                                                                           :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#128, institution_b#129, shared_works#130L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                           +- *(4) Project [CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, cast(shared_works#133L as double) AS weight#66]
+                                                                              +- *(4) Filter (CASE WHEN NOT (regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                 +- *(4) ColumnarToRow
+                                                                                    +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#131, institution_b#132, shared_works#133L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                       +- == Initial Plan ==
+                                          Exchange hashpartitioning(src#46L, 64), REPARTITION_BY_NUM, [plan_id=262]
+                                          +- Project [src#46L, dst#47L, (weight#37 / out_weight#125) AS share#150]
+                                             +- SortMergeJoin [src#46L], [src#134L], Inner
+                                                :- Sort [src#46L ASC NULLS FIRST], false, 0
+                                                :  +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=257]
+                                                :     +- Union
+                                                :        :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L, CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#47L, cast(shared_works#31L as double) AS weight#37]
+                                                :        :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                :        :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30, shared_works#31L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                :        +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#65L, cast(shared_works#58L as double) AS weight#66]
+                                                :           +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                :              +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57, shared_works#58L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                +- Sort [src#134L ASC NULLS FIRST], false, 0
+                                                   +- HashAggregate(keys=[src#134L], functions=[sum(weight#37)], output=[src#134L, out_weight#125])
+                                                      +- Exchange hashpartitioning(src#134L, 200), ENSURE_REQUIREMENTS, [plan_id=253]
+                                                         +- HashAggregate(keys=[src#134L], functions=[partial_sum(weight#37)], output=[src#134L, sum#167])
+                                                            +- Union
+                                                               :- Project [CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#134L, cast(shared_works#130L as double) AS weight#37]
+                                                               :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                               :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#128, institution_b#129, shared_works#130L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                               +- Project [CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, cast(shared_works#133L as double) AS weight#66]
+                                                                  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#131, institution_b#132, shared_works#133L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                             +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=826]
+                                                +- Project [id#76L AS src#452L, rank#277]
+                                                   +- Filter isnotnull(id#76L)
+                                                      +- InMemoryTableScan [id#76L, rank#277], [isnotnull(id#76L)]
+                                                            +- InMemoryRelation [id#76L, dangling#276, rank#277, previous#278], StorageLevel(disk, memory, 1 replicas)
+                                                                  +- AdaptiveSparkPlan isFinalPlan=true
+                                             +- == Final Plan ==
+                                                *(5) Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                                                +- *(5) BroadcastHashJoin [id#76L], [id#270L], LeftOuter, BuildRight, false
+                                                   :- ShuffleQueryStage 2
+                                                   :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=617]
+                                                   :     +- TableCacheQueryStage 0
+                                                   :        +- InMemoryTableScan [id#76L]
+                                                   :              +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                                                   :                    +- AdaptiveSparkPlan isFinalPlan=true
+                           +- == Final Plan ==
+                              ShuffleQueryStage 1
+                              +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                                 +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- AQEShuffleRead coalesced
+                                       +- ShuffleQueryStage 0
+                                          +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                             +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                                +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                   +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                      +- *(1) ColumnarToRow
+                                                         +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- == Initial Plan ==
+                              Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                              +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                    +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                       +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                          +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                             +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   +- BroadcastQueryStage 3
+                                                      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=736]
+                                                         +- *(4) HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                                            +- AQEShuffleRead coalesced
+                                                               +- ShuffleQueryStage 1
+                                                                  +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=655]
+                                                                     +- *(3) HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                                        +- Union
+                                                                           :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                                           :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                           :     +- *(1) ColumnarToRow
+                                                                           :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                           +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                                              +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                 +- *(2) ColumnarToRow
+                                                                                    +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                             +- == Initial Plan ==
+                                                Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                                                +- SortMergeJoin [id#76L], [id#270L], LeftOuter
+                                                   :- Sort [id#76L ASC NULLS FIRST], false, 0
+                                                   :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=587]
+                                                   :     +- InMemoryTableScan [id#76L]
+                                                   :           +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                                                   :                 +- AdaptiveSparkPlan isFinalPlan=true
+                        +- == Final Plan ==
+                           ShuffleQueryStage 1
+                           +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                              +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- AQEShuffleRead coalesced
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                          +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                             +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                   +- *(1) ColumnarToRow
+                                                      +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                        +- == Initial Plan ==
+                           Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                           +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                              +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                 +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                       +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                          +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   +- Sort [id#270L ASC NULLS FIRST], false, 0
+                                                      +- HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                                         +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=583]
+                                                            +- HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                               +- Union
+                                                                  :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                                  :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                  :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                  +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                                     +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+      +- Sort [id#977L ASC NULLS FIRST], false, 0
+         +- HashAggregate(keys=[dst#47L], functions=[sum((rank#515 * share#150))], output=[id#977L, incoming#974])
+            +- Exchange hashpartitioning(dst#47L, 200), ENSURE_REQUIREMENTS, [plan_id=1158]
+               +- HashAggregate(keys=[dst#47L], functions=[partial_sum((rank#515 * share#150))], output=[dst#47L, sum#1237])
+                  +- Project [dst#47L, share#150, rank#515]
+                     +- BroadcastHashJoin [src#46L], [src#930L], Inner, BuildRight, false
+                        :- Filter (isnotnull(src#46L) AND isnotnull(dst#47L))
+                        :  +- InMemoryTableScan [src#46L, dst#47L, share#150], [isnotnull(src#46L), isnotnull(dst#47L)]
+                        :        +- InMemoryRelation [src#46L, dst#47L, share#150], StorageLevel(disk, memory, 1 replicas)
+                        :              +- AdaptiveSparkPlan isFinalPlan=true
+                                          +- == Final Plan ==
+                                             ShuffleQueryStage 3
+                                             +- Exchange hashpartitioning(src#46L, 64), REPARTITION_BY_NUM, [plan_id=506]
+                                                +- *(7) Project [src#46L, dst#47L, (weight#37 / out_weight#125) AS share#150]
+                                                   +- *(7) BroadcastHashJoin [src#46L], [src#134L], Inner, BuildRight, false
+                                                      :- AQEShuffleRead local
+                                                      :  +- ShuffleQueryStage 0
+                                                      :     +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=339]
+                                                      :        +- Union
+                                                      :           :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L, CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#47L, cast(shared_works#31L as double) AS weight#37]
+                                                      :           :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                      :           :     +- *(1) ColumnarToRow
+                                                      :           :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30, shared_works#31L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      :           +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#65L, cast(shared_works#58L as double) AS weight#66]
+                                                      :              +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                      :                 +- *(2) ColumnarToRow
+                                                      :                    +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57, shared_works#58L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      +- BroadcastQueryStage 2
+                                                         +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=465]
+                                                            +- *(6) HashAggregate(keys=[src#134L], functions=[sum(weight#37)], output=[src#134L, out_weight#125])
+                                                               +- AQEShuffleRead coalesced
+                                                                  +- ShuffleQueryStage 1
+                                                                     +- Exchange hashpartitioning(src#134L, 200), ENSURE_REQUIREMENTS, [plan_id=380]
+                                                                        +- *(5) HashAggregate(keys=[src#134L], functions=[partial_sum(weight#37)], output=[src#134L, sum#167])
+                                                                           +- Union
+                                                                              :- *(3) Project [CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#134L, cast(shared_works#130L as double) AS weight#37]
+                                                                              :  +- *(3) Filter (CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                              :     +- *(3) ColumnarToRow
+                                                                              :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#128, institution_b#129, shared_works#130L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                              +- *(4) Project [CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, cast(shared_works#133L as double) AS weight#66]
+                                                                                 +- *(4) Filter (CASE WHEN NOT (regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                    +- *(4) ColumnarToRow
+                                                                                       +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#131, institution_b#132, shared_works#133L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                          +- == Initial Plan ==
+                                             Exchange hashpartitioning(src#46L, 64), REPARTITION_BY_NUM, [plan_id=262]
+                                             +- Project [src#46L, dst#47L, (weight#37 / out_weight#125) AS share#150]
+                                                +- SortMergeJoin [src#46L], [src#134L], Inner
+                                                   :- Sort [src#46L ASC NULLS FIRST], false, 0
+                                                   :  +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=257]
+                                                   :     +- Union
+                                                   :        :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L, CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#47L, cast(shared_works#31L as double) AS weight#37]
+                                                   :        :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                   :        :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30, shared_works#31L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   :        +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#65L, cast(shared_works#58L as double) AS weight#66]
+                                                   :           +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                   :              +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57, shared_works#58L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   +- Sort [src#134L ASC NULLS FIRST], false, 0
+                                                      +- HashAggregate(keys=[src#134L], functions=[sum(weight#37)], output=[src#134L, out_weight#125])
+                                                         +- Exchange hashpartitioning(src#134L, 200), ENSURE_REQUIREMENTS, [plan_id=253]
+                                                            +- HashAggregate(keys=[src#134L], functions=[partial_sum(weight#37)], output=[src#134L, sum#167])
+                                                               +- Union
+                                                                  :- Project [CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#134L, cast(shared_works#130L as double) AS weight#37]
+                                                                  :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                  :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#128, institution_b#129, shared_works#130L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                  +- Project [CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, cast(shared_works#133L as double) AS weight#66]
+                                                                     +- Filter (CASE WHEN NOT (regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#131, institution_b#132, shared_works#133L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=1153]
+                           +- Project [id#76L AS src#930L, rank#515]
+                              +- Filter isnotnull(id#76L)
+                                 +- InMemoryTableScan [id#76L, rank#515], [isnotnull(id#76L)]
+                                       +- InMemoryRelation [id#76L, dangling#276, rank#515, previous#516], StorageLevel(disk, memory, 1 replicas)
+                                             +- AdaptiveSparkPlan isFinalPlan=true
+                                                +- == Final Plan ==
+                                                   *(5) Project [id#76L, dangling#276, (3.2339709663690567E-6 + (0.85 * coalesce(incoming#480, 0.0))) AS rank#515, rank#277 AS previous#516]
+                                                   +- *(5) SortMergeJoin [id#76L], [id#483L], LeftOuter
+                                                      :- *(3) Sort [id#76L ASC NULLS FIRST], false, 0
+                                                      :  +- TableCacheQueryStage 0
+                                                      :     +- InMemoryTableScan [id#76L, dangling#276, rank#277]
+                                                      :           +- InMemoryRelation [id#76L, dangling#276, rank#277, previous#278], StorageLevel(disk, memory, 1 replicas)
+                                                      :                 +- AdaptiveSparkPlan isFinalPlan=true
+                        +- == Final Plan ==
+                           *(5) Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                           +- *(5) BroadcastHashJoin [id#76L], [id#270L], LeftOuter, BuildRight, false
+                              :- ShuffleQueryStage 2
+                              :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=617]
+                              :     +- TableCacheQueryStage 0
+                              :        +- InMemoryTableScan [id#76L]
+                              :              +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                              :                    +- AdaptiveSparkPlan isFinalPlan=true
+                           +- == Final Plan ==
+                              ShuffleQueryStage 1
+                              +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                                 +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- AQEShuffleRead coalesced
+                                       +- ShuffleQueryStage 0
+                                          +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                             +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                                +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                   +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                      +- *(1) ColumnarToRow
+                                                         +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- == Initial Plan ==
+                              Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                              +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                    +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                       +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                          +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                             +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                              +- BroadcastQueryStage 3
+                                 +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=736]
+                                    +- *(4) HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                       +- AQEShuffleRead coalesced
+                                          +- ShuffleQueryStage 1
+                                             +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=655]
+                                                +- *(3) HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                   +- Union
+                                                      :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                      :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                      :     +- *(1) ColumnarToRow
+                                                      :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                         +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                            +- *(2) ColumnarToRow
+                                                               +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                        +- == Initial Plan ==
+                           Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                           +- SortMergeJoin [id#76L], [id#270L], LeftOuter
+                              :- Sort [id#76L ASC NULLS FIRST], false, 0
+                              :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=587]
+                              :     +- InMemoryTableScan [id#76L]
+                              :           +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                              :                 +- AdaptiveSparkPlan isFinalPlan=true
+                        +- == Final Plan ==
+                           ShuffleQueryStage 1
+                           +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                              +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- AQEShuffleRead coalesced
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                          +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                             +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                   +- *(1) ColumnarToRow
+                                                      +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                        +- == Initial Plan ==
+                           Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                           +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                              +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                 +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                       +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                          +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                              +- Sort [id#270L ASC NULLS FIRST], false, 0
+                                 +- HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                    +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=583]
+                                       +- HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                          +- Union
+                                             :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                             :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                             :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                             +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                   +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      +- *(4) Sort [id#483L ASC NULLS FIRST], false, 0
+                                                         +- *(4) HashAggregate(keys=[dst#47L], functions=[sum((rank#277 * share#150))], output=[id#483L, incoming#480])
+                                                            +- ShuffleQueryStage 4
+                                                               +- Exchange hashpartitioning(dst#47L, 200), ENSURE_REQUIREMENTS, [plan_id=1043]
+                                                                  +- *(2) HashAggregate(keys=[dst#47L], functions=[partial_sum((rank#277 * share#150))], output=[dst#47L, sum#687])
+                                                                     +- *(2) Project [dst#47L, share#150, rank#277]
+                                                                        +- *(2) BroadcastHashJoin [src#46L], [src#452L], Inner, BuildRight, false
+                                                                           :- *(2) Filter (isnotnull(src#46L) AND isnotnull(dst#47L))
+                                                                           :  +- TableCacheQueryStage 1
+                                                                           :     +- InMemoryTableScan [src#46L, dst#47L, share#150], [isnotnull(src#46L), isnotnull(dst#47L)]
+                                                                           :           +- InMemoryRelation [src#46L, dst#47L, share#150], StorageLevel(disk, memory, 1 replicas)
+                                                                           :                 +- AdaptiveSparkPlan isFinalPlan=true
+                                             +- == Final Plan ==
+                                                ShuffleQueryStage 3
+                                                +- Exchange hashpartitioning(src#46L, 64), REPARTITION_BY_NUM, [plan_id=506]
+                                                   +- *(7) Project [src#46L, dst#47L, (weight#37 / out_weight#125) AS share#150]
+                                                      +- *(7) BroadcastHashJoin [src#46L], [src#134L], Inner, BuildRight, false
+                                                         :- AQEShuffleRead local
+                                                         :  +- ShuffleQueryStage 0
+                                                         :     +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=339]
+                                                         :        +- Union
+                                                         :           :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L, CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#47L, cast(shared_works#31L as double) AS weight#37]
+                                                         :           :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                         :           :     +- *(1) ColumnarToRow
+                                                         :           :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30, shared_works#31L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                         :           +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#65L, cast(shared_works#58L as double) AS weight#66]
+                                                         :              +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                         :                 +- *(2) ColumnarToRow
+                                                         :                    +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57, shared_works#58L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                         +- BroadcastQueryStage 2
+                                                            +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=465]
+                                                               +- *(6) HashAggregate(keys=[src#134L], functions=[sum(weight#37)], output=[src#134L, out_weight#125])
+                                                                  +- AQEShuffleRead coalesced
+                                                                     +- ShuffleQueryStage 1
+                                                                        +- Exchange hashpartitioning(src#134L, 200), ENSURE_REQUIREMENTS, [plan_id=380]
+                                                                           +- *(5) HashAggregate(keys=[src#134L], functions=[partial_sum(weight#37)], output=[src#134L, sum#167])
+                                                                              +- Union
+                                                                                 :- *(3) Project [CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#134L, cast(shared_works#130L as double) AS weight#37]
+                                                                                 :  +- *(3) Filter (CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                 :     +- *(3) ColumnarToRow
+                                                                                 :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#128, institution_b#129, shared_works#130L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                                 +- *(4) Project [CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, cast(shared_works#133L as double) AS weight#66]
+                                                                                    +- *(4) Filter (CASE WHEN NOT (regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                       +- *(4) ColumnarToRow
+                                                                                          +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#131, institution_b#132, shared_works#133L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                             +- == Initial Plan ==
+                                                Exchange hashpartitioning(src#46L, 64), REPARTITION_BY_NUM, [plan_id=262]
+                                                +- Project [src#46L, dst#47L, (weight#37 / out_weight#125) AS share#150]
+                                                   +- SortMergeJoin [src#46L], [src#134L], Inner
+                                                      :- Sort [src#46L ASC NULLS FIRST], false, 0
+                                                      :  +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=257]
+                                                      :     +- Union
+                                                      :        :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L, CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#47L, cast(shared_works#31L as double) AS weight#37]
+                                                      :        :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                      :        :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30, shared_works#31L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      :        +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#65L, cast(shared_works#58L as double) AS weight#66]
+                                                      :           +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                      :              +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57, shared_works#58L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      +- Sort [src#134L ASC NULLS FIRST], false, 0
+                                                         +- HashAggregate(keys=[src#134L], functions=[sum(weight#37)], output=[src#134L, out_weight#125])
+                                                            +- Exchange hashpartitioning(src#134L, 200), ENSURE_REQUIREMENTS, [plan_id=253]
+                                                               +- HashAggregate(keys=[src#134L], functions=[partial_sum(weight#37)], output=[src#134L, sum#167])
+                                                                  +- Union
+                                                                     :- Project [CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#134L, cast(shared_works#130L as double) AS weight#37]
+                                                                     :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                     :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#128, institution_b#129, shared_works#130L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                     +- Project [CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, cast(shared_works#133L as double) AS weight#66]
+                                                                        +- Filter (CASE WHEN NOT (regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                           +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#131, institution_b#132, shared_works#133L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                           +- BroadcastQueryStage 3
+                                                                              +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=982]
+                                                                                 +- *(1) Project [id#76L AS src#452L, rank#277]
+                                                                                    +- *(1) Filter isnotnull(id#76L)
+                                                                                       +- TableCacheQueryStage 2
+                                                                                          +- InMemoryTableScan [id#76L, rank#277], [isnotnull(id#76L)]
+                                                                                                +- InMemoryRelation [id#76L, dangling#276, rank#277, previous#278], StorageLevel(disk, memory, 1 replicas)
+                                                                                                      +- AdaptiveSparkPlan isFinalPlan=true
+                                                      +- == Final Plan ==
+                                                         *(5) Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                                                         +- *(5) BroadcastHashJoin [id#76L], [id#270L], LeftOuter, BuildRight, false
+                                                            :- ShuffleQueryStage 2
+                                                            :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=617]
+                                                            :     +- TableCacheQueryStage 0
+                                                            :        +- InMemoryTableScan [id#76L]
+                                                            :              +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                                                            :                    +- AdaptiveSparkPlan isFinalPlan=true
+                           +- == Final Plan ==
+                              ShuffleQueryStage 1
+                              +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                                 +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- AQEShuffleRead coalesced
+                                       +- ShuffleQueryStage 0
+                                          +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                             +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                                +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                   +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                      +- *(1) ColumnarToRow
+                                                         +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- == Initial Plan ==
+                              Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                              +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                    +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                       +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                          +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                             +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                            +- BroadcastQueryStage 3
+                                                               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=736]
+                                                                  +- *(4) HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                                                     +- AQEShuffleRead coalesced
+                                                                        +- ShuffleQueryStage 1
+                                                                           +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=655]
+                                                                              +- *(3) HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                                                 +- Union
+                                                                                    :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                                                    :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                    :     +- *(1) ColumnarToRow
+                                                                                    :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                                    +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                                                       +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                          +- *(2) ColumnarToRow
+                                                                                             +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      +- == Initial Plan ==
+                                                         Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                                                         +- SortMergeJoin [id#76L], [id#270L], LeftOuter
+                                                            :- Sort [id#76L ASC NULLS FIRST], false, 0
+                                                            :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=587]
+                                                            :     +- InMemoryTableScan [id#76L]
+                                                            :           +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                                                            :                 +- AdaptiveSparkPlan isFinalPlan=true
+                        +- == Final Plan ==
+                           ShuffleQueryStage 1
+                           +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                              +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- AQEShuffleRead coalesced
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                          +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                             +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                   +- *(1) ColumnarToRow
+                                                      +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                        +- == Initial Plan ==
+                           Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                           +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                              +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                 +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                       +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                          +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                            +- Sort [id#270L ASC NULLS FIRST], false, 0
+                                                               +- HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                                                  +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=583]
+                                                                     +- HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                                        +- Union
+                                                                           :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                                           :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                           :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                           +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                                              +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                 +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                +- == Initial Plan ==
+                                                   Project [id#76L, dangling#276, (3.2339709663690567E-6 + (0.85 * coalesce(incoming#480, 0.0))) AS rank#515, rank#277 AS previous#516]
+                                                   +- SortMergeJoin [id#76L], [id#483L], LeftOuter
+                                                      :- Sort [id#76L ASC NULLS FIRST], false, 0
+                                                      :  +- InMemoryTableScan [id#76L, dangling#276, rank#277]
+                                                      :        +- InMemoryRelation [id#76L, dangling#276, rank#277, previous#278], StorageLevel(disk, memory, 1 replicas)
+                                                      :              +- AdaptiveSparkPlan isFinalPlan=true
+                     +- == Final Plan ==
+                        *(5) Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                        +- *(5) BroadcastHashJoin [id#76L], [id#270L], LeftOuter, BuildRight, false
+                           :- ShuffleQueryStage 2
+                           :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=617]
+                           :     +- TableCacheQueryStage 0
+                           :        +- InMemoryTableScan [id#76L]
+                           :              +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                           :                    +- AdaptiveSparkPlan isFinalPlan=true
+                           +- == Final Plan ==
+                              ShuffleQueryStage 1
+                              +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                                 +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- AQEShuffleRead coalesced
+                                       +- ShuffleQueryStage 0
+                                          +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                             +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                                +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                   +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                      +- *(1) ColumnarToRow
+                                                         +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- == Initial Plan ==
+                              Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                              +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                    +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                       +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                          +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                             +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- BroadcastQueryStage 3
+                              +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=736]
+                                 +- *(4) HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                    +- AQEShuffleRead coalesced
+                                       +- ShuffleQueryStage 1
+                                          +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=655]
+                                             +- *(3) HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                +- Union
+                                                   :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                   :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                   :     +- *(1) ColumnarToRow
+                                                   :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                      +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                         +- *(2) ColumnarToRow
+                                                            +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                     +- == Initial Plan ==
+                        Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                        +- SortMergeJoin [id#76L], [id#270L], LeftOuter
+                           :- Sort [id#76L ASC NULLS FIRST], false, 0
+                           :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=587]
+                           :     +- InMemoryTableScan [id#76L]
+                           :           +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                           :                 +- AdaptiveSparkPlan isFinalPlan=true
+                        +- == Final Plan ==
+                           ShuffleQueryStage 1
+                           +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                              +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- AQEShuffleRead coalesced
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                          +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                             +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                   +- *(1) ColumnarToRow
+                                                      +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                        +- == Initial Plan ==
+                           Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                           +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                              +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                 +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                       +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                          +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- Sort [id#270L ASC NULLS FIRST], false, 0
+                              +- HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                 +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=583]
+                                    +- HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                       +- Union
+                                          :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                          :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                          :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                          +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                             +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                      +- Sort [id#483L ASC NULLS FIRST], false, 0
+                                                         +- HashAggregate(keys=[dst#47L], functions=[sum((rank#277 * share#150))], output=[id#483L, incoming#480])
+                                                            +- Exchange hashpartitioning(dst#47L, 200), ENSURE_REQUIREMENTS, [plan_id=831]
+                                                               +- HashAggregate(keys=[dst#47L], functions=[partial_sum((rank#277 * share#150))], output=[dst#47L, sum#687])
+                                                                  +- Project [dst#47L, share#150, rank#277]
+                                                                     +- BroadcastHashJoin [src#46L], [src#452L], Inner, BuildRight, false
+                                                                        :- Filter (isnotnull(src#46L) AND isnotnull(dst#47L))
+                                                                        :  +- InMemoryTableScan [src#46L, dst#47L, share#150], [isnotnull(src#46L), isnotnull(dst#47L)]
+                                                                        :        +- InMemoryRelation [src#46L, dst#47L, share#150], StorageLevel(disk, memory, 1 replicas)
+                                                                        :              +- AdaptiveSparkPlan isFinalPlan=true
+                                       +- == Final Plan ==
+                                          ShuffleQueryStage 3
+                                          +- Exchange hashpartitioning(src#46L, 64), REPARTITION_BY_NUM, [plan_id=506]
+                                             +- *(7) Project [src#46L, dst#47L, (weight#37 / out_weight#125) AS share#150]
+                                                +- *(7) BroadcastHashJoin [src#46L], [src#134L], Inner, BuildRight, false
+                                                   :- AQEShuffleRead local
+                                                   :  +- ShuffleQueryStage 0
+                                                   :     +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=339]
+                                                   :        +- Union
+                                                   :           :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L, CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#47L, cast(shared_works#31L as double) AS weight#37]
+                                                   :           :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                   :           :     +- *(1) ColumnarToRow
+                                                   :           :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30, shared_works#31L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   :           +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#65L, cast(shared_works#58L as double) AS weight#66]
+                                                   :              +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                   :                 +- *(2) ColumnarToRow
+                                                   :                    +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57, shared_works#58L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   +- BroadcastQueryStage 2
+                                                      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=465]
+                                                         +- *(6) HashAggregate(keys=[src#134L], functions=[sum(weight#37)], output=[src#134L, out_weight#125])
+                                                            +- AQEShuffleRead coalesced
+                                                               +- ShuffleQueryStage 1
+                                                                  +- Exchange hashpartitioning(src#134L, 200), ENSURE_REQUIREMENTS, [plan_id=380]
+                                                                     +- *(5) HashAggregate(keys=[src#134L], functions=[partial_sum(weight#37)], output=[src#134L, sum#167])
+                                                                        +- Union
+                                                                           :- *(3) Project [CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#134L, cast(shared_works#130L as double) AS weight#37]
+                                                                           :  +- *(3) Filter (CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                           :     +- *(3) ColumnarToRow
+                                                                           :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#128, institution_b#129, shared_works#130L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                           +- *(4) Project [CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, cast(shared_works#133L as double) AS weight#66]
+                                                                              +- *(4) Filter (CASE WHEN NOT (regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                 +- *(4) ColumnarToRow
+                                                                                    +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#131, institution_b#132, shared_works#133L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                       +- == Initial Plan ==
+                                          Exchange hashpartitioning(src#46L, 64), REPARTITION_BY_NUM, [plan_id=262]
+                                          +- Project [src#46L, dst#47L, (weight#37 / out_weight#125) AS share#150]
+                                             +- SortMergeJoin [src#46L], [src#134L], Inner
+                                                :- Sort [src#46L ASC NULLS FIRST], false, 0
+                                                :  +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=257]
+                                                :     +- Union
+                                                :        :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L, CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#47L, cast(shared_works#31L as double) AS weight#37]
+                                                :        :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                :        :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30, shared_works#31L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                :        +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS dst#65L, cast(shared_works#58L as double) AS weight#66]
+                                                :           +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                :              +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57, shared_works#58L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                +- Sort [src#134L ASC NULLS FIRST], false, 0
+                                                   +- HashAggregate(keys=[src#134L], functions=[sum(weight#37)], output=[src#134L, out_weight#125])
+                                                      +- Exchange hashpartitioning(src#134L, 200), ENSURE_REQUIREMENTS, [plan_id=253]
+                                                         +- HashAggregate(keys=[src#134L], functions=[partial_sum(weight#37)], output=[src#134L, sum#167])
+                                                            +- Union
+                                                               :- Project [CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#134L, cast(shared_works#130L as double) AS weight#37]
+                                                               :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#128, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#129, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                               :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#128, institution_b#129, shared_works#130L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                               +- Project [CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L, cast(shared_works#133L as double) AS weight#66]
+                                                                  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#131, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#132, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#131, institution_b#132, shared_works#133L] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=826]
+                                                                           +- Project [id#76L AS src#452L, rank#277]
+                                                                              +- Filter isnotnull(id#76L)
+                                                                                 +- InMemoryTableScan [id#76L, rank#277], [isnotnull(id#76L)]
+                                                                                       +- InMemoryRelation [id#76L, dangling#276, rank#277, previous#278], StorageLevel(disk, memory, 1 replicas)
+                                                                                             +- AdaptiveSparkPlan isFinalPlan=true
+                                             +- == Final Plan ==
+                                                *(5) Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                                                +- *(5) BroadcastHashJoin [id#76L], [id#270L], LeftOuter, BuildRight, false
+                                                   :- ShuffleQueryStage 2
+                                                   :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=617]
+                                                   :     +- TableCacheQueryStage 0
+                                                   :        +- InMemoryTableScan [id#76L]
+                                                   :              +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                                                   :                    +- AdaptiveSparkPlan isFinalPlan=true
+                           +- == Final Plan ==
+                              ShuffleQueryStage 1
+                              +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                                 +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- AQEShuffleRead coalesced
+                                       +- ShuffleQueryStage 0
+                                          +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                             +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                                +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                   +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                      +- *(1) ColumnarToRow
+                                                         +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                           +- == Initial Plan ==
+                              Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                              +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                    +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                       +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                          +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                             +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   +- BroadcastQueryStage 3
+                                                      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=736]
+                                                         +- *(4) HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                                            +- AQEShuffleRead coalesced
+                                                               +- ShuffleQueryStage 1
+                                                                  +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=655]
+                                                                     +- *(3) HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                                        +- Union
+                                                                           :- *(1) Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                                           :  +- *(1) Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                           :     +- *(1) ColumnarToRow
+                                                                           :        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                           +- *(2) Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                                              +- *(2) Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                                 +- *(2) ColumnarToRow
+                                                                                    +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                             +- == Initial Plan ==
+                                                Project [id#76L, coalesce(dangling#271, true) AS dangling#276, 1.604956104450543E-5 AS rank#277, 1.604956104450543E-5 AS previous#278]
+                                                +- SortMergeJoin [id#76L], [id#270L], LeftOuter
+                                                   :- Sort [id#76L ASC NULLS FIRST], false, 0
+                                                   :  +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=587]
+                                                   :     +- InMemoryTableScan [id#76L]
+                                                   :           +- InMemoryRelation [id#76L], StorageLevel(disk, memory, 1 replicas)
+                                                   :                 +- AdaptiveSparkPlan isFinalPlan=true
+                        +- == Final Plan ==
+                           ShuffleQueryStage 1
+                           +- Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=159]
+                              +- *(2) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                 +- AQEShuffleRead coalesced
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+                                          +- *(1) HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                             +- *(1) Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                                +- *(1) Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                                   +- *(1) ColumnarToRow
+                                                      +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                        +- == Initial Plan ==
+                           Exchange hashpartitioning(id#76L, 64), REPARTITION_BY_NUM, [plan_id=86]
+                           +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                              +- Exchange hashpartitioning(id#76L, 200), ENSURE_REQUIREMENTS, [plan_id=84]
+                                 +- HashAggregate(keys=[id#76L], functions=[], output=[id#76L])
+                                    +- Project [CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS id#76L]
+                                       +- Filter CASE WHEN NOT (regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_id#72, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END
+                                          +- BatchScan lake.run_dense_001.work_author_institutions[institution_id#72] lake.run_dense_001.work_author_institutions (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                   +- Sort [id#270L ASC NULLS FIRST], false, 0
+                                                      +- HashAggregate(keys=[src#46L], functions=[], output=[id#270L, dangling#271])
+                                                         +- Exchange hashpartitioning(src#46L, 200), ENSURE_REQUIREMENTS, [plan_id=583]
+                                                            +- HashAggregate(keys=[src#46L], functions=[], output=[src#46L])
+                                                               +- Union
+                                                                  :- Project [CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#46L]
+                                                                  :  +- Filter (CASE WHEN NOT (regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#29, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#30, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                  :     +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#29, institution_b#30] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []
+                                                                  +- Project [CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint) END AS src#64L]
+                                                                     +- Filter (CASE WHEN NOT (regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_a#56, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END AND CASE WHEN NOT (regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) = ) THEN isnotnull(cast(regexp_extract(institution_b#57, ^I([1-9][0-9]{0,17})$, 1) as bigint)) ELSE false END)
+                                                                        +- BatchScan lake.run_dense_001.gold_04_collaboration[institution_a#56, institution_b#57] lake.run_dense_001.gold_04_collaboration (branch=null) [filters=, groupedBy=] RuntimeFilters: []

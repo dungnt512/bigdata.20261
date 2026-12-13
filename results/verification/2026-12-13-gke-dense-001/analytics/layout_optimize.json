@@ -1,0 +1,74 @@
+{
+ "query": "SELECT count(*) FROM {t} a JOIN {t} b ON a.work_id = b.work_id AND a.institution_id < b.institution_id WHERE a.publication_year = 2023 AND b.publication_year = 2023",
+ "runs": [
+  {
+   "table": "bench_dense_layout_none_2023_w4",
+   "phase": "before",
+   "attempt": 0,
+   "execution_s": 13.44,
+   "planning_s": 0.16828
+  },
+  {
+   "table": "bench_dense_layout_none_2023_w4",
+   "phase": "before",
+   "attempt": 1,
+   "execution_s": 8.15,
+   "planning_s": 0.17097
+  },
+  {
+   "table": "bench_dense_layout_none_2023_w4",
+   "phase": "before",
+   "attempt": 2,
+   "execution_s": 7.64,
+   "planning_s": 0.14949
+  },
+  {
+   "table": "bench_dense_layout_year_2023_w4",
+   "phase": "before",
+   "attempt": 0,
+   "execution_s": 2.14,
+   "planning_s": 0.11911000000000001
+  },
+  {
+   "table": "bench_dense_layout_year_2023_w4",
+   "phase": "before",
+   "attempt": 1,
+   "execution_s": 2.15,
+   "planning_s": 0.14455
+  },
+  {
+   "table": "bench_dense_layout_year_2023_w4",
+   "phase": "before",
+   "attempt": 2,
+   "execution_s": 1.95,
+   "planning_s": 0.07794
+  },
+  {
+   "table": "bench_dense_layout_year_2023_w4",
+   "phase": "after_optimize",
+   "attempt": 0,
+   "execution_s": 2.93,
+   "planning_s": 0.14507
+  },
+  {
+   "table": "bench_dense_layout_year_2023_w4",
+   "phase": "after_optimize",
+   "attempt": 1,
+   "execution_s": 1.81,
+   "planning_s": 0.08251
+  },
+  {
+   "table": "bench_dense_layout_year_2023_w4",
+   "phase": "after_optimize",
+   "attempt": 2,
+   "execution_s": 1.82,
+   "planning_s": 0.11638
+  }
+ ],
+ "files": {
+  "bench_dense_layout_none_2023_w4:before": "\"files\",\"records\",\"bytes\"\n\"200\",\"2742699\",\"21732664\"\n",
+  "bench_dense_layout_year_2023_w4:before": "\"files\",\"records\",\"bytes\"\n\"183\",\"2742699\",\"17401493\"\n",
+  "bench_dense_layout_year_2023_w4:after": "\"files\",\"records\",\"bytes\"\n\"183\",\"2742699\",\"17401493\"\n"
+ },
+ "optimize_output": ""
+}

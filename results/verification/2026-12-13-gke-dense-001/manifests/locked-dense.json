@@ -1,0 +1,811 @@
+{
+  "snapshot": "2026-10-14",
+  "seed": 42,
+  "selection": "seeded dense Works files (>= 2000 compressed bytes/record, >= 1000 records) + full Institutions/Topics",
+  "selection_policy": {
+    "strategy": "dense",
+    "seed": 42,
+    "works_budget_gb": 5.0,
+    "selected_works_files": 8,
+    "selected_works_bytes": 4985067594,
+    "selected_works_records": 2242636,
+    "min_bytes_per_record": 2000.0,
+    "min_records": 1000
+  },
+  "source_manifests": {
+    "works": {
+      "sha256": "d6f2fbfa85d99453f7b639fa2c92998ab8588fb55bd80172ab54c8e043e042a2",
+      "hash_encoding": "canonical-json-sorted-compact",
+      "date": "2026-10-14"
+    },
+    "institutions": {
+      "sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955",
+      "hash_encoding": "canonical-json-sorted-compact",
+      "date": "2026-10-14"
+    },
+    "topics": {
+      "sha256": "c1c3736377e7a46f744edbcc006a10519c11bafe5e6a5da3efb5303b041c889e",
+      "hash_encoding": "canonical-json-sorted-compact",
+      "date": "2026-10-14"
+    }
+  },
+  "total_compressed_bytes": 5192640299,
+  "objects": [
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-02-06/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-02-06/part_0000.gz",
+      "size": 600057,
+      "record_count": 4124,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-02-09/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-02-09/part_0000.gz",
+      "size": 593,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-02-22/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-02-22/part_0000.gz",
+      "size": 606,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-02-26/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-02-26/part_0000.gz",
+      "size": 4825,
+      "record_count": 26,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-03-08/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-03-08/part_0000.gz",
+      "size": 1888,
+      "record_count": 10,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-03-14/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-03-14/part_0000.gz",
+      "size": 3517,
+      "record_count": 18,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-03-18/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-03-18/part_0000.gz",
+      "size": 583,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-03-19/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-03-19/part_0000.gz",
+      "size": 622,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-03-28/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-03-28/part_0000.gz",
+      "size": 601,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-04-02/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-04-02/part_0000.gz",
+      "size": 15959,
+      "record_count": 136,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-04-14/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-04-14/part_0000.gz",
+      "size": 607,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-04-16/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-04-16/part_0000.gz",
+      "size": 20026,
+      "record_count": 183,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-05-05/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-05-05/part_0000.gz",
+      "size": 590,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-05-14/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-05-14/part_0000.gz",
+      "size": 20448,
+      "record_count": 157,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-06-04/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-06-04/part_0000.gz",
+      "size": 8216,
+      "record_count": 55,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-06-17/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-06-17/part_0000.gz",
+      "size": 608,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-06-25/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-06-25/part_0000.gz",
+      "size": 61282,
+      "record_count": 451,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-07-10/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-07-10/part_0000.gz",
+      "size": 2299,
+      "record_count": 10,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-07-16/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-07-16/part_0000.gz",
+      "size": 18768,
+      "record_count": 135,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-07-18/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-07-18/part_0000.gz",
+      "size": 867,
+      "record_count": 2,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-07-20/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-07-20/part_0000.gz",
+      "size": 626,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-07-22/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-07-22/part_0000.gz",
+      "size": 105332,
+      "record_count": 776,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-07-30/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-07-30/part_0000.gz",
+      "size": 2686,
+      "record_count": 13,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-07-31/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-07-31/part_0000.gz",
+      "size": 1810,
+      "record_count": 9,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-01/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-01/part_0000.gz",
+      "size": 592,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-02/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-02/part_0000.gz",
+      "size": 797,
+      "record_count": 2,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-03/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-03/part_0000.gz",
+      "size": 630,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-04/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-04/part_0000.gz",
+      "size": 627,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-05/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-05/part_0000.gz",
+      "size": 19960,
+      "record_count": 162,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-06/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-06/part_0000.gz",
+      "size": 791,
+      "record_count": 2,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-07/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-07/part_0000.gz",
+      "size": 786,
+      "record_count": 2,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-08/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-08/part_0000.gz",
+      "size": 811,
+      "record_count": 2,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-09/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-09/part_0000.gz",
+      "size": 1019,
+      "record_count": 3,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-12/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-12/part_0000.gz",
+      "size": 629,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-13/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-13/part_0000.gz",
+      "size": 1194,
+      "record_count": 2,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-14/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-14/part_0000.gz",
+      "size": 2932,
+      "record_count": 15,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-15/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-15/part_0000.gz",
+      "size": 630,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-18/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-18/part_0000.gz",
+      "size": 1217,
+      "record_count": 5,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-19/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-19/part_0000.gz",
+      "size": 1726,
+      "record_count": 6,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-20/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-20/part_0000.gz",
+      "size": 2516,
+      "record_count": 13,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-22/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-22/part_0000.gz",
+      "size": 3152,
+      "record_count": 17,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-23/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-23/part_0000.gz",
+      "size": 896,
+      "record_count": 3,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-24/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-24/part_0000.gz",
+      "size": 2475,
+      "record_count": 12,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-25/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-25/part_0000.gz",
+      "size": 1043,
+      "record_count": 4,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-26/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-26/part_0000.gz",
+      "size": 2191,
+      "record_count": 11,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-28/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-28/part_0000.gz",
+      "size": 18578,
+      "record_count": 159,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-08-31/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-08-31/part_0000.gz",
+      "size": 4849,
+      "record_count": 30,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-01/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-01/part_0000.gz",
+      "size": 1761,
+      "record_count": 8,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-04/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-04/part_0000.gz",
+      "size": 1743,
+      "record_count": 8,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-07/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-07/part_0000.gz",
+      "size": 2550,
+      "record_count": 13,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-08/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-08/part_0000.gz",
+      "size": 2096,
+      "record_count": 10,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-09/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-09/part_0000.gz",
+      "size": 1440,
+      "record_count": 5,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-10/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-10/part_0000.gz",
+      "size": 589,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-11/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-11/part_0000.gz",
+      "size": 1470,
+      "record_count": 7,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-13/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-13/part_0000.gz",
+      "size": 2428,
+      "record_count": 13,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-14/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-14/part_0000.gz",
+      "size": 610,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-17/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-17/part_0000.gz",
+      "size": 1004,
+      "record_count": 3,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-18/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-18/part_0000.gz",
+      "size": 1352,
+      "record_count": 5,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-20/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-20/part_0000.gz",
+      "size": 19044,
+      "record_count": 94,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-21/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-21/part_0000.gz",
+      "size": 632,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-22/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-22/part_0000.gz",
+      "size": 2088,
+      "record_count": 9,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-23/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-23/part_0000.gz",
+      "size": 258014,
+      "record_count": 1913,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-24/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-24/part_0000.gz",
+      "size": 91352,
+      "record_count": 662,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-25/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-25/part_0000.gz",
+      "size": 645,
+      "record_count": 1,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-26/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-26/part_0000.gz",
+      "size": 2199,
+      "record_count": 10,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-27/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-27/part_0000.gz",
+      "size": 852,
+      "record_count": 2,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-28/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-28/part_0000.gz",
+      "size": 862717,
+      "record_count": 6033,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-29/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-29/part_0000.gz",
+      "size": 1614,
+      "record_count": 7,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-09-30/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-09-30/part_0000.gz",
+      "size": 1253,
+      "record_count": 5,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-01/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-01/part_0000.gz",
+      "size": 3750,
+      "record_count": 21,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-02/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-02/part_0000.gz",
+      "size": 8918,
+      "record_count": 47,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-03/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-03/part_0000.gz",
+      "size": 2427,
+      "record_count": 11,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-04/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-04/part_0000.gz",
+      "size": 3124,
+      "record_count": 17,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-05/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-05/part_0000.gz",
+      "size": 2333,
+      "record_count": 11,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-06/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-06/part_0000.gz",
+      "size": 13995968,
+      "record_count": 19153,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-07/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-07/part_0000.gz",
+      "size": 919791,
+      "record_count": 831,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-08/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-08/part_0000.gz",
+      "size": 2420272,
+      "record_count": 3131,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-09/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-09/part_0000.gz",
+      "size": 8879276,
+      "record_count": 7753,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-10/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-10/part_0000.gz",
+      "size": 3021975,
+      "record_count": 2598,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-11/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-11/part_0000.gz",
+      "size": 1991911,
+      "record_count": 1459,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-12/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-12/part_0000.gz",
+      "size": 1242055,
+      "record_count": 910,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-13/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-13/part_0000.gz",
+      "size": 61727637,
+      "record_count": 38529,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "institutions",
+      "key": "openalex/2026-10-14/data/jsonl/institutions/updated_date=2026-10-14/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/institutions/updated_date=2026-10-14/part_0000.gz",
+      "size": 104021633,
+      "record_count": 53604,
+      "source_manifest_sha256": "aa994fad576cec4c60bf6d2f691d2d6886fea6f0b1bf2476bf03083740065955"
+    },
+    {
+      "entity": "topics",
+      "key": "openalex/2026-10-14/data/jsonl/topics/updated_date=2026-10-05/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/topics/updated_date=2026-10-05/part_0000.gz",
+      "size": 132335,
+      "record_count": 103,
+      "source_manifest_sha256": "c1c3736377e7a46f744edbcc006a10519c11bafe5e6a5da3efb5303b041c889e"
+    },
+    {
+      "entity": "topics",
+      "key": "openalex/2026-10-14/data/jsonl/topics/updated_date=2026-10-08/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/topics/updated_date=2026-10-08/part_0000.gz",
+      "size": 6816,
+      "record_count": 2,
+      "source_manifest_sha256": "c1c3736377e7a46f744edbcc006a10519c11bafe5e6a5da3efb5303b041c889e"
+    },
+    {
+      "entity": "topics",
+      "key": "openalex/2026-10-14/data/jsonl/topics/updated_date=2026-10-09/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/topics/updated_date=2026-10-09/part_0000.gz",
+      "size": 8656,
+      "record_count": 5,
+      "source_manifest_sha256": "c1c3736377e7a46f744edbcc006a10519c11bafe5e6a5da3efb5303b041c889e"
+    },
+    {
+      "entity": "topics",
+      "key": "openalex/2026-10-14/data/jsonl/topics/updated_date=2026-10-10/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/topics/updated_date=2026-10-10/part_0000.gz",
+      "size": 702,
+      "record_count": 1,
+      "source_manifest_sha256": "c1c3736377e7a46f744edbcc006a10519c11bafe5e6a5da3efb5303b041c889e"
+    },
+    {
+      "entity": "topics",
+      "key": "openalex/2026-10-14/data/jsonl/topics/updated_date=2026-10-13/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/topics/updated_date=2026-10-13/part_0000.gz",
+      "size": 36083,
+      "record_count": 30,
+      "source_manifest_sha256": "c1c3736377e7a46f744edbcc006a10519c11bafe5e6a5da3efb5303b041c889e"
+    },
+    {
+      "entity": "topics",
+      "key": "openalex/2026-10-14/data/jsonl/topics/updated_date=2026-10-14/part_0000.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/topics/updated_date=2026-10-14/part_0000.gz",
+      "size": 6946133,
+      "record_count": 4375,
+      "source_manifest_sha256": "c1c3736377e7a46f744edbcc006a10519c11bafe5e6a5da3efb5303b041c889e"
+    },
+    {
+      "entity": "works",
+      "key": "openalex/2026-10-14/data/jsonl/works/updated_date=2026-09-24/part_0001.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-09-24/part_0001.gz",
+      "size": 49976635,
+      "record_count": 23244,
+      "source_manifest_sha256": "d6f2fbfa85d99453f7b639fa2c92998ab8588fb55bd80172ab54c8e043e042a2"
+    },
+    {
+      "entity": "works",
+      "key": "openalex/2026-10-14/data/jsonl/works/updated_date=2026-09-26/part_0022.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-09-26/part_0022.gz",
+      "size": 637914315,
+      "record_count": 295299,
+      "source_manifest_sha256": "d6f2fbfa85d99453f7b639fa2c92998ab8588fb55bd80172ab54c8e043e042a2"
+    },
+    {
+      "entity": "works",
+      "key": "openalex/2026-10-14/data/jsonl/works/updated_date=2026-09-27/part_0009.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-09-27/part_0009.gz",
+      "size": 578435296,
+      "record_count": 266014,
+      "source_manifest_sha256": "d6f2fbfa85d99453f7b639fa2c92998ab8588fb55bd80172ab54c8e043e042a2"
+    },
+    {
+      "entity": "works",
+      "key": "openalex/2026-10-14/data/jsonl/works/updated_date=2026-10-02/part_0006.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-02/part_0006.gz",
+      "size": 473778053,
+      "record_count": 220539,
+      "source_manifest_sha256": "d6f2fbfa85d99453f7b639fa2c92998ab8588fb55bd80172ab54c8e043e042a2"
+    },
+    {
+      "entity": "works",
+      "key": "openalex/2026-10-14/data/jsonl/works/updated_date=2026-10-08/part_0011.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-08/part_0011.gz",
+      "size": 922991532,
+      "record_count": 337834,
+      "source_manifest_sha256": "d6f2fbfa85d99453f7b639fa2c92998ab8588fb55bd80172ab54c8e043e042a2"
+    },
+    {
+      "entity": "works",
+      "key": "openalex/2026-10-14/data/jsonl/works/updated_date=2026-10-13/part_0023.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-13/part_0023.gz",
+      "size": 787885660,
+      "record_count": 383738,
+      "source_manifest_sha256": "d6f2fbfa85d99453f7b639fa2c92998ab8588fb55bd80172ab54c8e043e042a2"
+    },
+    {
+      "entity": "works",
+      "key": "openalex/2026-10-14/data/jsonl/works/updated_date=2026-10-14/part_0022.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-14/part_0022.gz",
+      "size": 681196376,
+      "record_count": 315968,
+      "source_manifest_sha256": "d6f2fbfa85d99453f7b639fa2c92998ab8588fb55bd80172ab54c8e043e042a2"
+    },
+    {
+      "entity": "works",
+      "key": "openalex/2026-10-14/data/jsonl/works/updated_date=2026-10-14/part_0122.gz",
+      "url": "https://openalex.s3.amazonaws.com/data/jsonl/works/updated_date=2026-10-14/part_0122.gz",
+      "size": 852889727,
+      "record_count": 400000,
+      "source_manifest_sha256": "d6f2fbfa85d99453f7b639fa2c92998ab8588fb55bd80172ab54c8e043e042a2"
+    }
+  ]
+}

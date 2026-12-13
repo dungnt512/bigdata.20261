@@ -1,0 +1,39 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(5) HashAggregate(keys=[country_code#339, publication_year#334], functions=[count(1)], output=[country_code#339, publication_year#334, count#372L])
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange hashpartitioning(country_code#339, publication_year#334, 16), ENSURE_REQUIREMENTS, [plan_id=760]
+            +- *(4) HashAggregate(keys=[country_code#339, publication_year#334], functions=[partial_count(1)], output=[country_code#339, publication_year#334, count#385L])
+               +- *(4) Project [publication_year#334, country_code#339]
+                  +- *(4) BroadcastHashJoin [institution_id#330], [institution_id#337], Inner, BuildRight, false
+                     :- *(4) Project [institution_id#330, publication_year#334]
+                     :  +- *(4) SortMergeJoin [work_id#329], [work_id#333], Inner
+                     :     :- *(2) Sort [work_id#329 ASC NULLS FIRST], false, 0
+                     :     :  +- *(2) Filter isnotnull(institution_id#330)
+                     :     :     +- *(2) ColumnarToRow
+                     :     :        +- BatchScan lake.run_dense_001.tune_tune_country_bucketed_aff[work_id#329, institution_id#330] lake.run_dense_001.tune_tune_country_bucketed_aff (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=work_id_bucket] RuntimeFilters: []
+                     :     +- *(3) Sort [work_id#333 ASC NULLS FIRST], false, 0
+                     :        +- *(3) ColumnarToRow
+                     :           +- BatchScan lake.run_dense_001.tune_tune_country_bucketed_works[work_id#333, publication_year#334] lake.run_dense_001.tune_tune_country_bucketed_works (branch=null) [filters=work_id IS NOT NULL, groupedBy=work_id_bucket] RuntimeFilters: []
+                     +- BroadcastQueryStage 0
+                        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=665]
+                           +- *(1) Filter isnotnull(institution_id#337)
+                              +- *(1) ColumnarToRow
+                                 +- BatchScan lake.run_dense_001.institutions[institution_id#337, country_code#339] lake.run_dense_001.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[country_code#339, publication_year#334], functions=[count(1)], output=[country_code#339, publication_year#334, count#372L])
+   +- Exchange hashpartitioning(country_code#339, publication_year#334, 16), ENSURE_REQUIREMENTS, [plan_id=635]
+      +- HashAggregate(keys=[country_code#339, publication_year#334], functions=[partial_count(1)], output=[country_code#339, publication_year#334, count#385L])
+         +- Project [publication_year#334, country_code#339]
+            +- BroadcastHashJoin [institution_id#330], [institution_id#337], Inner, BuildRight, false
+               :- Project [institution_id#330, publication_year#334]
+               :  +- SortMergeJoin [work_id#329], [work_id#333], Inner
+               :     :- Sort [work_id#329 ASC NULLS FIRST], false, 0
+               :     :  +- Filter isnotnull(institution_id#330)
+               :     :     +- BatchScan lake.run_dense_001.tune_tune_country_bucketed_aff[work_id#329, institution_id#330] lake.run_dense_001.tune_tune_country_bucketed_aff (branch=null) [filters=work_id IS NOT NULL, institution_id IS NOT NULL, groupedBy=work_id_bucket] RuntimeFilters: []
+               :     +- Sort [work_id#333 ASC NULLS FIRST], false, 0
+               :        +- BatchScan lake.run_dense_001.tune_tune_country_bucketed_works[work_id#333, publication_year#334] lake.run_dense_001.tune_tune_country_bucketed_works (branch=null) [filters=work_id IS NOT NULL, groupedBy=work_id_bucket] RuntimeFilters: []
+               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=630]
+                  +- Filter isnotnull(institution_id#337)
+                     +- BatchScan lake.run_dense_001.institutions[institution_id#337, country_code#339] lake.run_dense_001.institutions (branch=null) [filters=institution_id IS NOT NULL, groupedBy=] RuntimeFilters: []

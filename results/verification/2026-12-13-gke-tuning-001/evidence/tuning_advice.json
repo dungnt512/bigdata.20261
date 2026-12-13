@@ -1,0 +1,75 @@
+{
+ "country": {
+  "decisions": [
+   {
+    "join": "work_author_institutions x works on work_id",
+    "key": "work_id",
+    "strategy": "shuffle",
+    "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+   },
+   {
+    "join": "work_author_institutions x institutions on institution_id",
+    "key": "institution_id",
+    "strategy": "broadcast",
+    "broadcast": "institutions",
+    "reason": "institutions has 62,280 rows and 1.1 MB on disk (limits 1,000,000 rows, 64 MB): send it to every executor and skip one shuffle"
+   }
+  ],
+  "sql_conf": {
+   "spark.sql.adaptive.enabled": "true",
+   "spark.sql.adaptive.coalescePartitions.enabled": "true",
+   "spark.sql.adaptive.skewJoin.enabled": "true",
+   "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+   "spark.sql.shuffle.partitions": "16",
+   "spark.sql.autoBroadcastJoinThreshold": "-1"
+  },
+  "launch_conf": {
+   "spark.locality.wait": "0"
+  },
+  "reasons": [
+   "16 initial shuffle partitions for 159 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+   "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+   "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting",
+   "work_author_institutions, institutions has fewer files than the 4 executor slots: one task would hold most of the shuffle output and delay scheduling would keep the next stage on it"
+  ],
+  "slots": 4,
+  "input_bytes": 166732197,
+  "hot_key_share": 0.04919241958377496
+ },
+ "collaboration": {
+  "decisions": [
+   {
+    "join": "work_author_institutions x works on work_id",
+    "key": "work_id",
+    "strategy": "shuffle",
+    "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+   },
+   {
+    "join": "work_author_institutions x work_author_institutions on work_id",
+    "key": "work_id",
+    "strategy": "shuffle",
+    "reason": "both sides exceed the broadcast limits (1,000,000 rows, 64 MB) and are not co-bucketed: shuffle both sides, AQE merges small partitions"
+   }
+  ],
+  "sql_conf": {
+   "spark.sql.adaptive.enabled": "true",
+   "spark.sql.adaptive.coalescePartitions.enabled": "true",
+   "spark.sql.adaptive.skewJoin.enabled": "true",
+   "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864",
+   "spark.sql.shuffle.partitions": "16",
+   "spark.sql.autoBroadcastJoinThreshold": "-1"
+  },
+  "launch_conf": {
+   "spark.locality.wait": "0"
+  },
+  "reasons": [
+   "16 initial shuffle partitions for 158 MB of input on 4 executor slots (at least 4 per slot, about 64 MB each); AQE merges small ones",
+   "automatic broadcast off: only the joins chosen above are broadcast, through join hints",
+   "hottest key holds 4.9% of the input (below 25%): AQE skew handling is enough, no salting",
+   "work_author_institutions has fewer files than the 4 executor slots: one task would hold most of the shuffle output and delay scheduling would keep the next stage on it"
+  ],
+  "slots": 4,
+  "input_bytes": 165577009,
+  "hot_key_share": 0.04919241958377496
+ }
+}

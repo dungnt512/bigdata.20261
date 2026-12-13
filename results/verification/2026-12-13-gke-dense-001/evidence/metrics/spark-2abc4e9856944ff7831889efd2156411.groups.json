@@ -1,0 +1,233 @@
+[
+ {
+  "job_group": "REWRITE-DATA-FILES-1",
+  "task_attempts": 1,
+  "task_max_median": 1.0,
+  "task_duration_median_ms": 882,
+  "task_duration_max_ms": 882,
+  "shuffle_remote_read_bytes": 0,
+  "shuffle_local_read_bytes": 0,
+  "shuffle_write_bytes": 0,
+  "input_bytes": 543830,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 0,
+  "peak_task_execution_memory": 0,
+  "stages": {
+   "254": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ },
+ {
+  "job_group": "REWRITE-DATA-FILES-2",
+  "task_attempts": 1,
+  "task_max_median": 1.0,
+  "task_duration_median_ms": 1061,
+  "task_duration_max_ms": 1061,
+  "shuffle_remote_read_bytes": 0,
+  "shuffle_local_read_bytes": 0,
+  "shuffle_write_bytes": 0,
+  "input_bytes": 2516344,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 0,
+  "peak_task_execution_memory": 0,
+  "stages": {
+   "267": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ },
+ {
+  "job_group": "REWRITE-DATA-FILES-3",
+  "task_attempts": 1,
+  "task_max_median": 1.0,
+  "task_duration_median_ms": 6867,
+  "task_duration_max_ms": 6867,
+  "shuffle_remote_read_bytes": 0,
+  "shuffle_local_read_bytes": 0,
+  "shuffle_write_bytes": 0,
+  "input_bytes": 13000230,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 0,
+  "peak_task_execution_memory": 0,
+  "stages": {
+   "274": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ },
+ {
+  "job_group": "REWRITE-DATA-FILES-4",
+  "task_attempts": 1,
+  "task_max_median": 1.0,
+  "task_duration_median_ms": 219,
+  "task_duration_max_ms": 219,
+  "shuffle_remote_read_bytes": 0,
+  "shuffle_local_read_bytes": 0,
+  "shuffle_write_bytes": 0,
+  "input_bytes": 16870,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 0,
+  "peak_task_execution_memory": 0,
+  "stages": {
+   "287": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ },
+ {
+  "job_group": "REWRITE-DATA-FILES-5",
+  "task_attempts": 1,
+  "task_max_median": 1.0,
+  "task_duration_median_ms": 337,
+  "task_duration_max_ms": 337,
+  "shuffle_remote_read_bytes": 0,
+  "shuffle_local_read_bytes": 0,
+  "shuffle_write_bytes": 0,
+  "input_bytes": 225702,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 0,
+  "peak_task_execution_memory": 0,
+  "stages": {
+   "294": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ },
+ {
+  "job_group": "REWRITE-DATA-FILES-6",
+  "task_attempts": 1,
+  "task_max_median": 1.0,
+  "task_duration_median_ms": 3422,
+  "task_duration_max_ms": 3422,
+  "shuffle_remote_read_bytes": 0,
+  "shuffle_local_read_bytes": 0,
+  "shuffle_write_bytes": 0,
+  "input_bytes": 1666929,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 0,
+  "peak_task_execution_memory": 0,
+  "stages": {
+   "307": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ },
+ {
+  "job_group": "REWRITE-DATA-FILES-7",
+  "task_attempts": 1,
+  "task_max_median": 1.0,
+  "task_duration_median_ms": 3219,
+  "task_duration_max_ms": 3219,
+  "shuffle_remote_read_bytes": 0,
+  "shuffle_local_read_bytes": 0,
+  "shuffle_write_bytes": 0,
+  "input_bytes": 441219,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 0,
+  "peak_task_execution_memory": 0,
+  "stages": {
+   "314": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ },
+ {
+  "job_group": "REWRITE-DATA-FILES-8",
+  "task_attempts": 1,
+  "task_max_median": 1.0,
+  "task_duration_median_ms": 17706,
+  "task_duration_max_ms": 17706,
+  "shuffle_remote_read_bytes": 0,
+  "shuffle_local_read_bytes": 0,
+  "shuffle_write_bytes": 0,
+  "input_bytes": 64791890,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 0,
+  "peak_task_execution_memory": 0,
+  "stages": {
+   "321": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ },
+ {
+  "job_group": "REWRITE-DATA-FILES-9",
+  "task_attempts": 1,
+  "task_max_median": 1.0,
+  "task_duration_median_ms": 14174,
+  "task_duration_max_ms": 14174,
+  "shuffle_remote_read_bytes": 0,
+  "shuffle_local_read_bytes": 0,
+  "shuffle_write_bytes": 0,
+  "input_bytes": 60637743,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 0,
+  "peak_task_execution_memory": 0,
+  "stages": {
+   "328": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ },
+ {
+  "job_group": "REWRITE-DATA-FILES-10",
+  "task_attempts": 2,
+  "task_max_median": 1.3334160689021817,
+  "task_duration_median_ms": 20144.5,
+  "task_duration_max_ms": 26861,
+  "shuffle_remote_read_bytes": 0,
+  "shuffle_local_read_bytes": 0,
+  "shuffle_write_bytes": 0,
+  "input_bytes": 196756813,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 0,
+  "peak_task_execution_memory": 0,
+  "stages": {
+   "335": {
+    "task_attempts": 2,
+    "max_median": 1.3334160689021817
+   }
+  }
+ },
+ {
+  "job_group": "REWRITE-DATA-FILES-11",
+  "task_attempts": 1,
+  "task_max_median": 1.0,
+  "task_duration_median_ms": 10258,
+  "task_duration_max_ms": 10258,
+  "shuffle_remote_read_bytes": 0,
+  "shuffle_local_read_bytes": 0,
+  "shuffle_write_bytes": 0,
+  "input_bytes": 32008498,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 0,
+  "peak_task_execution_memory": 0,
+  "stages": {
+   "342": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ }
+]

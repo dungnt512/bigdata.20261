@@ -1,0 +1,221 @@
+[
+ {
+  "job_group": "tune_country_auto_0",
+  "task_attempts": 96,
+  "task_max_median": 74.35261707988981,
+  "task_duration_median_ms": 181.5,
+  "task_duration_max_ms": 13495,
+  "shuffle_remote_read_bytes": 111749302,
+  "shuffle_local_read_bytes": 37779935,
+  "shuffle_write_bytes": 149529237,
+  "input_bytes": 30411986,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 149529237,
+  "peak_task_execution_memory": 335544272,
+  "stages": {
+   "32": {
+    "task_attempts": 4,
+    "max_median": 1.0740430287789886
+   },
+   "33": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "34": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "35": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "36": {
+    "task_attempts": 5,
+    "max_median": 1.0587721850450975
+   },
+   "37": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "38": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "39": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "40": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "41": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "28": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "29": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "30": {
+    "task_attempts": 84,
+    "max_median": 3.5042735042735043
+   },
+   "31": {
+    "task_attempts": 0,
+    "max_median": null
+   }
+  }
+ },
+ {
+  "job_group": "tune_country_auto_1",
+  "task_attempts": 96,
+  "task_max_median": 49.51456310679612,
+  "task_duration_median_ms": 154.5,
+  "task_duration_max_ms": 7650,
+  "shuffle_remote_read_bytes": 111152876,
+  "shuffle_local_read_bytes": 38372092,
+  "shuffle_write_bytes": 149524968,
+  "input_bytes": 30411986,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 149524968,
+  "peak_task_execution_memory": 335544272,
+  "stages": {
+   "42": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "43": {
+    "task_attempts": 84,
+    "max_median": 2.698305084745763
+   },
+   "44": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "45": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "46": {
+    "task_attempts": 4,
+    "max_median": 1.6455486542443065
+   },
+   "47": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "48": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "49": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "50": {
+    "task_attempts": 5,
+    "max_median": 1.291981845688351
+   },
+   "51": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "52": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "53": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "54": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "55": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   }
+  }
+ },
+ {
+  "job_group": "tune_country_auto_2",
+  "task_attempts": 96,
+  "task_max_median": 52.61776061776062,
+  "task_duration_median_ms": 129.5,
+  "task_duration_max_ms": 6814,
+  "shuffle_remote_read_bytes": 113143496,
+  "shuffle_local_read_bytes": 36381590,
+  "shuffle_write_bytes": 149525086,
+  "input_bytes": 30411986,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 149525086,
+  "peak_task_execution_memory": 335544272,
+  "stages": {
+   "64": {
+    "task_attempts": 5,
+    "max_median": 1.2870556673373574
+   },
+   "65": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "66": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "67": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "68": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "69": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "56": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "57": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "58": {
+    "task_attempts": 84,
+    "max_median": 2.4193548387096775
+   },
+   "59": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "60": {
+    "task_attempts": 4,
+    "max_median": 1.245593419506463
+   },
+   "61": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "62": {
+    "task_attempts": 0,
+    "max_median": null
+   },
+   "63": {
+    "task_attempts": 0,
+    "max_median": null
+   }
+  }
+ }
+]

@@ -1,0 +1,137 @@
+[
+ {
+  "job_group": "dense_country_salt_w4_0",
+  "task_attempts": 886,
+  "task_max_median": 167.41935483870967,
+  "task_duration_median_ms": 93.0,
+  "task_duration_max_ms": 15570,
+  "shuffle_remote_read_bytes": 46997869,
+  "shuffle_local_read_bytes": 167668477,
+  "shuffle_write_bytes": 214666346,
+  "input_bytes": 30411986,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 214666346,
+  "peak_task_execution_memory": 335544272,
+  "stages": {
+   "18": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "19": {
+    "task_attempts": 200,
+    "max_median": 4.026666666666666
+   },
+   "20": {
+    "task_attempts": 84,
+    "max_median": 2.5170068027210886
+   },
+   "21": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "22": {
+    "task_attempts": 200,
+    "max_median": 11.045801526717558
+   },
+   "23": {
+    "task_attempts": 200,
+    "max_median": 19.144329896907216
+   },
+   "24": {
+    "task_attempts": 200,
+    "max_median": 9.714285714285714
+   }
+  }
+ },
+ {
+  "job_group": "dense_country_salt_w4_1",
+  "task_attempts": 886,
+  "task_max_median": 164.84,
+  "task_duration_median_ms": 75.0,
+  "task_duration_max_ms": 12363,
+  "shuffle_remote_read_bytes": 45537526,
+  "shuffle_local_read_bytes": 169128934,
+  "shuffle_write_bytes": 214666460,
+  "input_bytes": 30411986,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 214666460,
+  "peak_task_execution_memory": 335544272,
+  "stages": {
+   "25": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "26": {
+    "task_attempts": 84,
+    "max_median": 2.7404844290657437
+   },
+   "27": {
+    "task_attempts": 200,
+    "max_median": 2.566666666666667
+   },
+   "28": {
+    "task_attempts": 200,
+    "max_median": 7.414893617021277
+   },
+   "29": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "30": {
+    "task_attempts": 200,
+    "max_median": 8.7012987012987
+   },
+   "31": {
+    "task_attempts": 200,
+    "max_median": 7.416666666666667
+   }
+  }
+ },
+ {
+  "job_group": "dense_country_salt_w4_2",
+  "task_attempts": 886,
+  "task_max_median": 213.83823529411765,
+  "task_duration_median_ms": 68.0,
+  "task_duration_max_ms": 14541,
+  "shuffle_remote_read_bytes": 41854627,
+  "shuffle_local_read_bytes": 172811786,
+  "shuffle_write_bytes": 214666413,
+  "input_bytes": 30411986,
+  "disk_spill": 0,
+  "memory_spill": 0,
+  "shuffle_read_bytes": 214666413,
+  "peak_task_execution_memory": 335544272,
+  "stages": {
+   "32": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "33": {
+    "task_attempts": 200,
+    "max_median": 20.85981308411215
+   },
+   "34": {
+    "task_attempts": 84,
+    "max_median": 1.970260223048327
+   },
+   "35": {
+    "task_attempts": 200,
+    "max_median": 4.230769230769231
+   },
+   "36": {
+    "task_attempts": 1,
+    "max_median": 1.0
+   },
+   "37": {
+    "task_attempts": 200,
+    "max_median": 7.579710144927536
+   },
+   "38": {
+    "task_attempts": 200,
+    "max_median": 5.454545454545454
+   }
+  }
+ }
+]
