@@ -28,3 +28,23 @@ docker run --rm -e RUN_SPARK_TESTS=1 -e SPARK_LOCAL_IP=127.0.0.1 scientific-lake
 - [Google Cloud: dự toán và hướng dẫn từng bước](docs/google-cloud.md)
 - [Xử lý review: ingestion OpenAlex thật và join lớn × lớn](docs/review-resolution.md)
 - [Kế hoạch gốc](docs/superpowers/plans/2026-11-24-scientific-knowledge-lake.md)
+
+## Cập nhật 2026-12-13: subset dense, phân tích đồ thị, dashboard mới
+
+Lần chạy `run_dense_001` trên GKE (snapshot 2026-10-14): 2.242.636 công trình, 62.307 tổ chức, 6.782.048 cặp hợp tác, 33,5 triệu cạnh trích dẫn. Bằng chứng nằm trong [results/verification/2026-12-13-gke-dense-001](results/verification/2026-12-13-gke-dense-001) (`summary.json`, `evidence/`, `analytics/`, `dashboard/`, `logs/`, `runner.jsonl`).
+
+- **Chọn subset dense**: `python -m ingest.lock --strategy dense --works-gb 5 --max-total-gb 6 --seed 42` chọn tệp Works có từ 2.000 byte nén/bản ghi và từ 1.000 bản ghi trở lên, chỉ dựa trên manifest. `python -m ingest.profile` phân tầng snapshot và thăm dò bằng HTTP Range.
+- **Pipeline**: không cache dòng JSON gốc của bản ghi hợp lệ; gọi Iceberg `rewrite_data_files` trước khi công bố (`--compact-target-mb`, mặc định 128) và đối chiếu số dòng.
+- **Đồ thị**: `analytics/graph.py` tính PageRank hợp tác tổ chức và PageRank trích dẫn (`--citation-scope open|induced`) với ba chế độ checkpoint (`none|local|reliable`). Job ghi các bảng `graph_*` và sổ `lake.control.derived`.
+- **Dashboard**: `analytics/dashboard.json` và `infra/dashboard.py` dựng 15 biểu đồ (KPI, bản đồ, mạng hợp tác, heatmap, bảng) cho mọi schema đã công bố.
+- **Hạ tầng**:
+  - `cloudbuild.yaml` dựng image, chạy kiểm thử rồi đẩy image bằng Cloud Build.
+  - `infra/source_version.py` sinh digest mã nguồn.
+  - `infra/code_configmap.py` gắn mã nguồn qua ConfigMap khi không đẩy được image.
+  - `infra/gke_jobs.py` sinh manifest Job; `--extra-conf` truyền các tham số thí nghiệm như `spark.locality.wait=0`.
+  - `infra/launch.py` nhận thêm `SPARK_EXECUTOR_CORES`, `SPARK_DRIVER_MEMORY`, `SPARK_EXTRA_CONF`.
+- **Kết quả thí nghiệm chính**:
+  - Join: AQE nhanh hơn 60% so với SMJ.
+  - Lineage: không checkpoint thì 8 vòng PageRank mất 1.004 s, so với khoảng 110 s khi có checkpoint.
+  - Chịu lỗi: checkpoint `reliable` sống sót khi mất executor, còn `local` thì thất bại.
+  - Scale-out: 4 worker chậm hơn 2 worker vì delay scheduling dồn task vào một executor; đặt `spark.locality.wait=0` thì speedup ở 4 worker đạt 3,58×.

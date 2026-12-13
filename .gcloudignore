@@ -1,0 +1,15 @@
+# Source uploaded by `gcloud builds submit`: same exclusions as .dockerignore.
+# Never upload credentials, local data, evidence or virtual environments.
+.gcloudignore
+.git
+.venv
+.tools
+.cache
+__pycache__/
+data/
+results/
+artifacts/
+.env
+*.secret
+*.pdf
+*.pyc

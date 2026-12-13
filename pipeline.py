@@ -52,7 +52,10 @@ def prepare(spark, paths, entity, ns):
     if entity == "works":
         reason = (reason.when(~F.col("r.publication_year").between(1000, 2100), "invalid_publication_year")
                   .when(F.col("r.cited_by_count") < 0, "negative_citations"))
-    parsed = parsed.withColumn("reason", reason).cache()
+    # Only quarantined rows need their raw line again; dropping it for valid rows
+    # roughly halves the cached bytes that spill to executor disks on large inputs.
+    parsed = (parsed.withColumn("reason", reason)
+              .withColumn("raw_json", F.when(F.col("reason").isNotNull(), F.col("raw_json"))).cache())
     total = parsed.count()
     bad = parsed.where("reason IS NOT NULL")
     rejected = bad.count()
@@ -95,8 +98,42 @@ def work_tables(frame):
             "work_references": refs.where("referenced_work_id IS NOT NULL").distinct()}
 
 
+def file_stats(spark, table):
+    """Data-file count, bytes and rows from Iceberg metadata; no data scan."""
+    row = spark.sql(f"""SELECT COUNT(*) AS files, COALESCE(SUM(file_size_in_bytes), 0) AS bytes,
+                        COALESCE(SUM(record_count), 0) AS records FROM {table}.files""").first()
+    return {"files": row.files, "bytes": row.bytes, "records": row.records}
+
+
+def compact(spark, ns, names, target_mb):
+    """Bin-pack small data files (Iceberg rewrite_data_files) before publication.
+
+    The commit is atomic: a failed rewrite leaves the table unchanged, so errors
+    are recorded and publication continues. Row counts must not change.
+    """
+    target = int(target_mb) * 1024 * 1024
+    stats = {}
+    for name in names:
+        table = ns + "." + name
+        before = file_stats(spark, table)
+        entry = {"before": before}
+        try:
+            result = spark.sql(f"""CALL lake.system.rewrite_data_files(table => '{ns.split('.', 1)[1]}.{name}',
+                                   options => map('target-file-size-bytes', '{target}', 'min-input-files', '2'))""").first()
+            entry["rewritten_files"], entry["added_files"] = result.rewritten_data_files_count, result.added_data_files_count
+        except Exception as exc:  # noqa: BLE001 - table is unchanged when the rewrite does not commit
+            entry["error"] = type(exc).__name__ + ": " + str(exc)[:300]
+        entry["after"] = file_stats(spark, table)
+        if entry["after"]["records"] != before["records"]:
+            raise ValueError("Compaction changed row count: " + table)
+        stats[name] = entry
+    return {"target_file_mb": int(target_mb), "tables": stats,
+            "files_before": sum(s["before"]["files"] for s in stats.values()),
+            "files_after": sum(s["after"]["files"] for s in stats.values())}
+
+
 def pipeline(spark, manifest, run_id, code_version, max_reject=0.01, min_coverage=0.99,
-             sql_dir="analytics/sql"):
+             sql_dir="analytics/sql", compact_target_mb=128):
     ns = namespace(run_id)
     canonical = json.dumps(manifest, sort_keys=True, separators=(",", ":"))
     if not manifest.get("snapshot") or not manifest.get("objects"):
@@ -183,6 +220,11 @@ def pipeline(spark, manifest, run_id, code_version, max_reject=0.01, min_coverag
                                      "collaboration_pairs": [expected_pairs, actual_pairs]}
         report["gold_mismatches"] = sum(a != b for a, b in report["gold_validation"].values())
     failures = gate(report, max_reject, min_coverage)
+    if not failures and compact_target_mb:
+        # Shuffle writes leave ~spark.sql.shuffle.partitions small files per table.
+        names = sorted(t.tableName for t in spark.sql(f"SHOW TABLES IN {ns}").collect()
+                       if not t.isTemporary and not t.tableName.startswith("quarantine_"))
+        report["compaction"] = compact(spark, ns, names, compact_target_mb)
     report["failures"] = failures
     report["status"] = "rejected" if failures else "published"
     # Persist diagnostics before refusing publication.
@@ -213,11 +255,16 @@ def main():
     parser.add_argument("--code-version", required=True)
     parser.add_argument("--max-reject", type=float, default=0.01)
     parser.add_argument("--min-coverage", type=float, default=0.99)
+    parser.add_argument("--compact-target-mb", type=int, default=128,
+                        help="Bin-pack data files to this size before publication; 0 disables")
     args = parser.parse_args()
+    if args.compact_target_mb < 0:
+        raise ValueError("--compact-target-mb must be >= 0")
     spark = SparkSession.builder.appName("openalex-pipeline").getOrCreate()
     try:
         report = pipeline(spark, json.loads(Path(args.manifest).read_text(encoding="utf-8")),
-                          args.run_id, args.code_version, args.max_reject, args.min_coverage)
+                          args.run_id, args.code_version, args.max_reject, args.min_coverage,
+                          compact_target_mb=args.compact_target_mb)
         print(json.dumps(report, indent=2))
     finally:
         spark.stop()

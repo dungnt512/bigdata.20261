@@ -1,12 +1,94 @@
 {
   "title": "Scientific Knowledge Lake",
-  "datasets": [
-    {"table": "gold_01_publications", "title": "Công bố theo năm và chủ đề", "suggested_viz": "Bar: năm, SUM(publications), nhóm primary_topic_id"},
-    {"table": "gold_02_citations", "title": "Phân bố trích dẫn theo năm", "suggested_viz": "Bar: citation_band, SUM(works), lọc publication_year"},
-    {"table": "gold_06_topic_growth", "title": "Tăng trưởng chủ đề", "suggested_viz": "Table: n, previous_n, growth; sắp xếp growth giảm dần"},
-    {"table": "gold_07_country_field", "title": "Sản lượng quốc gia và lĩnh vực", "suggested_viz": "Bar: country_code, SUM(publications), lọc field_name và năm"},
-    {"table": "gold_04_collaboration", "title": "Mạng hợp tác tổ chức", "suggested_viz": "Table hoặc heatmap: institution_a, institution_b, shared_works"},
-    {"table": "gold_05_oa", "title": "Xu hướng Open Access", "suggested_viz": "Line: publication_year, oa_share_known; không cộng các tỷ lệ"},
-    {"table": "gold_08_international", "title": "Hợp tác quốc tế", "suggested_viz": "Bar: publication_year, internationally_collaborative_works"}
+  "version": 2,
+  "intro": "Dữ liệu: OpenAlex snapshot, một schema đã qua cổng DQ và được publish. Mọi biểu đồ đọc Gold/graph table của đúng schema này qua Trino. Các biểu đồ mạng chỉ xuất hiện khi job analytics/graph.py đã chạy với --write.",
+  "datasets": {
+    "publications": {"table": "gold_01_publications"},
+    "citations": {"table": "gold_02_citations"},
+    "collaboration": {"table": "gold_04_collaboration"},
+    "oa": {"table": "gold_05_oa"},
+    "country_field": {"table": "gold_07_country_field"},
+    "international": {"table": "gold_08_international"},
+    "top_countries": {
+      "name": "v_top_countries", "requires": ["gold_07_country_field"],
+      "sql": "SELECT country_code, SUM(publications) AS publications FROM gold_07_country_field GROUP BY country_code ORDER BY 2 DESC LIMIT 20"
+    },
+    "topic_growth": {
+      "name": "v_topic_growth", "requires": ["gold_06_topic_growth", "topics"],
+      "sql": "SELECT g.publication_year, t.display_name AS topic, t.field_name, g.previous_n, g.n, g.growth FROM gold_06_topic_growth g JOIN topics t ON g.primary_topic_id = t.topic_id"
+    },
+    "institution_rank": {"table": "graph_institution_rank"},
+    "top_links": {"table": "graph_top_links"},
+    "country_links": {"table": "graph_country_links"},
+    "citation_rank": {"table": "graph_citation_rank"}
+  },
+  "rows": [
+    {"height": 22, "charts": [
+      {"title": "Công trình có năm xuất bản", "dataset": "publications", "viz_type": "big_number_total", "width": 3,
+       "params": {"metric": {"sql": "SUM(publications)", "label": "Công trình"}, "subheader": "công trình trong schema", "y_axis_format": "SMART_NUMBER"}},
+      {"title": "Tỷ lệ Open Access", "dataset": "oa", "viz_type": "big_number_total", "width": 3,
+       "params": {"metric": {"sql": "CAST(SUM(oa_works) AS DOUBLE) / NULLIF(SUM(known_oa_works), 0)", "label": "Tỷ lệ OA"}, "subheader": "trên công trình biết trạng thái OA", "y_axis_format": ".1%"}},
+      {"title": "Cặp tổ chức hợp tác", "dataset": "collaboration", "viz_type": "big_number_total", "width": 3,
+       "params": {"metric": {"sql": "COUNT(*)", "label": "Cặp tổ chức"}, "subheader": "cặp có ít nhất một công trình chung", "y_axis_format": "SMART_NUMBER"}},
+      {"title": "Tổ chức trong mạng hợp tác", "dataset": "institution_rank", "viz_type": "big_number_total", "width": 3,
+       "params": {"metric": {"sql": "COUNT(*)", "label": "Tổ chức"}, "subheader": "nút của đồ thị PageRank", "y_axis_format": "SMART_NUMBER"}}
+    ]},
+    {"height": 50, "charts": [
+      {"title": "Công trình theo năm xuất bản (từ 1990)", "dataset": "publications", "viz_type": "echarts_timeseries_bar", "width": 6,
+       "filters": ["publication_year >= 1990"],
+       "params": {"x_axis": "publication_year", "metrics": [{"sql": "SUM(publications)", "label": "Công trình"}],
+                  "x_axis_sort": "publication_year", "x_axis_sort_asc": true, "x_axis_title": "Năm"}},
+      {"title": "Tỷ lệ Open Access theo năm (từ 1990)", "dataset": "oa", "viz_type": "echarts_timeseries_line", "width": 6,
+       "filters": ["publication_year >= 1990"],
+       "params": {"x_axis": "publication_year", "metrics": [{"sql": "CAST(SUM(oa_works) AS DOUBLE) / NULLIF(SUM(known_oa_works), 0)", "label": "Tỷ lệ OA"}],
+                  "y_axis_format": ".0%", "x_axis_sort": "publication_year", "x_axis_sort_asc": true, "x_axis_title": "Năm"}}
+    ]},
+    {"height": 60, "charts": [
+      {"title": "Sản lượng theo quốc gia (đếm đầy đủ)", "dataset": "country_field", "viz_type": "world_map", "width": 7,
+       "params": {"entity": "country_code", "country_fieldtype": "cca2", "metric": {"sql": "SUM(publications)", "label": "Công trình"},
+                  "show_bubbles": false, "color_by": "metric", "linear_color_scheme": "dark_blue", "sort_by_metric": true,
+                  "row_limit": 300, "max_bubble_size": "25", "time_range": "No filter"}},
+      {"title": "20 quốc gia nhiều công trình nhất", "dataset": "top_countries", "viz_type": "echarts_timeseries_bar", "width": 5,
+       "params": {"x_axis": "country_code", "metrics": [{"sql": "MAX(publications)", "label": "Công trình"}],
+                  "orientation": "horizontal", "x_axis_sort": "Công trình", "x_axis_sort_asc": true}}
+    ]},
+    {"height": 70, "charts": [
+      {"title": "Mạng hợp tác: 60 tổ chức có PageRank cao nhất", "dataset": "top_links", "viz_type": "graph_chart", "width": 7,
+       "params": {"source": "source", "target": "target", "metric": {"sql": "SUM(shared_works)", "label": "Công trình chung"},
+                  "source_category": "source_country", "target_category": "target_country", "row_limit": 400,
+                  "layout": "force", "edgeSymbol": "none,none", "draggable": true, "roam": true, "selectedMode": "single",
+                  "showSymbolThreshold": 0, "baseNodeSize": 18, "baseEdgeWidth": 2, "edgeLength": 220, "gravity": 0.2,
+                  "repulsion": 600, "friction": 0.2, "show_legend": true, "legendType": "scroll", "legendOrientation": "top",
+                  "color_scheme": "supersetColors"}},
+      {"title": "Xếp hạng tổ chức theo PageRank hợp tác", "dataset": "institution_rank", "viz_type": "table", "width": 5,
+       "params": {"query_mode": "raw", "all_columns": ["rank_position", "display_name", "country_code", "pagerank", "partners", "weighted_degree", "works"],
+                  "order_by_cols": ["[\"rank_position\", true]"], "row_limit": 25, "page_length": 10, "include_search": true}}
+    ]},
+    {"height": 60, "charts": [
+      {"title": "Hợp tác giữa 20 quốc gia hàng đầu", "dataset": "country_links", "viz_type": "heatmap_v2", "width": 7,
+       "filters": ["is_top20"],
+       "params": {"x_axis": "country_a", "groupby": "country_b", "metric": {"sql": "SUM(shared_works)", "label": "Công trình chung"},
+                  "row_limit": 1000, "sort_x_axis": "alpha_asc", "sort_y_axis": "alpha_asc", "normalize_across": "heatmap",
+                  "legend_type": "continuous", "linear_color_scheme": "blue_white_yellow", "xscale_interval": -1,
+                  "yscale_interval": -1, "left_margin": "auto", "bottom_margin": "auto", "value_bounds": [null, null],
+                  "show_legend": true, "show_percentage": false, "show_values": false, "normalized": false}},
+      {"title": "Công trình hợp tác quốc tế theo năm (từ 1990)", "dataset": "international", "viz_type": "echarts_timeseries_bar", "width": 5,
+       "filters": ["publication_year >= 1990"],
+       "params": {"x_axis": "publication_year", "metrics": [{"sql": "SUM(internationally_collaborative_works)", "label": "Công trình quốc tế"}],
+                  "x_axis_sort": "publication_year", "x_axis_sort_asc": true, "x_axis_title": "Năm"}}
+    ]},
+    {"height": 55, "charts": [
+      {"title": "Chủ đề tăng trưởng nhanh nhất (nền tối thiểu 100 công trình)", "dataset": "topic_growth", "viz_type": "table", "width": 6,
+       "params": {"query_mode": "raw", "all_columns": ["publication_year", "topic", "field_name", "previous_n", "n", "growth"],
+                  "order_by_cols": ["[\"growth\", false]"], "row_limit": 20, "page_length": 10}},
+      {"title": "Phân bố số trích dẫn", "dataset": "citations", "viz_type": "echarts_timeseries_bar", "width": 6,
+       "params": {"x_axis": "citation_band", "metrics": [{"sql": "SUM(works)", "label": "Công trình"}],
+                  "x_axis_sort": "citation_band", "x_axis_sort_asc": true, "x_axis_title": "Số lần được trích dẫn"}}
+    ]},
+    {"height": 55, "charts": [
+      {"title": "Công trình ảnh hưởng nhất theo PageRank trích dẫn", "dataset": "citation_rank", "viz_type": "table", "width": 12,
+       "params": {"query_mode": "raw", "all_columns": ["rank_position", "work_id", "title", "publication_year", "primary_topic", "subset_citations", "pagerank", "in_subset"],
+                  "order_by_cols": ["[\"rank_position\", true]"], "row_limit": 25, "page_length": 10}}
+    ]}
   ]
 }

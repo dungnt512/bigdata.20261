@@ -71,6 +71,12 @@ class PipelineTests(unittest.TestCase):
         from pipeline import pipeline
         report = pipeline(self.spark, self.manifest, "fixture_a", "test", max_reject=0.02)
         self.assertEqual(report["status"], "published")
+        compaction = report["compaction"]
+        self.assertLessEqual(compaction["files_after"], compaction["files_before"])
+        for name, table in compaction["tables"].items():
+            self.assertNotIn("error", table, name)
+            self.assertEqual(table["after"]["records"], table["before"]["records"], name)
+        self.assertNotIn("quarantine_works", compaction["tables"])
         self.assertEqual(report["entities"]["works"]["rejected"], 3)
         self.assertEqual(report["entities"]["works"]["deduplicated"], 2)
         self.assertEqual(report["entities"]["works"]["missing_publication_year"], 1)

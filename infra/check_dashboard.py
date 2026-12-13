@@ -15,7 +15,7 @@ def main():
     with app.app_context():
         from superset.models.dashboard import Dashboard
         dashboard = db.session.query(Dashboard).filter_by(slug="openalex-"+args.schema).one()
-        assert len(dashboard.slices) == 7
+        assert len(dashboard.slices) >= 7, len(dashboard.slices)
         client = app.test_client()
         with client.session_transaction() as session:
             session["_user_id"] = str(security_manager.find_user(username="student").id)
@@ -40,6 +40,8 @@ def main():
             assert payload["result"][0].get("error") is None, payload
             checked.append(dataset.table_name)
         report = {"status": "passed", "schema": args.schema, "dashboard_http": 200,
+                  "charts": len(dashboard.slices),
+                  "viz_types": sorted({chart.viz_type for chart in dashboard.slices}),
                   "chart_data_queries": checked, "browser_visual_review": "pending"}
         exported = client.get(f"/api/v1/dashboard/export/?q=!({dashboard.id})")
         assert exported.status_code == 200, (exported.status_code, exported.data[:300])

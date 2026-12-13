@@ -1,0 +1,34 @@
+# Build the lake and Superset images in Cloud Build (no local Docker needed),
+# run the full test suite inside the lake image - Spark/Iceberg integration
+# tests included - and push only if every step succeeds.
+#
+#   $Tag = python -m infra.source_version
+#   gcloud builds submit --config cloudbuild.yaml --substitutions "_TAG=$Tag,_SUPERSET_TAG=4.1.2-$Tag" `
+#     --service-account "projects/$ProjectId/serviceAccounts/$ProjectNumber@cloudbuild.gserviceaccount.com" .
+#
+# New projects default to the Compute Engine service account, which may hold no
+# roles; the legacy Cloud Build account already has roles/cloudbuild.builds.builder.
+# A user-specified account requires Cloud Logging-only build logs.
+steps:
+  - id: build-lake
+    name: gcr.io/cloud-builders/docker
+    args: [build, -t, '${_REGISTRY}/scientific-lake:${_TAG}', .]
+  - id: test-lake
+    name: gcr.io/cloud-builders/docker
+    args: [run, --rm, -e, RUN_SPARK_TESTS=1, -e, SPARK_LOCAL_IP=127.0.0.1,
+           -e, PYTHONWARNINGS=ignore::ResourceWarning,
+           '${_REGISTRY}/scientific-lake:${_TAG}', python, -m, unittest, discover, -s, tests, -v]
+  - id: build-superset
+    name: gcr.io/cloud-builders/docker
+    waitFor: ['-']
+    args: [build, -f, infra/Dockerfile.superset, -t, '${_REGISTRY}/scientific-lake-superset:${_SUPERSET_TAG}', .]
+images:
+  - '${_REGISTRY}/scientific-lake:${_TAG}'
+  - '${_REGISTRY}/scientific-lake-superset:${_SUPERSET_TAG}'
+substitutions:
+  _REGISTRY: us-central1-docker.pkg.dev/scientific-knowledge-lake/lake-images
+  _TAG: dev
+  _SUPERSET_TAG: 4.1.2-dev
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 2400s
