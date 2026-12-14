@@ -35,14 +35,14 @@ Lần chạy `run_dense_001` trên GKE (snapshot 2026-10-14): 2.242.636 công tr
 
 - **Chọn subset dense**: `python -m ingest.lock --strategy dense --works-gb 5 --max-total-gb 6 --seed 42` chọn tệp Works có từ 2.000 byte nén/bản ghi và từ 1.000 bản ghi trở lên, chỉ dựa trên manifest. `python -m ingest.profile` phân tầng snapshot và thăm dò bằng HTTP Range.
 - **Pipeline**: không cache dòng JSON gốc của bản ghi hợp lệ; gọi Iceberg `rewrite_data_files` trước khi công bố (`--compact-target-mb`, mặc định 128) và đối chiếu số dòng.
-- **Đồ thị**: `analytics/graph.py` tính PageRank hợp tác tổ chức và PageRank trích dẫn (`--citation-scope open|induced`) với ba chế độ checkpoint (`none|local|reliable`). Job ghi các bảng `graph_*` và sổ `lake.control.derived`.
+- **Đồ thị**: `analytics/graph.py` tính PageRank hợp tác tổ chức và PageRank trích dẫn (`--citation-scope open|induced`) với ba chế độ checkpoint (`none|local|reliable`). Khi chạy lại cùng cấu hình, Job tái sử dụng các bảng `graph_*` đã ghi và đăng ký snapshot trong `lake.control.derived` sau khi đủ bảng đầu ra. Dashboard dùng các bảng đồ thị đã đăng ký.
 - **Dashboard**: `analytics/dashboard.json` và `infra/dashboard.py` dựng 15 biểu đồ (KPI, bản đồ, mạng hợp tác, heatmap, bảng) cho mọi schema đã công bố.
 - **Hạ tầng**:
   - `cloudbuild.yaml` dựng image, chạy kiểm thử rồi đẩy image bằng Cloud Build.
   - `infra/source_version.py` sinh digest mã nguồn.
   - `infra/code_configmap.py` gắn mã nguồn qua ConfigMap khi không đẩy được image.
   - `infra/gke_jobs.py` sinh manifest Job; `--extra-conf` truyền các tham số thí nghiệm như `spark.locality.wait=0`.
-  - `infra/launch.py` nhận thêm `SPARK_EXECUTOR_CORES`, `SPARK_DRIVER_MEMORY`, `SPARK_EXTRA_CONF`.
+  - `infra/launch.py` nhận thêm `SPARK_EXECUTOR_CORES`, `SPARK_DRIVER_MEMORY`, `SPARK_EXTRA_CONF`. Heap driver tối đa 2 GiB khi Pod giới hạn 3 GiB.
 - **Kết quả thí nghiệm chính**:
   - Join: AQE nhanh hơn 60% so với SMJ.
   - Lineage: không checkpoint thì 8 vòng PageRank mất 1.004 s, so với khoảng 110 s khi có checkpoint.

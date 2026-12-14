@@ -19,6 +19,7 @@ import argparse
 import json
 import re
 from infra.code_configmap import items as code_items
+from infra.launch import extra_conf as parse_extra, validate_driver_memory
 from infra.source_version import digest
 
 DNS_LABEL = re.compile(r"[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?")
@@ -49,9 +50,11 @@ def spark_env(image, workers, cores=1, memory=None, overhead=None, request_cores
               extra_conf=None):
     if not 1 <= workers <= 16 or not 1 <= cores <= 8:
         raise ValueError("workers must be 1..16 and cores 1..8")
-    for value in (memory, overhead, driver_memory):
+    for value in (memory, overhead):
         if value and not SIZE.fullmatch(value):
             raise ValueError("Memory sizes look like 512m or 4g")
+    if driver_memory is not None:
+        validate_driver_memory(driver_memory)
     if request_cores and not re.fullmatch(r"[1-9][0-9]*m?", request_cores):
         raise ValueError("request cores look like 1500m or 2")
     env = [{"name": "LAKE_IMAGE", "value": image}, {"name": "AWS_REGION", "value": "us-east-1"},
@@ -59,7 +62,6 @@ def spark_env(image, workers, cores=1, memory=None, overhead=None, request_cores
            {"name": "SPARK_EXECUTOR_NODE_ROLE", "value": "worker"},
            {"name": "SPARK_EXECUTOR_POD_TEMPLATE", "value": "/app/infra/gcp-executor.yaml"}]
     if extra_conf:
-        from infra.launch import extra_conf as parse_extra
         parse_extra(extra_conf)  # fail at render time, not inside the cluster
     for key, value in (("SPARK_EXECUTOR_MEMORY", memory), ("SPARK_EXECUTOR_MEMORY_OVERHEAD", overhead),
                        ("SPARK_EXECUTOR_REQUEST_CORES", request_cores), ("SPARK_DRIVER_MEMORY", driver_memory),

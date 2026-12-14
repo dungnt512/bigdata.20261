@@ -17,10 +17,12 @@ run's core tables are never modified. A row in ``lake.control.derived`` records
 the snapshot of each derived table.
 """
 import argparse
+import hashlib
 import json
 import re
 import time
 from pathlib import Path
+from uuid import uuid4
 
 DAMPING = 0.85
 MAX_ITER_WITHOUT_CHECKPOINT = 10
@@ -184,19 +186,45 @@ def citation_graph(spark, ns, scope):
     raise ValueError("scope must be induced or open")
 
 
-def save(frame, table):
-    frame.writeTo(table).using("iceberg").tableProperty("format-version", "2") \
-        .tableProperty("write.format.default", "parquet").create()
+def save(spark, frame, table, output_id):
+    from pyspark.errors import AnalysisException
+
+    try:
+        (frame.writeTo(table).using("iceberg").tableProperty("format-version", "2")
+         .tableProperty("write.format.default", "parquet")
+         .tableProperty("lake.graph-output-id", output_id).create())
+        return
+    except AnalysisException as exc:
+        if exc.getErrorClass() != "TABLE_OR_VIEW_ALREADY_EXISTS":
+            raise
+
+    properties = {row.key: row.value for row in spark.sql(f"SHOW TBLPROPERTIES {table}").collect()}
+    previous = properties.get("lake.graph-output-id")
+    if previous is None:
+        # Tables created before the output ID was introduced can be reused if identical.
+        existing = spark.table(table)
+        if (existing.schema.simpleString() == frame.schema.simpleString()
+                and not frame.exceptAll(existing).take(1) and not existing.exceptAll(frame).take(1)):
+            return
+    elif previous == output_id:
+        return
+    raise ValueError(f"{table} already exists with different graph inputs or settings")
 
 
-def write_outputs(spark, ns, collab, citation, top_links, code_version):
-    """Derived Gold tables for serving; never overwrite (create fails on collision)."""
+def write_outputs(spark, ns, collab, citation, top_links, code_version, settings):
+    """Resume identical writes and publish their snapshots together."""
     from pyspark.sql import Window, functions as F
+
+    def output_id(graph, options):
+        identity = json.dumps([ns, code_version, graph, settings, options], sort_keys=True)
+        return hashlib.sha256(identity.encode("utf-8")).hexdigest()
+
     institutions = spark.table(ns + ".institutions")
     wi = spark.table(ns + ".work_author_institutions").select("work_id", "institution_id").distinct()
     pairs = spark.table(ns + ".gold_04_collaboration")
     created = []
     if collab is not None:
+        collab_id = output_id("collaboration", top_links)
         ranks, _summary = collab
         degree = (pairs.select(F.col("institution_a").alias("institution_id"), "shared_works")
                   .unionByName(pairs.select(F.col("institution_b").alias("institution_id"), "shared_works"))
@@ -207,7 +235,7 @@ def write_outputs(spark, ns, collab, citation, top_links, code_version):
                   .join(degree, "institution_id", "left").join(output, "institution_id", "left")
                   .fillna(0, ["partners", "weighted_degree", "works"])
                   .withColumn("rank_position", F.row_number().over(Window.orderBy(F.desc("pagerank"), "institution_id"))))
-        save(ranked, ns + ".graph_institution_rank")
+        save(spark, ranked, ns + ".graph_institution_rank", collab_id)
         top = spark.table(ns + ".graph_institution_rank").where(F.col("rank_position") <= top_links["nodes"])
         # Graph charts key nodes by label: suffix the country so equal display names stay distinct.
         label = F.concat(F.coalesce("display_name", "institution_id"),
@@ -218,7 +246,7 @@ def write_outputs(spark, ns, collab, citation, top_links, code_version):
                  .join(names.select(F.col("institution_id").alias("institution_b"), F.col("name").alias("target"),
                                     F.col("country_code").alias("target_country")), "institution_b")
                  .orderBy(F.desc("shared_works"), "institution_a", "institution_b").limit(top_links["edges"]))
-        save(links, ns + ".graph_top_links")
+        save(spark, links, ns + ".graph_top_links", collab_id)
         countries = (wi.join(institutions.select("institution_id", "country_code").where("country_code IS NOT NULL"),
                              "institution_id").select("work_id", "country_code").distinct())
         top20 = [r.country_code for r in countries.groupBy("country_code").count()
@@ -229,8 +257,8 @@ def write_outputs(spark, ns, collab, citation, top_links, code_version):
                          .agg(F.count("*").alias("shared_works")))
         symmetric = country_pairs.unionByName(country_pairs.select(
             F.col("country_b").alias("country_a"), F.col("country_a").alias("country_b"), "shared_works"))
-        save(symmetric.withColumn("is_top20", F.col("country_a").isin(top20) & F.col("country_b").isin(top20)),
-             ns + ".graph_country_links")
+        save(spark, symmetric.withColumn("is_top20", F.col("country_a").isin(top20) & F.col("country_b").isin(top20)),
+             ns + ".graph_country_links", collab_id)
         created += ["graph_institution_rank", "graph_top_links", "graph_country_links"]
     if citation is not None:
         ranks, summary, keep = citation
@@ -248,7 +276,8 @@ def write_outputs(spark, ns, collab, citation, top_links, code_version):
                .fillna(False, ["in_subset"]).fillna(0, ["subset_citations"])
                .withColumn("rank_position", F.row_number().over(Window.orderBy(F.desc("pagerank"), "work_id")))
                .withColumn("scope", F.lit(summary["scope"])))
-        save(top, ns + ".graph_citation_rank")
+        save(spark, top, ns + ".graph_citation_rank",
+             output_id("citation", {"scope": summary["scope"], "keep": keep}))
         created.append("graph_citation_rank")
     spark.sql("CREATE NAMESPACE IF NOT EXISTS lake.control")
     spark.sql("""CREATE TABLE IF NOT EXISTS lake.control.derived
@@ -259,8 +288,16 @@ def write_outputs(spark, ns, collab, citation, top_links, code_version):
         snapshot = spark.sql(f"SELECT snapshot_id FROM {ns}.{table}.snapshots ORDER BY committed_at DESC LIMIT 1").first()[0]
         rows.append((ns.split(".")[1], table, snapshot, code_version))
     if rows:
+        pending = "graph_publication_" + uuid4().hex
         (spark.createDataFrame(rows, "schema_name STRING, table_name STRING, snapshot_id BIGINT, code_version STRING")
-         .withColumn("created_at", F.current_timestamp()).writeTo("lake.control.derived").append())
+         .withColumn("created_at", F.current_timestamp()).createOrReplaceTempView(pending))
+        try:
+            spark.sql(f"""MERGE INTO lake.control.derived d USING {pending} p
+                       ON d.schema_name = p.schema_name AND d.table_name = p.table_name
+                          AND d.snapshot_id = p.snapshot_id AND d.code_version = p.code_version
+                       WHEN NOT MATCHED THEN INSERT *""")
+        finally:
+            spark.catalog.dropTempView(pending)
     return created
 
 
@@ -316,7 +353,7 @@ def run(spark, schema, graph, label, output, checkpoint="reliable", every=3, max
         citation = results.get("citation")
         report["created_tables"] = write_outputs(
             spark, ns, collab and (collab[0], collab[1]), citation and (citation[0], citation[1], top_citations),
-            {"nodes": top_nodes, "edges": top_edges}, code_version)
+            {"nodes": top_nodes, "edges": top_edges}, code_version, common)
     (out_dir / (label + ".summary.json")).write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
     return report
 

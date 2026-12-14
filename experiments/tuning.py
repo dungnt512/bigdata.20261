@@ -12,6 +12,7 @@ Scheduler settings (spark.locality.wait) only take effect at launch: --advise-on
 spec, and every run records whether the recommended launch settings were active.
 """
 import argparse
+from dataclasses import replace
 import json
 from pathlib import Path
 import re
@@ -75,39 +76,50 @@ def hot_key_share(spark, schema):
 
 
 def optimizer_advice(spark, schema, workload, variant, built, slots, hot_share):
-    institutions = table_stats(spark, f"lake.{schema}.institutions", "institutions")
     if variant == "auto":
-        wai = table_stats(spark, f"lake.{schema}.work_author_institutions", "work_author_institutions")
+        aff = table_stats(spark, f"lake.{schema}.work_author_institutions", "aff")
         works = table_stats(spark, f"lake.{schema}.works", "works")
-        if workload == "country":
-            return advise([(wai, works, "work_id"), (wai, institutions, "institution_id")],
-                          [wai, works, institutions], slots, hot_share)
-        return advise([(wai, works, "work_id"), (wai, wai, "work_id")], [wai, works], slots, hot_share)
-    stats = {name: table_stats(spark, item["table"], name) for name, item in built.items()}
-    if workload == "country":
-        return advise([(stats["aff"], stats["works"], "work_id"), (stats["aff"], institutions, "institution_id")],
-                      [stats["aff"], stats["works"], institutions], slots, hot_share)
-    return advise([(stats["base"], stats["base"], "work_id")], [stats["base"]], slots, hot_share)
+    elif workload == "collaboration":
+        base = table_stats(spark, built["base"]["table"], "base")
+        return advise([(base, base, "work_id")], [base], slots, hot_share)
+    else:
+        aff, works = [table_stats(spark, built[name]["table"], name) for name in ("aff", "works")]
+    # The projected join output has no measured file size or bucket spec.
+    base = replace(aff, name="base", buckets=(), can_broadcast=False)
+    if workload == "collaboration":
+        return advise([(aff, works, "work_id"), (base, base, "work_id")], [aff, works], slots, hot_share)
+    institutions = table_stats(spark, f"lake.{schema}.institutions", "institutions")
+    return advise([(aff, works, "work_id"), (base, institutions, "institution_id")],
+                  [aff, works, institutions], slots, hot_share)
+
+
+def hinted_inputs(left, right, decision, left_name):
+    if decision["strategy"] == "broadcast":
+        if decision["broadcast"] == left_name:
+            return left.hint("broadcast"), right
+        return left, right.hint("broadcast")
+    return left.hint("merge"), right.hint("merge")
 
 
 def query(spark, schema, workload, frames, advice):
     from pyspark.sql import functions as F
-    strategies = [d["strategy"] for d in advice["decisions"]] if advice else []
-    in_place = "storage_partitioned" in strategies
-    broadcast = {d.get("broadcast") for d in advice["decisions"]} if advice else set()
-    institutions = spark.table(f"lake.{schema}.institutions").select("institution_id", "country_code")
-    if workload == "country":
+    decisions = iter(advice["decisions"] if advice else [])
+    if "base" in frames:
+        base = frames["base"]
+    else:
         affiliations, works = frames["aff"], frames["works"]
-        if in_place:  # keep the bucketed scans in a sort-merge join so they are joined bucket by bucket
-            affiliations, works = affiliations.hint("merge"), works.hint("merge")
-        if "institutions" in broadcast:
-            institutions = institutions.hint("broadcast")
-        joined = affiliations.join(works, "work_id").join(institutions, "institution_id")
+        if advice:
+            affiliations, works = hinted_inputs(affiliations, works, next(decisions), "aff")
+        base = affiliations.join(works, "work_id")
+    if workload == "country":
+        institutions = spark.table(f"lake.{schema}.institutions").select("institution_id", "country_code")
+        if advice:
+            base, institutions = hinted_inputs(base, institutions, next(decisions), "base")
+        joined = base.join(institutions, "institution_id")
         return joined.groupBy("country_code", "publication_year").count()
-    base = frames["base"] if "base" in frames else frames["aff"].join(frames["works"], "work_id")
     left, right = base.alias("a"), base.alias("b")
-    if in_place:
-        left, right = left.hint("merge"), right.hint("merge")
+    if advice:
+        left, right = hinted_inputs(left, right, next(decisions), "base")
     pairs = left.join(right, (F.col("a.work_id") == F.col("b.work_id")) &
                       (F.col("a.institution_id") < F.col("b.institution_id")))
     return pairs.groupBy(F.col("a.publication_year").alias("publication_year")).count()

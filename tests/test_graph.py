@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from analytics.graph import reference_pagerank
 
 # Node 5 has no out-edge (dangling); weights are unequal on purpose.
@@ -125,12 +126,34 @@ class SparkGraphTests(unittest.TestCase):
             pagerank(self.spark, *self.frames(), "too_long", max_iter=11, checkpoint="none")
 
     def test_run_writes_derived_tables(self):
-        from analytics.graph import run
+        from analytics import graph
         out = self.root / "evidence"
-        report = run(self.spark, self.SCHEMA, "all", "gt", str(out), checkpoint="reliable", every=2, max_iter=15,
-                     tol=1e-10, checkpoint_dir=(self.root / "ckpt").as_uri(), citation_scope="open", write=True,
-                     code_version="test", top_citations=10, partitions=4)
         ns = "lake." + self.SCHEMA
+        rank_table = ns + ".graph_institution_rank"
+        real_save, real_write = graph.save, graph.write_outputs
+
+        def interrupted_save(spark, frame, table, output_id):
+            if table.endswith(".graph_top_links"):
+                raise RuntimeError("interrupted graph write")
+            real_save(spark, frame, table, output_id)
+
+        def verify_resume(*args):
+            with patch.object(graph, "save", side_effect=interrupted_save):
+                with self.assertRaisesRegex(RuntimeError, "interrupted graph write"):
+                    real_write(*args)
+            self.assertFalse(self.spark.catalog.tableExists("lake.control.derived"))
+            snapshot = self.spark.table(rank_table + ".snapshots").first().snapshot_id
+            result = real_write(*args)
+            self.assertEqual(real_write(*args), result)
+            self.assertEqual(self.spark.table(rank_table + ".snapshots").first().snapshot_id, snapshot)
+            with self.assertRaisesRegex(ValueError, "different graph inputs or settings"):
+                real_save(self.spark, self.spark.table(rank_table), rank_table, "different")
+            return result
+
+        with patch.object(graph, "write_outputs", side_effect=verify_resume):
+            report = graph.run(self.spark, self.SCHEMA, "all", "gt", str(out), checkpoint="reliable", every=2,
+                               max_iter=15, tol=1e-10, checkpoint_dir=(self.root / "ckpt").as_uri(),
+                               citation_scope="open", write=True, code_version="test", top_citations=10, partitions=4)
         collab = report["collaboration"]
         self.assertEqual((collab["nodes"], collab["edges"]), (5, 12))  # 6 unordered pairs, both directions
         pairs = {("I1", "I2"): 2, ("I1", "I3"): 1, ("I2", "I3"): 2, ("I1", "I4"): 1, ("I1", "I5"): 1, ("I4", "I5"): 1}
@@ -162,9 +185,9 @@ class SparkGraphTests(unittest.TestCase):
         self.assertTrue(all(json.loads(line)["checkpoint_mode"] == "reliable" for line in lines))
         self.assertTrue((out / "gt_collaboration.plan.txt").exists() and (out / "gt.summary.json").exists())
         with self.assertRaises(ValueError):
-            run(self.spark, "run_unpublished", "all", "x", str(out), checkpoint="local")
+            graph.run(self.spark, "run_unpublished", "all", "x", str(out), checkpoint="local")
         with self.assertRaises(ValueError):
-            run(self.spark, self.SCHEMA, "all", "y", str(out), checkpoint="reliable", checkpoint_dir=None)
+            graph.run(self.spark, self.SCHEMA, "all", "y", str(out), checkpoint="reliable", checkpoint_dir=None)
 
 
 if __name__ == "__main__":

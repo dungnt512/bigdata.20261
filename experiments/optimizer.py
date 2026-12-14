@@ -7,8 +7,7 @@ Every rule comes from a measurement of the dense_001 session, and every decision
     the in-memory hash table small for the driver (broadcasting institutions: -15.5%);
   * otherwise a shuffle join with AQE coalescing and initial partitions sized to the data and the slots
     (886 tasks of about 1 MB each: AQE was -59.9%);
-  * salting only when one key dominates the input; below that, AQE skew handling is enough
-    (the hottest institution held 4.9% of the input and salting changed nothing);
+  * suggest a separate salting experiment when one institution dominates the input;
   * spark.locality.wait=0 at launch when a scanned table has fewer files than executor slots: one task then
     holds most of the shuffle output and delay scheduling keeps the next stage on it (1.60x -> 3.58x).
 Statistics come from Iceberg metadata (file count, bytes, records, partition spec); no data is scanned.
@@ -39,6 +38,7 @@ class TableStats:
     bytes: int
     files: int
     buckets: tuple = ()  # ((column, bucket count), ...) taken from the partition spec
+    can_broadcast: bool = True
 
     def bucket_count(self, column):
         return dict(self.buckets).get(column)
@@ -65,15 +65,17 @@ def join_strategy(left, right, key):
     if buckets and buckets == right.bucket_count(key):
         return {"join": pair, "key": key, "strategy": "storage_partitioned",
                 "reason": f"both sides are bucketed by {key} into {buckets} buckets: join bucket by bucket, no shuffle"}
-    small = min((left, right), key=lambda table: table.rows)
-    if small.rows <= BROADCAST_ROWS and small.bytes <= BROADCAST_LIMIT:
+    eligible = [table for table in (left, right)
+                if table.can_broadcast and table.rows <= BROADCAST_ROWS and table.bytes <= BROADCAST_LIMIT]
+    if eligible:
+        small = min(eligible, key=lambda table: (table.rows, table.bytes))
         return {"join": pair, "key": key, "strategy": "broadcast", "broadcast": small.name,
                 "reason": f"{small.name} has {small.rows:,} rows and {small.bytes / MB:.1f} MB on disk "
                           f"(limits {BROADCAST_ROWS:,} rows, {BROADCAST_LIMIT // MB} MB): send it to every executor "
                           "and skip one shuffle"}
     return {"join": pair, "key": key, "strategy": "shuffle",
-            "reason": f"both sides exceed the broadcast limits ({BROADCAST_ROWS:,} rows, {BROADCAST_LIMIT // MB} MB) "
-                      "and are not co-bucketed: shuffle both sides, AQE merges small partitions"}
+            "reason": f"no eligible side fits the broadcast limits ({BROADCAST_ROWS:,} rows, {BROADCAST_LIMIT // MB} MB) "
+                      "and the sides are not co-bucketed: shuffle both sides, AQE merges small partitions"}
 
 
 def advise(joins, scanned, slots, hot_key_share=0.0):
@@ -99,11 +101,10 @@ def advise(joins, scanned, slots, hot_key_share=0.0):
     if any(d["strategy"] == "storage_partitioned" for d in decisions):
         sql.update(SPJ_CONF)
         reasons.append("storage-partitioned join enabled: Iceberg reports the bucket layout to Spark")
-    if hot_key_share >= SALT_SHARE:
-        reasons.append(f"hottest key holds {hot_key_share:.1%} of the input: salt that key")
-    else:
-        reasons.append(f"hottest key holds {hot_key_share:.1%} of the input (below {SALT_SHARE:.0%}): "
-                       "AQE skew handling is enough, no salting")
+    manual_actions = []
+    if hot_key_share >= SALT_SHARE and any(key == "institution_id" for _, _, key in joins):
+        manual_actions.append(f"Hottest institution holds {hot_key_share:.1%} of the input. "
+                              "Compare salting separately with benchmark --variant salt.")
     launch = {}
     few = [table.name for table in scanned if table.files < slots]
     if few:
@@ -111,6 +112,7 @@ def advise(joins, scanned, slots, hot_key_share=0.0):
         reasons.append(f"{', '.join(few)} has fewer files than the {slots} executor slots: one task would hold most of "
                        "the shuffle output and delay scheduling would keep the next stage on it")
     return {"decisions": decisions, "sql_conf": sql, "launch_conf": launch, "reasons": reasons,
+            "manual_actions": manual_actions,
             "slots": slots, "input_bytes": input_bytes, "hot_key_share": hot_key_share}
 
 

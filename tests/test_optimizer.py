@@ -46,7 +46,7 @@ class OptimizerRuleTests(unittest.TestCase):
         self.assertEqual(conf["spark.sql.autoBroadcastJoinThreshold"], "-1")
         self.assertEqual(conf["spark.sql.adaptive.enabled"], "true")
         self.assertNotIn("spark.sql.sources.v2.bucketing.enabled", conf)
-        self.assertTrue(any("no salting" in reason for reason in result["reasons"]))
+        self.assertEqual(result["manual_actions"], [])
 
     def test_partitions_grow_with_input_and_are_capped(self):
         self.assertEqual(advise([], [table("big", 10**9, 3_200, 400)], slots=4)["sql_conf"]["spark.sql.shuffle.partitions"], "50")
@@ -63,8 +63,11 @@ class OptimizerRuleTests(unittest.TestCase):
         self.assertEqual(conf["spark.sql.sources.v2.bucketing.enabled"], "true")
         self.assertEqual(conf["spark.sql.iceberg.planning.preserve-data-grouping"], "true")
 
-    def test_salting_only_when_one_key_dominates(self):
-        self.assertTrue(any("salt that key" in r for r in advise([], [table("t", 10, 1, 4)], 4, 0.3)["reasons"]))
+    def test_salting_is_a_manual_followup_only_for_hot_institution_joins(self):
+        t = table("t", 10, 1, 4)
+        result = advise([(t, t, "institution_id")], [t], 4, 0.3)
+        self.assertIn("--variant salt", result["manual_actions"][0])
+        self.assertEqual(advise([(t, t, "work_id")], [t], 4, 0.3)["manual_actions"], [])
 
     def test_slots_must_be_positive(self):
         with self.assertRaises(ValueError):
@@ -131,6 +134,10 @@ class SparkTuningTests(unittest.TestCase):
                 records = run(self.spark, self.SCHEMA, workload, variant, f"t_{workload}_{variant}", out,
                               repeats=1, buckets=4)
                 digests[variant] = records[0]["digest"]
+                if variant == "auto":
+                    joins = records[0]["plan"]["joins"]
+                    self.assertEqual(joins.count("BroadcastHashJoin"), 2)
+                    self.assertEqual(joins.count("SortMergeJoin"), 0 if workload == "country" else 1)
                 if variant == "bucketed":
                     self.assertTrue(records[0]["in_place_join"], records[0]["plan"])
             self.assertEqual(len(set(digests.values())), 1, digests)

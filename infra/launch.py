@@ -6,6 +6,16 @@ import subprocess
 from infra.spark_config import main as render_config
 
 
+MAX_DRIVER_HEAP_MIB = 2048  # Leave 1 GiB of the 3 GiB driver Pod limit for non-heap memory.
+
+
+def validate_driver_memory(value):
+    if not re.fullmatch(r"[1-9][0-9]*[mg]", value):
+        raise ValueError("Driver memory must look like 512m or 2g")
+    if int(value[:-1]) * (1024 if value.endswith("g") else 1) > MAX_DRIVER_HEAP_MIB:
+        raise ValueError("Driver heap must be at most 2 GiB for the 3 GiB driver Pod")
+
+
 def extra_conf(text):
     """'spark.a=1;spark.b=x' -> dict; experiment knobs such as spark.locality.wait=0."""
     props = {}
@@ -15,6 +25,8 @@ def extra_conf(text):
             raise ValueError("SPARK_EXTRA_CONF items look like spark.key=value; got " + item)
         if "secret" in key.lower() or "password" in key.lower():
             raise ValueError("Credentials are never passed through SPARK_EXTRA_CONF")
+        if key == "spark.driver.memory":
+            validate_driver_memory(value)
         props[key] = value
     return props
 
@@ -50,6 +62,7 @@ def main():
         props["spark.executor.memoryOverhead"] = os.environ["SPARK_EXECUTOR_MEMORY_OVERHEAD"]
     if os.environ.get("SPARK_DRIVER_MEMORY"):
         # Client mode: read by spark-submit before the driver JVM starts.
+        validate_driver_memory(os.environ["SPARK_DRIVER_MEMORY"])
         props["spark.driver.memory"] = os.environ["SPARK_DRIVER_MEMORY"]
     if os.environ.get("SPARK_EXECUTOR_REQUEST_CORES"):
         # Pod CPU request below the task-slot count, e.g. 1500m so 2 slots fit an e2-standard-2.

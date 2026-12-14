@@ -46,6 +46,9 @@ class GkeJobTests(unittest.TestCase):
         graph = render("graph", "--name", "prod-w4", "--workers", "4", "--driver-memory", "2g", "--",
                        "--schema", "run_dense_001", "--label", "prod")
         self.assertEqual(env_of(graph)[0]["SPARK_DRIVER_MEMORY"], "2g")
+        for memory_args in (("--driver-memory", "4g"), ("--extra-conf", "spark.driver.memory=2049m")):
+            with self.assertRaisesRegex(ValueError, "at most 2 GiB"):
+                render("graph", "--name", "too-large", "--workers", "1", *memory_args)
         tuned = render("benchmark", "--name", "lw0", "--workers", "4", "--extra-conf", "spark.locality.wait=0", "--",
                        "--schema", "run_dense_001", "--label", "lw0")
         self.assertEqual(env_of(tuned)[0]["SPARK_EXTRA_CONF"], "spark.locality.wait=0")

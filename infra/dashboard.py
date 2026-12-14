@@ -94,6 +94,15 @@ def main():
             raise ValueError("Schema not published")
         tables = {row[0] for row in connection.execute(
             text("SELECT table_name FROM iceberg.information_schema.tables WHERE table_schema=:schema"), {"schema": args.schema})}
+        graph_tables = {table for table in tables if table.startswith("graph_")}
+        if graph_tables:
+            has_registry = connection.execute(text(
+                "SELECT count(*) FROM iceberg.information_schema.tables "
+                "WHERE table_schema='control' AND table_name='derived'")).scalar()
+            published_graph_tables = {row[0] for row in connection.execute(
+                text("SELECT table_name FROM iceberg.control.derived WHERE schema_name=:schema"),
+                {"schema": args.schema})} if has_registry else set()
+            tables.difference_update(graph_tables - published_graph_tables)
     engine.dispose()
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
     wanted, rows, skipped = plan(spec, tables)
