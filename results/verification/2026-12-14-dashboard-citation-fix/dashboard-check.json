@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "schema": "run_dense_001",
+  "dashboard_http": 200,
+  "charts": 15,
+  "viz_types": [
+    "big_number_total",
+    "echarts_timeseries_bar",
+    "echarts_timeseries_line",
+    "graph_chart",
+    "heatmap_v2",
+    "table",
+    "world_map"
+  ],
+  "chart_data_queries": [
+    "gold_04_collaboration",
+    "gold_01_publications",
+    "gold_05_oa",
+    "graph_institution_rank",
+    "gold_01_publications",
+    "gold_05_oa",
+    "gold_07_country_field",
+    "v_top_countries",
+    "graph_top_links",
+    "graph_institution_rank",
+    "graph_country_links",
+    "gold_08_international",
+    "v_topic_growth",
+    "gold_02_citations",
+    "v_citation_rank"
+  ],
+  "browser_visual_review": "pending",
+  "export_zip": "dashboard-export.zip"
+}

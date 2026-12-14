@@ -1,7 +1,7 @@
 {
   "title": "Scientific Knowledge Lake",
   "version": 2,
-  "intro": "Dữ liệu: OpenAlex snapshot, một schema đã qua cổng DQ và được publish. Mọi biểu đồ đọc Gold/graph table của đúng schema này qua Trino. Các biểu đồ mạng chỉ xuất hiện khi job analytics/graph.py đã chạy với --write.",
+  "intro": "Dữ liệu: OpenAlex snapshot, một schema đã qua cổng DQ và được publish. Mọi biểu đồ đọc Gold/graph table của đúng schema này qua Trino. Các biểu đồ mạng chỉ xuất hiện khi job analytics/graph.py đã chạy với --write. Bảng PageRank trích dẫn giữ thứ hạng trên toàn đồ thị nhưng không liệt kê hạng 1 và 7 (ID không còn hiệu lực trên OpenAlex); tiêu đề, năm và tổng trích dẫn toàn OpenAlex được tra từ API OpenAlex vì các công trình này nằm ngoài tập con.",
   "datasets": {
     "publications": {"table": "gold_01_publications"},
     "citations": {"table": "gold_02_citations"},
@@ -20,7 +20,7 @@
     "institution_rank": {"table": "graph_institution_rank"},
     "top_links": {"table": "graph_top_links"},
     "country_links": {"table": "graph_country_links"},
-    "citation_rank": {"table": "graph_citation_rank"}
+    "citation_rank": {"name": "v_citation_rank", "requires": ["graph_citation_rank"], "sql": "SELECT r.rank_position, t.title, t.publication_year, r.subset_citations, t.openalex_cited_by_count, r.pagerank, r.work_id FROM graph_citation_rank r JOIN (VALUES ('W2582743722', 'R: A Language and Environment for Statistical Computing', 2000, 102818), ('W1775749144', 'PROTEIN MEASUREMENT WITH THE FOLIN PHENOL REAGENT', 1951, 330560), ('W2128635872', 'A Rapid and Sensitive Method for the Quantitation of Microgram Quantities of Protein Utilizing the Principle of Protein-Dye Binding', 1976, 282087), ('W2194775991', 'Deep Residual Learning for Image Recognition', 2016, 293977), ('W2100837269', 'Cleavage of Structural Proteins during the Assembly of the Head of Bacteriophage T4', 1970, 262546), ('W2395026888', 'A multi-decade record of high-quality f CO 2 data in version 3 of the Surface Ocean CO 2 Atlas (SOCAT)', 2016, 780), ('W1979290264', 'Using thematic analysis in psychology', 2006, 310924), ('W2915868289', 'The Genomes On Line Database (GOLD) in 2007: status of genomic and metagenomic projects and their associated metadata', 2007, 393), ('W2107277218', 'Analysis of Relative Gene Expression Data Using Real-Time Quantitative PCR and the 2−ΔΔCT Method', 2001, 194962), ('W1981368803', 'Generalized Gradient Approximation Made Simple', 1996, 229154), ('W2144634347', 'Molecular Cloning: A Laboratory Manual', 1989, 42711), ('W2131350133', 'A short history of SHELX', 2007, 91954), ('W3128646645', 'Global Cancer Statistics 2020: GLOBOCAN Estimates of Incidence and Mortality Worldwide for 36 Cancers in 185 Countries', 2021, 131222)) AS t (work_id, title, publication_year, openalex_cited_by_count) ON r.work_id = t.work_id"}
   },
   "rows": [
     {"height": 22, "charts": [
@@ -86,8 +86,8 @@
                   "x_axis_sort": "citation_band", "x_axis_sort_asc": true, "x_axis_title": "Số lần được trích dẫn"}}
     ]},
     {"height": 55, "charts": [
-      {"title": "Công trình ảnh hưởng nhất theo PageRank trích dẫn", "dataset": "citation_rank", "viz_type": "table", "width": 12,
-       "params": {"query_mode": "raw", "all_columns": ["rank_position", "work_id", "title", "publication_year", "primary_topic", "subset_citations", "pagerank", "in_subset"],
+      {"title": "Công trình có PageRank trích dẫn cao nhất (đều nằm ngoài tập con)", "dataset": "citation_rank", "viz_type": "table", "width": 12,
+       "params": {"query_mode": "raw", "all_columns": ["rank_position", "title", "publication_year", "subset_citations", "openalex_cited_by_count", "pagerank", "work_id"],
                   "order_by_cols": ["[\"rank_position\", true]"], "row_limit": 25, "page_length": 10}}
     ]}
   ]

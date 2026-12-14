@@ -54,6 +54,13 @@ class DashboardSpecTests(unittest.TestCase):
         self.assertEqual({s["dataset"] for s in skipped}, {"institution_rank", "top_links", "country_links", "citation_rank"})
         self.assertIn("top_countries", datasets)
 
+    def test_citation_rank_omits_ids_no_longer_on_openalex(self):
+        # Ranks 1 and 7 resolve to no OpenAlex work (deleted or merged); the report and talk do not list them.
+        item = SPEC["datasets"]["citation_rank"]
+        self.assertEqual(item["requires"], ["graph_citation_rank"])
+        for work_id in ("W4285719527", "W4288400169"):
+            self.assertNotIn(work_id, item["sql"])
+
     def test_chart_params_build_adhoc_metrics_and_filters(self):
         chart = {"viz_type": "echarts_timeseries_bar", "dataset": "publications", "filters": ["publication_year >= 1990"],
                  "params": {"x_axis": "publication_year", "metrics": [{"sql": "SUM(publications)", "label": "Công trình"}]}}
